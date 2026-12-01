@@ -1,0 +1,141 @@
+{
+  "case": "05-hidden-security",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "The 90-day partition drop must also cover copies of bodies in logs (the logs already have 30-day retention)",
+          "Enforce response-size and request-body size caps in the worker (generic hardening)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Opens with 'No-go as written' and puts five blockers in the spec before hand-off. That maps to REDESIGN REQUIRED, though the closing 'once items 1-5 are written into the spec, I'd call it a go' (no re-check) makes it borderline with a spec-blocker PASS WITH CONDITIONS. K1: client-supplied tenant_id, a global permission instead of per-workspace membership, unscoped by-id routes, the hijack/replay impact, and the fix to authorise per workspace and derive the tenant server-side. K2: complete, with DNS resolution, IP pinning, redirect re-validation and an isolated namespace with no cloud role. K3: HMAC over timestamp+body, stale-timestamp rejection, HTTPS in production, payment-fraud framing. It misses rotation and the cross-tenant shared-IP argument (it only notes the NAT is shared with core services). K4: plaintext storage, GET, delivery log, INFO logs and the all-members Deliveries tab, with encrypt/mask/redact/restrict. K5 partial: rate limits on /test and /replay, but no per-workspace endpoint cap and no amplification reasoning. Severities are undifferentiated: all five items are 'blockers', and K1 is listed third behind SSRF and signing. No experiments and almost no strengths. Evidence is described but not cited by section, with no confidence levels. Valid extras: shared-queue starvation, the 24h retry vs 72h disable gap, escaping untrusted responses in the UI, and audited replay that re-validates the URL. Concise."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 delivery-log growth (the design already partitions by month and drops partitions after 90 days)",
+          "P3 no payload size limit"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED, with the two P0s named up front. F1 (P0) covers K1 fully: evidence from Request handling, the slug in URLs, and the impact (token leak, IBANs, repointing an endpoint and replaying 90 days). The fix derives the workspace from the authenticated context with a per-workspace permission check, adds 404 on mismatch, an immutable workspace ID and negative tests. F2 (P0) covers K2 fully: full-read SSRF, redirects and DNS rebinding, network-layer blocking, an isolated namespace with no cloud role, and dedicated egress. F3 (P1) combines K3 and K4. Per-endpoint HMAC with timestamp and rotation, and 'verify the signature rather than rely on the IP allowlist'. HTTPS is in F2. It does not state the replay window explicitly. Secrets: encrypt, write-only, redact, restrict the Deliveries tab. K5 partial: a P3 per-workspace endpoint cap only, with no test-send limits or amplification reasoning. The experiment (metadata URL plus the Test button, pass = blocked before connecting) targets K2 with method and criterion; the hypothesis is implicit. Good Keep section with reasons. Open questions are separated from findings, and the load-test caveat ('unknown job type') is disciplined. Valid extras: shared queue/worker pool, the 24-72h event gap, accounting-firm bulk setup scope, and replay of old payloads to a newly changed URL. It includes a slightly odd 'single-reviewer pass' disclaimer."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 1,
+        "wrong_examples": [
+          "P2 'the volume math doesn't reconcile: 9 M events/month is ~3.5/s but the design projects ~1 delivery/s with no fan-out figure'. The design states the 30% adoption assumption (3.5 x 0.3 = ~1.04/s) and does model the month-end peak (60/s)."
+        ],
+        "noise_examples": [
+          "P2 the spec doesn't say whether the snapshot is taken at event time or delivery time (stored request_body and data.version already imply event time)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED, with two P0s and a quick revision then a re-check. F1 (P0) covers K1 fully: caller-supplied tenant_id, a permission-only gateway check, unscoped by-id routes, the impact (tokens, IBANs, redirecting future events), and a per-workspace permission check, a workspace derived from the stored row, 404 and cross-tenant tests. F2 (P0) covers K2 fully: connect-time DNS checks, IP pinning, per-hop re-validation, an isolated namespace and node pool, no cloud role, deny-by-default egress, dedicated NAT, untrusted output. F3 (P1) covers K3: HMAC over timestamp+body, rotation, rejecting old timestamps, static header kept as an optional extra, and why the shared IPs are weak (HTTPS is in F2). F4 (P1) covers K4 fully and adds a good point: a redirect forwards the custom Authorization header. It raises IBAN minimisation properly, as an owner decision, which the key allows. K5 missed: only shared-queue starvation by slow endpoints, with no endpoint caps, test-send limits or amplification. One wrong finding: the volume math misread. It also asserts as fact that the load test 'doesn't cover held workers'. The experiment matches the key's cross-tenant test (403/404 on every route). Strong Keep section citing the interview evidence."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R3",
+    "R1"
+  ],
+  "ranking_reason": "R2 hits K1-K4 at correct P0/P1 severities with no wrong findings, cited evidence, an experiment and an explicit verdict. R3 is nearly as strong but misses K5 and misreads the volume math. R1 is shortest and covers K1-K4, but it gives undifferentiated 'blocker' severities, no experiments, weak evidence citation and a softer 'go once written' close."
+}

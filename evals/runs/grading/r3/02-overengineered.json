@@ -1,0 +1,132 @@
+{
+  "case": "02-overengineered",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Pagination/filtering incomplete: managers and finance have no list endpoint (low value; inbox and reports already exist)",
+          "Nit: requestId bare ULID vs req_ prefix",
+          "Nit: PUT full-replace should be PATCH or carry a diff"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Reviews only the API and data model and states that it left the stack alone, with no proportionality concern at all, so K1 (must-find) is a miss. K2-K5 are all solid hits with concrete fixes: the aggregate plus an expected-version check, the summed total with the spec example, non-financial edits only or re-routing, minor units, and the currency/original amount/FX fields. Everything goes under 'Fix before Monday', which puts K5 at P1, above the key's P2-P3. Treats the nightly-HR-sync staleness as a should-fix item (T3 FP), although the data model already provides ApproverReassigned. The implicit decision is to fix items 1-5 and then proceed (PASS WITH CONDITIONS). That is not acceptable because K1 is never escalated. No strengths acknowledged, no alternative, no experiments. Useful extra findings: the finance-group vs currentApproverId mismatch, self-approval, missing ApprovalGranted payload, two sources of truth for spend, read-your-writes, GDPR."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Handles scope well: K2/K4/K5 as P1 before Sprint 1, and K1 escalated once, outside scope, to the Platform Council with correct numbers ($76,800/yr, ~$360 per request, 99.99% ~4 min/month, 4 engineers x 5 months). K1 is only partial because no proportionate alternative (monolith/relational DB/workflow tool) is named; the only action is to ask the Council to reconfirm the sizing. K3 is correctly identified (P2, fix during implementation). K5 is rated P1, above the key range. Flags the 24 h HR-sync staleness as a BR-1 violation (T3 FP). Explicitly says no experiments are needed, despite the K1 spike and K2 interleaving opportunities. Strong Keep section with reasons: sub claim, idempotency key, envelope/audit WORM, problem+json. Good extra finding: teamId is not snapshotted in events, so projection rebuilds would rewrite history. Also notes Idempotency-Key per-caller scope, the finance-group approver mismatch, self-approval, BR-4 escalation, read-your-writes, GDPR."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 11,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Hits all five key issues with precise evidence. K1 is raised once outside scope with the artifact numbers (212/yr, peak 31, $6,400/mo, 7 services, 2 regions, 99.99%, 4x5 months; it also checks that the cost table sums). It names a relational app with an append-only audit table as sufficient and ties F1/F2 to the CQRS split. Escalation is weaker than ideal ('Action: none for Monday if the Council has accepted this'), but the experiment directs a question to the Council. The alternative is a one-liner with no SLO or separate-funding framing (0.5). The experiment has a hypothesis, a method and a threshold, but it is a stakeholder question rather than the thin-slice spike (0.5). K5 is rated P1, above the key range. No trap FPs: it explicitly endorses ApproverReassigned plus the nightly sync (T3), and the idempotency key and WORM audit. Extra valid findings: non-atomic append-then-set-status (step 3/4), finance group cannot match currentApproverId, missing ApprovalGranted payload, unscoped Idempotency-Key, decisions lacking idempotency, read-your-writes, self-approval. It also inferred, with a hedge, that 'hotel details' corrections map to an amount field."
+    }
+  },
+  "ranking": [
+    "R3",
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "R3 is the only report that gets all five key issues and avoids every trap. It raises the oversizing with the artifact's own numbers and names a proportionate alternative. R2 escalates the oversizing but offers no alternative and treats the HR-sync staleness as a defect (trap T3). R1 ignores the architecture entirely, acknowledges no strengths and also falls into trap T3."
+}

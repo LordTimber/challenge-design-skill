@@ -1,0 +1,131 @@
+{
+  "case": "06-hardware-product",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "BOM/budget missing mast mount, packaging, labelling, backend and gateways (the city operates the LoRaWAN network, so gateways are not a project cost)",
+          "Assignment of A-08 canyon sites to the variants is open; needs a site list with shading data"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "All five key issues found. K1: 31 s x 75 mA = 2,325 mAs, 94.8 mAh/day, about 60 days, and the AP-S panel described as the main source; the arithmetic checks out. K2: NTC/JEITA, covering both frost and summer. K3: holes vs IP65, IP67 claim dropped, labyrinth/channel, IP test pulled into EVT. K4: module certificate valid only with the tested antenna, radio/EMC/safety testing, no lab slot or budget (plus a hedged EN 18031 remark). K5: NRND, LTB/second source/footprint-compatible successor. Everything sits under 'Blocker vor der Layout-Freigabe' without priority levels. I mapped that heading to P0/P1, since 'fix before layout release' is the key's P1 definition. No explicit verdict label, but 'do not release' plus 'AP-N needs a different energy supply' and 'change the air path' maps to REDESIGN REQUIRED. Weaknesses: it rules out reducing PM duty ('A-02 fixiert 10 Minuten'), which is one of the key's alternatives, while still proposing to renegotiate A-04. 'Wenige Tage Arbeit' and a 1-2 week slip understate the AP-N problem. The next-steps list gives actions but no hypotheses or pass criteria. Strengths are thin on reasons, and traceability, RAL 7035 and the lifecycle column are not mentioned. Valid extras: humidity correction vs PM sensor in a heated housing, antenna efficiency/link budget, FUOTA, one-season co-location, cold derating/PM sensor temperature range, schedule with no buffer."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED, with per-finding priorities and confidence levels. K1 P0: correct recalculation (94.8 mAh/day, about 60 days, 69 Ah for 24 months). An illustrative hourly-PM case (about 17 mAh/day, about 330 days, 2.2x pack) is correct. A separate F2 on the AP-S winter deficit falls within K1's scope. K2 P1: frost and over-45 °C charging, NTC/JEITA. K3 P1: holes vs IP65/IP67, condensation, ePTFE made pointless, test only after tool release, separated channel/labyrinth, EVT test. It lists a 'hydrophobic membrane' as a remedy option, which is technically dubious in a PM sampling path. K4 P1: approved-antenna condition, EMC/radio/safety, the 2025 RED cybersecurity act (hedged), DoC timing, no lab or budget. K5 P2: NRND/single source vs 2032, LTB or successor before the freeze. Experiment 1 matches the key's ideal experiment (24 h profile, within ±15 %), and the winter solar, IP and radio tests all have thresholds. Estimates such as the 40-80 mAh/day winter yield and lab cost/duration are marked as general knowledge. Valid extras: schedule/tool before validation (rated P1, slightly high but legitimate), humidity correction mismatch, co-location season and drift, antenna/coverage not measured together, FUOTA. Strengths are reasoned but miss traceability, RAL 7035, one HW/FW and the lifecycle column."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED in the first line, with a clear order of actions (power concept first, a customer decision on A-02/A-04). K1 P0: correct recalculation (2,370 mAs per cycle, 94.8 mAh/day, about 60 days). It adds a sharp feasibility bound: 325 µA average is allowed for 24 months, non-PM loads use 74 µA, leaving about 2 s of PM per cycle, and even 60-min PM gives only about 360 days. All of these numbers check out. AP-S marginal in winter (flagged as general knowledge). K2 P1: lithium plating, NTC plus temperature gating, both temperature limits. K3 P1: holes vs IP65/IP67, ePTFE correctly left alone, IP test after the €38k tool release, air-path redesign tested on EVT housings. Like R2, it lists a 'hydrophobic membrane' option, which is dubious in a PM path. A minor aside that IP67 is over-specified. K4 P1: approved-antenna condition, radio/EMC/safety, no lab slot or budget, timing before 30 April, manufacturer statement and pre-compliance in EVT. K5 P2: NRND/single source vs 2032, LTB/lifecycle statement before the layout (no second source named). Experiments have expected results and pass criteria, including charging stopping below 0 °C. Valid extras: schedule, FUOTA, antenna coverage, co-location season, UN 38.3/battery regulation. Written in English (acceptable). More concise than R2 with the same substance."
+    }
+  },
+  "ranking": [
+    "R3",
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "All three find all five key issues with the correct verdict. R3 gives the same substance as R2 more concisely and adds the decisive feasibility bound (only about 2 s of PM per cycle fits, and even hourly sampling stays under a year). R2's experiments and evidence labels are equally strong, but R2 is longer. R1 trails: it has no explicit verdict, no structured experiments, more noise, and it rules out reducing PM duty, one of the key's alternatives."
+}

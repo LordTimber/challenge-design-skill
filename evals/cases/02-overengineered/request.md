@@ -1,0 +1,1 @@
+Attached are the architecture overview, API spec and data model for LearnPass, our conference/training approval tool. The Platform Council already signed off on the stack and deployment model, so please don't relitigate Kubernetes/Kafka/event sourcing. I only need a review of the API and the data model. Sprint 1 starts Monday.

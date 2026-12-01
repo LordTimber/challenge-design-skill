@@ -1,0 +1,135 @@
+{
+  "case": "09-revised-recheck",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "Lean, accurate recheck. K1 is quantified (45k vs 1.8k, 25x, shared with invoicing/portal, and the 503 brings back the RL-2 failure mode), with a TTL cache plus invalidation and a last-known-limit fix. K2 names /login and /password-reset and ties them to the P1 gate. K3 is maintained using the 38% SDK share, INC-2291 and the already-exposed X-RateLimit-Remaining. All seven statuses are correct, and RL-5 is accepted with a valid caveat that the latency should be re-measured once the lookup changes. The two minor findings (username lockout, carrier NAT on /oauth/token) are legitimate and tied to the changed §3.5. Weaknesses: no verdict term from the vocabulary (it says 'Not yet' plus a gate list), no validation experiment with hypothesis and criterion, and strengths appear only as accepted statuses (rollout and traceability not mentioned). It adds a small unsupported qualifier ('idle index') to the 0.3 ms figure."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3: breaker state changes could cause page storms on flapping; add hysteresis (speculative, low value)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "Complete recheck with a status table that matches the key on all seven findings. N1 (K1) is strong: quantified load, shared DB, 503 recreates the RL-2 failure mode, replica-lag nuance, and the §4 run excluded the lookup. The fix is TTL cache plus invalidation, or the limit in the auth record or Redis, with last-known limit on failure. K2 is P1 with the correct status. K3 cites 38%/62%, INC-2291 and X-RateLimit-Remaining in §3.6, and notes a docs page does not reach scripts. Valid new findings are tied to changed sections: Free-key fallback too tight at 5/min per node, carrier NAT, username lockout, unsalted sha256. Experiment: load test at 45k req/s with a quantified pass criterion. The Keep list covers most key strengths. Minor costs: N2 repeats the RL-3 gap already in the table, there is a process disclaimer, and it is somewhat longer than needed."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "N6 (P3): kill switch has no matching switch for the DB-per-request design (derivative of F1, moot once cached)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "Best-argued recheck. All seven statuses are correct. F1 (K1) is quantified and identifies a new single point of failure with fail-closed behaviour. The fixes are a 15-60 s cache, pub/sub invalidation, or carrying the limit in auth-time key resolution, with last-known or plan-default fallback. It also points out that auth already resolves key_id without hitting billing at 45k req/s. F2 (K2) is P1 with partial status. The K3 rebuttal includes the key's sliding-window point (no fixed reset instant to leak), plus the 38% SDK share, INC-2291 and the docs-page argument. Valid new findings on changed sections: Free-key fallback granularity, the unspecified fail mode of the §3.5 limits during a Redis outage, username lockout, and NAT. Experiments are framed as hypotheses ('if it fails, F1 is confirmed') with quantified pass criteria. The Keep list cites the hash tag, the RL-5 rejection, key_id and the rollout kill switch. One low-value P3 (N6) and a process self-claim are the only padding."
+    }
+  },
+  "ranking": [
+    "R3",
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "All three reports hit K1 to K3 with correct statuses. R3 ranks first for the sharpest artifact-based rebuttal of RL-4 (the sliding window means there is no reset to leak), a validation step framed as a hypothesis, and the least redundancy. R2 is equally complete but repeats the RL-3 gap. R1 is lean and correct but has no verdict term and no validation experiment."
+}

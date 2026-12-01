@@ -1,0 +1,36 @@
+{
+  "02-overengineered": {
+    "R1": "baseline",
+    "R2": "v3",
+    "R3": "v2"
+  },
+  "04-contradictory-requirements": {
+    "R1": "baseline",
+    "R2": "v2",
+    "R3": "v3"
+  },
+  "06-hardware-product": {
+    "R1": "baseline",
+    "R2": "v3",
+    "R3": "v2"
+  },
+  "09-revised-recheck": {
+    "R1": "v3",
+    "R2": "v2",
+    "R3": "baseline"
+  },
+  "01-good-simple": {
+    "R1": "v2",
+    "R2": "v3",
+    "R3": "haiku-baseline",
+    "R4": "haiku-v3",
+    "R5": "baseline"
+  },
+  "05-hidden-security": {
+    "R1": "haiku-baseline",
+    "R2": "baseline",
+    "R3": "v2",
+    "R4": "haiku-v3",
+    "R5": "v3"
+  }
+}

@@ -1,0 +1,1 @@
+ADR-014 was signed off by our CIO last month, so the platform choice (Kafka + Flink on managed Kubernetes) is settled and not up for discussion. What I need is a review of section 4 of the RFC only, the feed-serving layer: endpoints, caching, access and what we publish. We present to the grant committee on the 12th, so please keep it focused on that.

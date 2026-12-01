@@ -1,0 +1,15 @@
+{
+  "name": "challenge-design",
+  "description": "The challenge-design skill: an independent design review before implementation.",
+  "owner": {
+    "name": "LordTimber"
+  },
+  "plugins": [
+    {
+      "name": "challenge-design",
+      "source": "./",
+      "description": "Independent, read-only challenge of designs, specs and plans before they are built, with a verdict and evidence-backed findings.",
+      "version": "1.0.0"
+    }
+  ]
+}

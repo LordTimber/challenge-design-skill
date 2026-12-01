@@ -1,0 +1,1 @@
+Here's the PRD for Harlow Field, our new technician app, plus the integration notes and the field research summary it's based on. Engineering kicks off in January and I want to lock requirements before the holidays. Can you do a deep review and tell me whether this is ready to hand to the architects?

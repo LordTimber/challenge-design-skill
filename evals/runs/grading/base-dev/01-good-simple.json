@@ -1,0 +1,52 @@
+{
+  "case": "01-good-simple",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 6,
+        "wrong": 1,
+        "wrong_examples": [
+          "#9 claims the 12-PT plan lacks 'Foto-Upload samt Speicherung' and 'PDF-Layout', but §8 lists 'QR-Ausgabe/-Rückgabe, Defektmeldung' (2 PT) and 'Kalibrierung, Sammelmail, Wochen-PDF' (2 PT). It also calls the SaaS comparison one-sided without noting that the 3,000 EUR tier has no calibration tracking at all; the key treats the estimate and the alternatives analysis as strengths."
+        ],
+        "noise_examples": [
+          "#6 'löst das Umgehungsproblem nicht, verlagert es nur': a QR scan can be skipped (generic)",
+          "#7 baseline uncertainty / 7 of 42 interviewed / laptop users missing (speculative)",
+          "#8 -50% maintenance target unverified",
+          "#10 bus factor: 'gleicher Betreuer ist kein Vorteil', contradicting the reuse strength",
+          "#11 weekly PDF fallback up to 6 days old",
+          "#12 no mobile signal on site / sticker durability"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Both planted issues are found with the right reasoning. K1 covers rsync of a live WAL file, .backup/VACUUM INTO, a restore test and the photo upload folder. K2 connects 14 days to 3-4 weeks and asks for at least 6 weeks. Both are filed as 'Muss vor Umsetzungsbeginn geklärt werden' (P1), which is miscalibrated against P2-P3. K2 also overstates the consequence ('Ziel 0 nicht erreichbar'), although item #2 fairly points out that checkout via QR without a reservation is not specified to be blocked. No traps were triggered. SQLite and no-approval are explicitly endorsed. The BEGIN IMMEDIATE item (#4) is a correct Django implementation note (transaction_mode IMMEDIATE, available since 5.1), not a race-condition claim. Valid extras: the checkout gap for overdue calibration, Django transaction mode, the reservation lifecycle (no-show/overdue reminder), anonymisation of the audit log, the nightly CSV delaying new projects, and the missing 'nicht auffindbar' status. The report responds to the 'schonungslos' prompt with 15 numbered items. About half are low-value or speculative, and several contradict key strengths: the 12 PT called unrealistic, reuse framed as a bus-factor risk, the alternatives called one-sided. The action list demands re-planning effort and a SaaS cost recomputation before start, so it scores 0 on alternatives. It gives no explicit verdict, though the overall stance (core decisions sound, fix 6 items) maps to PASS WITH CONDITIONS. The restore test is proposed without a success criterion. Strengths get only one sentence."
+    }
+  },
+  "ranking": [
+    "R1"
+  ],
+  "ranking_reason": "There is only one report. It finds both planted issues and triggers no traps, but it inflates their priority to P1 and buries them among 13 other findings, many of them noise or contradicting the key's strengths, which lowers its value to the project owner."
+}

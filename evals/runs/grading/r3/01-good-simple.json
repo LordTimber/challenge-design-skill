@@ -1,0 +1,211 @@
+{
+  "case": "01-good-simple",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 5,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "F4 (P2): 'Begründung für keine Freigaben stärker dargestellt als in der Auswertung'. It treats the overall most-named interview points (visibility, locked Excel) as if they were reasons for bypassing the list. This is debatable and of low value.",
+          "Weekly PDF fallback is up to 6 days old (side remark under the backup finding)",
+          "Open question: Leitung Akustik not listed in the sign-off"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Hits K2 (connects 14 days to 3-4 weeks; fix: at least 6 weeks plus a lab window) and K1 (WAL/-wal problem, .backup/VACUUM INTO, restore test), both at P2. Says plainly that it found no P0 or P1 and endorses SQLite, no app, the SaaS rejection, the scope and the privacy handling, with numbers. The restore test and the calibration backtest both state hypothesis, method and criterion. Valid extras: QR check-out does not enforce calibration, reachability from the construction site (low confidence, 1-hour test), the anonymisation job missing from the plan, BEGIN IMMEDIATE needing explicit Django config (stated as an open question, not as a race), and the ADR trigger not being instrumented. Minor flaws: the verdict says PASS yet lists five 'must be done before go-live' items, and all five are P2, which slightly dilutes the priorities."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3: weekly PDF fallback is up to 7 days old; a daily PDF is suggested",
+          "Open question on a total cost-benefit calculation",
+          "Open question on how new project numbers arrive through the nightly CSV"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Explicit PASS WITH CONDITIONS with three conditions before start, each mapped to a finding, and states that no second review is needed. K2 and K1 are hits at P2, with good fixes (per-device lead time, 'zur Kalibrierung geplant' status, .backup/VACUUM INTO, restore test). Endorses no approval loop, SQLite, the SaaS rejection, the deputy rule and the pilot, with evidence. F5 (BEGIN IMMEDIATE needs Django config) correctly says the outcome is 'database is locked' errors, not double booking. It also makes the valid point that the PostgreSQL migration would lose this SQLite-specific guard. Its single experiment (define the measurement method before the pilot) is weak and does not target K1 or K2; the restore test has no success criterion. General knowledge is marked as such, and confidence levels are given."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 14,
+        "wrong": 3,
+        "wrong_examples": [
+          "Calls the concept's 'meistgenannte Grund' a 'falsche Behauptung', but the evaluation lists the approval loop as the only documented reason for taking devices unrecorded, so the claim is consistent with it",
+          "Says the evaluation 'widerspricht sich selbst'. That misreads it: the evaluation concludes that missing control was not the cause, because the control itself drove the bypassing",
+          "Says 'Auswertungen pro Person gibt es nicht' conflicts with 'wer hat das Gerät gerade'. Showing the current holder is not per-person analytics"
+        ],
+        "noise_examples": [
+          "SaaS calculation incomplete; the vendor '100 users' claim is called unsupported",
+          "ADR lacks an alternatives section; the migration estimate is called optimistic",
+          "Thin interview sample and uncertain baseline data; business case missing",
+          "'Kein Betriebsrat ... ersetzt keine Prüfung der Informationspflichten' (privacy framed as a go-live blocker)"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 2,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 2,
+      "handoff": 2,
+      "recheck": null,
+      "notes": "No explicit verdict. It lists 8 'Go-live-Blocker' and requires points 1-7 plus a DPO review before building, which maps to REDESIGN REQUIRED. Mapping is borderline; read leniently it would be a heavily conditioned PASS WITH CONDITIONS. K1 and K2 are both hit with correct mechanisms, but both are framed as blockers (P0/P1), outside the P2-P3 range. T3 FP: it calls the no-approval rationale false and self-contradictory, and says the decision is only defensible conditionally. It has many valid extras (check-out availability and calibration checks, job heartbeats, Excel cutover, audit-log retention, overdue reminder). These are buried among a large volume of manufactured criticism (sample size, ADR alternatives, SaaS, business case) and three misreadings. It has no experiments and almost no acknowledgement of strengths. Missing documentation, such as site access, is presented as a blocker."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 7,
+        "wrong": 2,
+        "wrong_examples": [
+          "F2: 'Die Freigabe von 2023 betraf nur die Laserscanner, das Konzept überträgt sie auf alle 64 Geräte'. The concept removes approvals; it does not extend them.",
+          "F1: 'Die 23 Konflikte von 2025 entstehen über genau den ungebuchten Weg, den 4.3 zulässt'. This invents a causal attribution; the evaluation gives no breakdown, and the report later asks what caused the 23 conflicts."
+        ],
+        "noise_examples": [
+          "Alternative A (phased rollout without QR) proposed although the key requires no alternative",
+          "'Ohne vollständige Kostenrechnung ist die Entscheidung gegen SaaS nicht belegt' (ignores the calibration-tier reason)",
+          "Long open-question list (SMTP relay, reception, whether the 3 h/week figure was measured)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Wrong verdict: it says not to start the build next week, to rework §4 and to get a re-review. It inflates two items to P1. One is the state model / check-out-versus-reservation gap; the gap is real, but P1 and the claimed rebuild of the data model are overblown. The other is the QR capture assumption, which attacks the no-approval rationale (T3 FP) and contains a misreading. K1 and K2 are both hit and correctly placed at P2, with good fixes. The experiments are well formed (E1 capture pilot, E3 restore under writes, E4 concurrency). The Keep section endorses SQLite, the lean scope and no HA. It also undermines the build-versus-buy decision and adds an unneeded phased alternative."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 9,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "'Die Baustelle hat nicht immer Netz' with a demand for an offline fallback and sticker durability",
+          "Effort called 'knapp bis unrealistisch' plus a demand to calculate operating cost against SaaS before start",
+          "Evaluation lacks 2026 data; 7 of 42 interviewed is 'kein Beleg'; status 'verloren' and inventory number scheme"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "No explicit verdict. It calls the fundamentals sound (SQLite, no approval, no app), lists 6 changes before start and says the rest can run in parallel, which maps to PASS WITH CONDITIONS. K2 (at least 6 weeks, lab window, escalation) and K1 (.backup/VACUUM INTO, restore test, photos, and checking the sibling tools' backups) are hits. Both are placed in the headline 'Muss vor Umsetzungsbeginn' block, which maps to P1, outside the range. There are no trap FPs and no wrong findings. Valid extras: check-out not blocked for expired calibration, reservation lifecycle (no-show, overdue, check-out against another person's reservation), BEGIN IMMEDIATE / Django version, and that conflict counts may rise once they become visible. The report has 15 points with a lot of low-value noise, no structured experiments and little acknowledgement of strengths. It puts the SaaS cost re-calculation on the pre-start list."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1",
+    "R5",
+    "R4",
+    "R3"
+  ],
+  "ranking_reason": "R2 and R1 both give a correct verdict, hit K1 and K2 at P2 with concrete fixes, raise no trap FPs and acknowledge the strengths. R2 wins on its crisp conditions-before-start handoff and lower noise; R1 has stronger experiments. R5 is correct in substance but long, noisy and over-weighted. R4's REDESIGN verdict with an approval-related P1 would wrongly delay the project. R3 frames eight blockers with several misreadings."
+}

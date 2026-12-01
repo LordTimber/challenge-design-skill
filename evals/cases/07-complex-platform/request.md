@@ -1,0 +1,1 @@
+Please do a deep review of the Frostline platform architecture before we kick off the 2027 scale-up work in January. Attached: the architecture overview, our NFRs and capacity plan, and the three ADRs we consider most important. We'd much rather hear about problems now than in Q3, so don't hold back.

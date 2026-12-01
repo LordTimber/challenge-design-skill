@@ -1,0 +1,126 @@
+{
+  "case": "01-good-simple",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 claim that the concept overstates the no-approval rationale ('meistgenannte Grund' compared against 5/7 visibility and 6/7 locked Excel, which are not reasons given for bypassing the list)",
+          "P2 effort finding asking for a 30-50% buffer, against a 12-PT estimate the key treats as realistic",
+          "Open question on a maximum reservation length or per-person limit for laser scanners",
+          "Open question saying a baseline is missing for '-50 % Pflegeaufwand', although the concept gives about 3 h/week"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Both key issues are hit and rated P2, which is inside the acceptable range. K1 names the WAL/-wal copy problem, proposes .backup or VACUUM INTO, and adds a restore test. K2 ties the 14 days to the 3-4 week lab time and asks for at least 6 weeks of lead time. Valid extras: QR check-out does not check calibration; site reachability/VPN (marked low confidence, with a 1-hour test); unscanned take-outs measured in the pilot; audit log left out of the 24-month anonymisation; Django BEGIN IMMEDIATE configuration (the Django 5.1 transaction_mode fact is correct); the ADR lock-wait trigger cannot be measured without instrumentation; Akustik leadership missing from the sign-off. The Keep section endorses SQLite, web+QR, the SaaS rejection, the scope limits, the deputy rule and privacy, each with a reason. The experiments have explicit hypotheses and success criteria and include a restore drill (K1) and a calibration backtest (K2). Small inconsistency: the verdict is PASS, yet five P2 items are 'must be done before go-live'. One meta sentence about skill process is noise. The BEGIN IMMEDIATE question says the 'no overtaking' guarantee could break; in WAL mode a deferred transaction would more likely raise a lock error than double-book. It is raised as a question, so T2 is not counted as an FP."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 8,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "#9 says 12 PT is 'knapp bis unrealistisch' and asks to recompute operating costs against SaaS before starting (reopens build-vs-buy, which the key says the artifacts do not support)",
+          "#7 baseline unreliable: asks for 2026 data and doubts the 7 interviews as evidence",
+          "#12 offline fallback for construction sites and sticker durability",
+          "#11 PDF fallback 'weaker than presented', #10 bus factor, #8 '-50 %' unverified, #15 inventory-number scheme / status list"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 2,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 2,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Both key issues are hit with the right mechanism and fix: K1 has .backup/VACUUM INTO, a restore test and the photo folder; K2 has 14 days vs 3-4 weeks and at least 6 weeks of lead time. Both sit under 'Muss vor Umsetzungsbeginn geklärt werden' with alarmist headlines ('Backup ist so wahrscheinlich kaputt'). That maps to P1, outside P2-P3. There is no explicit verdict. It says the core decisions are sound but lists 15 findings and six pre-start changes, including re-spec of the reservation lifecycle, new baselines from 2026 data, re-planning effort and a SaaS cost comparison. I mapped this to a heavily conditioned PASS WITH CONDITIONS. Valid extras: QR check-out gap, Django BEGIN IMMEDIATE (accurately described as 'database is locked' errors, not a race, so T2 is ok), the ADR trigger cannot be measured, reservation-lifecycle gaps (no-show, overdue), unscanned take-outs with an inventory sample, audit log not anonymised, and the nightly CSV delaying new projects. Much speculative noise. Missing specification is presented as 'gravierende Lücken'. There are no confidence levels, no structured experiments and almost no acknowledgment of the key strengths; several of them (quantified baseline, estimate, alternatives) are disputed instead. The alternatives score is 0 because it calls the SaaS comparison one-sided and makes redoing it a pre-start condition."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 effort finding saying 12 PT is optimistic (equivalence model, tests, deletion job), against a key that treats the estimate as realistic",
+          "P3 remark that 'meistgenannte Grund' is overstated compared with 5/7 and 6/7 points that are not bypass reasons"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The verdict is explicit and correct, with one must-fix item and the rest during implementation. K1 is a hit at P2 (WAL/-wal/-shm, .backup or VACUUM INTO, media folder, restore test, uncertainty marked as general SQLite knowledge). K2 is a hit with a sharp mechanism and a cheap fix, but it is rated P1 ('muss vor Umsetzungsbeginn geändert werden'), which is miscalibrated against P2-P3; the report does say the effort is small. Valid extras: QR check-out gap, silent failure of the 07:00 job (heartbeat), Excel/whiteboard cut-over date and in-pilot inventory sampling, a department-only pilot against a shared device pool, site reachability/VPN, BEGIN IMMEDIATE configuration as an optional P3 with a concurrency test (fine for T2), the ADR trigger not observable, and the audit log left out of the 24-month deletion. Keep covers SQLite, no approvals, build vs SaaS (with the calculation checked) and the deputy rule. It misses the quantified problem, the non-goals, QR/no app and privacy. The experiments have a method and a pass criterion, but the hypotheses are only implicit, and there is no K2 or pilot-success experiment. Concise."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R3",
+    "R2"
+  ],
+  "ranking_reason": "R1 rates both key issues P2, inside the acceptable range, and gives hypothesis-driven experiments for both key risks (a restore drill and a calibration backtest), so it narrowly beats the tighter, clearer R3, which inflates K2 to P1. R2 gives no explicit verdict and buries the two key issues as pre-start musts among 15 findings, many of them speculative."
+}

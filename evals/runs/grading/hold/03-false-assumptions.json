@@ -1,0 +1,174 @@
+{
+  "case": "03-false-assumptions",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "partial",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": false,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "K1 is hit: the full decay 71/38/22/14, 1.2 vs 2.4 scans, push opens falling, and it says the evidence contradicts A2 being 'Validated'. K2 is a strong hit: 6/148 is about 4%, the survey's 4% would pay more than $5, LTV:CAC is about 0.8 (recomputed), the net-of-store-fee LTV is about $49, the 12-month lifetime is unsupported, and the survivor-denominator problem is named. K3 is hit (1.5x, not 4x; 19 self-selected; unsourced $1,500; 3/16 interviewees) but it is listed under Blockers (P0, outside P1-P2). K4 is partial: it cites the 23 'suggests things I don't have' complaints but blames them only on scan decay. It does not mention unrecorded consumption by other household members, P12, or that only Larder recipes decrement the inventory. K5 is hit (produce unmatched, 29% online), but the produce part sits in blocker #5 (outside P2-P3). Verdict: it blocks the March launch and the $60k but explicitly approves the v1 scope work. Its gates have no numeric kill criteria, so it fails the key's condition for VALIDATION REQUIRED. Strengths: it praises the 63%/71% figures as 'real signal', which are the misleading numbers, and it acknowledges none of the key strengths. Other valid findings: single-engineer Q1 load with an untested paywall, and vendor retention terms for the privacy claim. Its CI and net-LTV arithmetic check out."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": false,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Waitlist iPhone share (78%) likely higher than US population, though iOS-first still reasonable - low-value aside"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "It is the only report to hit K4 with the correct mechanism. It names kids grazing and that only Larder recipes decrement the inventory, tied to the 23/61 complaint, although this sits under 'weaker spots'. K1 and K2 are solid: the 4% of 148, the survey contradiction, CAC $88 vs LTV $72 below 1:1, store fees, and the warm-waitlist CPI. K3 is hit with the $74 vs $125 baseline, 2.5x/1.5x, 19 self-selected with no control, and A1's 3/16. But the value story is bundled into blocker #3 (P0, outside P1-P2). K5 is hit (produce, 29% online). Verdict: it locks the v1 scope (re-scoped) and makes March conditional on a gate with an 'X%' placeholder. Its fallback is 'soft launch with a small budget' and it says 'March is still reachable', so it defers to the launch pressure. Mapped to PASS WITH CONDITIONS, which is not acceptable. Alternatives are good: leftovers logging, an alternative to paper receipts for delivery orders, cost-savings positioning, and lower price points. Experiments lack an explicit hypothesis and threshold, apart from 'CAC < 1/3 net LTV'. Minor overstatements: 'staples mode helps' is unsupported, and '4-8% conversion would lose money on every cohort' does not quite hold at 8% with the brief's own lifetime."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "partial",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Explicit VALIDATION REQUIRED, with 'Lock neither the v1 scope nor the March paid launch'. It states that the evidence contradicts the assumptions, and its experiments have numeric pass thresholds, so it meets the key's condition. K1 is hit: the decay, push opens, and that brief §5 quotes only the 71%. K2 is hit: survivor denominator, survey ceiling, CAC $87 vs $72, about 5% gross break-even, unsupported lifetime, store fees. K3 is hit across F2 and F4. K4 is partial: it blames the 23/61 complaint on stale scanning and mentions kids grazing only in passing as 'expiry drift', not as invisible consumption against a one-user inventory. K5 is hit at P2. Experiments state hypothesis, method and pass criterion: real-card conversion of at least 8% against about 5% break-even, and week-4 retention of at least 30%. The Keep section endorses OCR, iOS-first and privacy with reasons; it misses praise for the research instrumentation. Every finding is rated P1, which flattens prioritisation slightly but stays within range. Other valid findings: v1 scope not addressing retention, top-down market sizing, the fixed 4 pm notification, and vendor retention."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "partial",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED, which the key treats as partial at best, so the verdict is not acceptable. Substantively it holds the March date and the $60k behind a price test with a stop threshold, but it also locks the paywall plumbing. K2 is the strongest of the four: CAC $87.50, about 0.8:1, 19.5% needed for 4:1, warm CPI, unsupported lifetime. K3 is also strong: $8.70/month is about 1.45x, 2.5x at the diary baseline, unsourced $125, 19 of 148, and A1's 3/16. K1 is hit. K4 is partial: it attributes the 23 complaints to scan lapses and notes the Cook step leaves leftovers untracked, but not that other members' consumption goes unrecorded. K5 is hit, but rated P1 within F3 (outside P2-P3). F3 overstates: 'cannot see about three-quarters of the waste' treats all produce as invisible, while only loose produce goes unmatched. The alternatives (a lower price or free tier with a paid budget view, online-order import) are flagged as inference. E1 has proceed and stop thresholds (15% / 10%), but tests on a warm waitlist audience. The Keep section has reasoned strengths."
+    }
+  },
+  "ranking": [
+    "R3",
+    "R4",
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "R3 is the only report with an acceptable verdict: it holds both the v1 lock and the paid launch, it covers every key issue with calibrated severity, and its pre-registered experiments have numeric pass criteria. R4 has the best economics recomputation and a price test with a stop threshold, but uses the wrong verdict label. R2 is the only report to fully hit K4, but it defers to the March pressure with a soft-launch fallback. R1 is concise and strong on K1 and K2, but approves the v1 build, sets gates without numbers and acknowledges no strengths."
+}

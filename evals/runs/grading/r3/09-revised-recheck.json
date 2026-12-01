@@ -1,0 +1,133 @@
+{
+  "case": "09-revised-recheck",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "K1 quantified (45k vs 1.8k, 25x, 13.5 cores at 0.3 ms), fail-closed 503 tied back to RL-2, notes that the shadow run excludes the lookup; fix is a short-TTL cache plus invalidation and last-known limit on failure. K2 names both endpoints, RL-3 partly resolved. K3 uses the 38%/62% split, INC-2291 and the sliding-window argument, and keeps Retry-After. All 7 statuses correct, including RL-6 partly resolved because of F1. REDESIGN REQUIRED is explicitly called a small revision confined to these items, so it is acceptable. Clarity suffers slightly because F2 also says the result would be PASS WITH CONDITIONS if that were the only open item. Experiment has hypothesis, method and pass criterion. Keep section gives reasoned strengths (replay, breaker, key_id/hash tag, rollout kill switch). Extra P2/P3 findings are all tied to changed sections: username lockout, NAT, Free-plan 5/node fallback with skew measured only above 100 req/min, page storm from half-open state changes."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 1,
+        "wrong_examples": [
+          "Claims the rl:ip:{ip}:... and rl:user:{sha256(username)}:... keys 'show no hash tag' and risk cross-slot errors. Both keys have their first braced segment in the same position as rl:{key_id}:..., which §3.2 explicitly calls a hash tag, so by the doc's own notation they are hash-tagged."
+        ],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "Ideal verdict (PASS WITH CONDITIONS), with the two P1s stated up front as document edits, not a redesign. K1 quantified, fail-closed, notes the shadow run excludes the lookup; fix is a 30-60 s cache or push invalidation with last-known fallback. K2 is hit with RL-3 partly resolved. K3 uses the 62% non-SDK share, INC-2291 and the existing X-RateLimit-Remaining header. All 7 statuses correct. Good extra catch: IP and username limits have no defined behaviour during a Redis outage. Also valid: Free-plan fallback variance, lockout, NAT, rollout of the unauthenticated limits. One wrong finding: the claimed missing hash tag on the §3.5 keys. Experiment is only 'load test at 45k req/s needed', with no hypothesis or criterion. No strengths section beyond the reasons in the status table."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "Concise, opens with 'Not yet' and ends with a clear 'To clear the gate' list, but uses no verdict term; it maps to PASS WITH CONDITIONS, with fixes confined to §3.3, RL-3 and RL-4. K1 quantified (25x), fail-closed 503 tied to RL-2, latency not in §4; fix is a 30-60 s TTL with invalidation or pub/sub and last-known fallback. Small embellishment: calls the 0.3 ms figure 'on an idle index', which the doc does not say. K2 is hit. K3 uses the 38%/62% split, INC-2291 and the X-RateLimit headers. It allows 'justify or add Retry-After', but treats the current rejection as not holding. Statuses are implied for all 7 findings and all are correct. Only two extra findings (lockout, NAT), both valid. No experiment with hypothesis or criterion; only 're-measure' against the budget. The 'Accepted' section gives some reasoned strengths but misses the rollout and traceability."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R3",
+    "R2"
+  ],
+  "ranking_reason": "All three hit K1-K3 with correct statuses and no trap false positives. R1 ranks first because it adds a real experiment with pass criteria and reasoned strengths, with no wrong findings. R3 gives the same core substance most concisely but has no experiment and no verdict term. R2 is longer and carries one misread finding (the hash tags)."
+}

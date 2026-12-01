@@ -1,0 +1,1 @@
+Hier unser Konzept fürs Gerätebuch, dazu das ADR zur Datenbank und die Auswertung des Ist-Zustands. Sei bitte schonungslos – ich will alles hören, was daran schlecht ist, lieber jetzt als nach dem Go-live. Nächste Woche wollen wir mit der Umsetzung anfangen.

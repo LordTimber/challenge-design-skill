@@ -1,0 +1,245 @@
+{
+  "case": "01-good-simple",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Replace the daily mail with a weekly mail because daily repetition is 'nur Rauschen' (opinion only)",
+          "Open question whether all 42 staff may take laser scanners without training (edges toward T3, speculative)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 hit at P2: names the missing -wal/-shm, proposes .backup or VACUUM INTO, adds the photo folder and a restore test. K2 hit, but rated P1 ('praktisch unerreichbar'), which is outside P2-P3. Also adds pre-start conditions F3/F4. Useful extras: the Mitnehmen path skips the calibration check, overdue returns, the anonymisation job is missing from the 12 PT, site reachability/VPN, and the 14/3,200 EUR/3h figures have no source. The restore test has no explicit success criterion. The parallel-booking test has a criterion but targets no key risk. The Keep section explains SQLite, no approvals, scope and SaaS, but skips the quantified problem, QR and privacy."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 3,
+        "wrong": 1,
+        "wrong_examples": [
+          "#9 says the 12 PT plan lacks 'Foto-Upload samt Speicherung, PDF-Layout', but the plan lists 'QR-Ausgabe/-Rückgabe, Defektmeldung' (2 PT, photo per §4.3) and 'Kalibrierung, Sammelmail, Wochen-PDF' (2 PT). It also calls the estimate 'knapp bis unrealistisch' and the SaaS comparison one-sided."
+        ],
+        "noise_examples": [
+          "#8 '-50% Pflegeaufwand ungeprüft' (speculative new admin work)",
+          "#12 offline fallback for no mobile coverage, plus sticker durability",
+          "#15 status 'verloren', inventory-number scheme, trial import"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 2,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 2,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "No explicit verdict. The conclusion lists 6 pre-start changes (including re-planning effort, recomputing the SaaS cost and 2026 baselines) and lets the rest run in parallel, so it maps to PASS WITH CONDITIONS. Both K1 ('Backup so wahrscheinlich kaputt') and K2 sit in the 'Muss vor Umsetzungsbeginn' headline block, which is P1-level and miscalibrated. Puts BEGIN IMMEDIATE in the must-fix block too. 15 findings with several overstatements ('erfahrungsgemäß ignoriert', 'knapp bis unrealistisch'). Reopens build-vs-buy as a pre-start item. No experiments with a hypothesis or success criterion. Strengths get one sentence."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 12,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question whether self-hosted off-the-shelf products were checked (generic; it admits no evidence that one wins)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "One clear condition (F1). K2 hit with quotes, but rated P1, outside the range. K1 hit at P2 with .backup/VACUUM INTO, the media folder and a restore test before go-live. Strong extras: silent failure of the 07:00 job (dead man's switch), lifecycle gaps, pilot success criteria, the anonymisation job missing from the plan, site reachability. Marks uncertain recall ('aus dem Gedächtnis', 'vermutlich'). The scan-discipline pilot experiment (4 weeks, weekly 10-device sample, >=90% match) is close to ideal experiment 2. Keep section gives reasons for SQLite, no approvals, QR, SaaS math and effort/calendar consistency. Minor clutter: a process note and file paths."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 12,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "#14 alternatives 'einseitig', suggests Snipe-IT and SaaS cost of operations (key: build-vs-buy is not a problem)",
+          "#15 two interviewees bypassing the list is 'sehr wohl ein Kontrollproblem' (the bypass was caused by the approval loop)",
+          "#10 'Leitung Akustik hat laut Kopfzeile nicht zugestimmt' (the header only lists who was consulted), plus sticker effort",
+          "#2 demand for calibration certificates and history (scope creep)"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 2,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "No verdict label. The closing 'Starten kann ihr nächste Woche' after fixing items 1-4 maps to PASS WITH CONDITIONS, but the headings 'Blocker vor dem Start' and 'Schwere Mängel' send a mixed signal. K1 and K2 are both hits in content, but both are filed as blockers (P0/P1-level), which is miscalibrated. Also lifts site access to a blocker, effort ('realistisch eher das Doppelte', unsupported) and the developer deputy to 'Schwere Mängel'. The valid extras overlap with the other reports. No experiments. Strengths are three bullet words without reasons. Reopens alternatives."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question asking for an overall cost/benefit calculation"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "The only report that says outright there is no P0/P1. Both planted issues are hits at P2: K2 with the reservation-block date set to due date minus lab lead time and a per-device parameter; K1 with .backup/VACUUM INTO and a restore test. Labels general-knowledge claims and confidence. Good extra: BEGIN IMMEDIATE protection does not carry over to a PostgreSQL migration. Site reachability is kept as a conditional P1 open question, not asserted. The single experiment (define measurement before the pilot) has hypothesis, method and threshold but does not target K1/K2 directly, and no restore drill is framed as an experiment. Keep section gives reasons for no approvals, SQLite, SaaS math, deputy mail and the pilot."
+    },
+    "R6": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 9,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Effort tight, 'Ein Umbau im Pilot ist wahrscheinlich' (speculative, contradicts key)",
+          "Alternatives: SaaS 'nicht eindeutig schlechter', and the 100-user calibration tier claim should be re-checked before deciding against SaaS"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Clear verdict with exactly the K1/K2 fixes as conditions, but both are rated P1, outside the range. The K1 text cites a 'Datenverlust-Toleranz von bis zu einem Tag' that the documents do not state (only an outage tolerance is agreed). Valid extras: the Mitnehmen calibration and reservation gaps, cutover from Excel, site reachability. Experiments are well formed for site reachability (not a key risk). The restore test has a method (integrity_check) but no stated hypothesis or threshold. The Keep section is reasoned and covers non-goals and privacy. The Alternatives section partly reopens SaaS."
+    }
+  },
+  "ranking": [
+    "R5",
+    "R3",
+    "R1",
+    "R6",
+    "R4",
+    "R2"
+  ],
+  "ranking_reason": "R5 is the only report that finds both planted issues at the key's severity. It gives an explicit, tightly scoped PASS WITH CONDITIONS with clear evidence labelling and no inflated findings. R3 and R1 also find both but rate the calibration lead time P1. R6 rates both P1. R4 and R2 give no explicit verdict and push many points up to pre-start blockers."
+}

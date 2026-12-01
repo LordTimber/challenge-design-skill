@@ -1,0 +1,1 @@
+Hallo, anbei unser Konzept für die digitalen Zugangslinks und die Übersicht zu API und Berechtigungen. Wir haben bewusst alles weggelassen, was wir nicht wirklich brauchen, und wollen Anfang Januar mit der Umsetzung beginnen. Kannst du bitte kritisch draufschauen und uns sagen, ob wir so loslegen können?

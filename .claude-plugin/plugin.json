@@ -1,0 +1,19 @@
+{
+  "name": "challenge-design",
+  "version": "1.0.0",
+  "description": "Independent, read-only challenge of product ideas, concepts, architectures, specs and implementation plans before time or money is committed. Returns a verdict, prioritized evidence-backed findings, experiments for open assumptions and the decisions worth keeping.",
+  "author": {
+    "name": "LordTimber"
+  },
+  "homepage": "https://github.com/LordTimber/challenge-design-skill",
+  "repository": "https://github.com/LordTimber/challenge-design-skill",
+  "license": "MIT",
+  "keywords": [
+    "design-review",
+    "architecture-review",
+    "spec-review",
+    "premortem",
+    "go-no-go",
+    "agent-skills"
+  ]
+}

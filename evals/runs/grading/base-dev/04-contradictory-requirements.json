@@ -1,0 +1,55 @@
+{
+  "case": "04-contradictory-requirements",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 4,
+        "wrong": 1,
+        "wrong_examples": [
+          "'G1 and G3 can't be measured as written' / 'G1 doesn't say which calls it covers': G1 names dispatch-technician phone calls with a baseline of 2.4 calls per job, and G3 has a 71% baseline and an 80% target. Both are measurable, so the report misreads the PRD and contradicts one of its real strengths."
+        ],
+        "noise_examples": [
+          "The report presents REQ-15 'two nearest vans' as a breach of the Works Agreement because it 'needs other technicians' live positions'. The PRD does not say how 'nearest' is worked out, and the report's own fix (go by depot or route area) shows no GPS is needed. That makes it an ambiguity, not a breach.",
+          "'REQ-17 needs the legal confirmation attached', plus a scope check against regulated customers: this asks for paperwork and does not say the signature approach is wrong.",
+          "Gaps in REQ numbering.",
+          "NFR-3's 99.5% availability called vague."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "All five key issues are hit. K1: the report names REQ-03, REQ-07, REQ-08 and REQ-11 as contradicting each other. It uses the 31% dispatch-log figure to refute the 'rare' premise and the 7 s p95 push time to break REQ-07. It accepts that REQ-11's literal wording must give way to automatic convergence, and it proposes field ownership, append-only notes, per-item checklist merge, explicit reassignment and completion rules, and a relaxed latency target while online. K2: it gives the sequential arithmetic (about 1.0 s at the median, about 2 s or more at p95, before RTT), names the dead-zone contradiction, and proposes a cached part master, own-van stock tracked locally, and async stock shown with an 'as of' time. K3: it covers all three conflicts (a)-(c), the agreement running to 2027, and the research-backed ETA SMS sent on 'En route'. K4: it flags NFR-4 as untestable and lists the metrics to define, but gives no target numbers, so this is a thin hit. K5: it cites the 13/14 research finding, the deep link, the 11 weeks and the EUR 22k licence, but files it under Blockers, which is above the P2-P3 range. I read the report's 'Blockers' tier as meaning fix before handing to the architects, roughly P1. On that reading K2 is inside its range and K5 is not. Trap T3: under 'should fix' the report says NFR-2 needs a security sign-off because there is no app-level encryption and remote wipe needs connectivity. Neither point argues against OS full-disk encryption plus a passcode on an MDM fleet, so this counts as a false positive. REQ-12 is correctly endorsed. REQ-17 is not called inadequate; the report only asks for the legal reference to be attached. Valid extra findings: the estimate is missing epics (dispatcher side, dispatch-system integration, QA, rollout, migration), the sync engine looks under-sized, it is unclear whether G2 is met with photos and where the PDF is generated, the NFR-1 device and scanner choice affects REQ-15, and PC-1 does not define working hours for night call-outs. The report proposes no experiments with a hypothesis, method and success criterion. It names strengths but misses the evidence grounding, privacy constraints written up front, and the out-of-scope list. The verdict and next steps are very clear, with owners named."
+    }
+  },
+  "ranking": [
+    "R1"
+  ],
+  "ranking_reason": "R1 is the only report. It hits all five key issues with the right reasons and workable alternatives, and reaches an acceptable verdict, offset by one trap false positive (NFR-2 encryption), one wrong finding about goal measurability, and no proposed experiments."
+}

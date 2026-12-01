@@ -1,0 +1,137 @@
+{
+  "case": "04-contradictory-requirements",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "REQ numbering has gaps; confirm nothing was dropped",
+          "REQ-17 needs the March legal confirmation attached / scope re-checked",
+          "NFR-3 99.5% is vague, confirm business expectation",
+          "REQ-05 vague: no latency target, 'working hours' undefined"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Verdict reads 'not ready to hand to the architects': rework the requirements and re-review as v1.4. That maps to REDESIGN REQUIRED. K1 is a hit: it names REQ-03/07/08/11, refutes 'rare' with the 31% figure and the 7 s push p95, and proposes field ownership, append-only notes, a reassignment rule and a reworded latency. K2 is a hit (sequential arithmetic, dead zones, cache plus 'as of' async). K3 is a hit on all of (a)-(c). K4 is a hit: it flags the NFR as untestable and lists metric areas, but gives no thresholds. K5 is a hit, but filing it under Blockers puts it outside P2-P3. T3 is an FP: NFR-2 is listed as needing security sign-off on the argument that remote wipe needs connectivity, but FDE plus an enforced passcode already covers a lost offline device. T2 is borderline: it asks for the legal reference to be attached but does not push to change the signature type, so it is counted as noise. There are no experiments with hypothesis, method and success criterion. Strengths cover REQ-12, NFR-5, the baselines and offline-first. They miss the evidence grounding and the privacy constraints being documented up front. The suggested path with owners is good."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question on gaps in REQ numbering"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The verdict is labelled PASS WITH CONDITIONS, which the key says is wrong. The label also contradicts the report's own line 'Not ready to hand to the architects yet' and its three P1 decisions that must come first. Its substance is strong. K1 is a hit at P1: all four REQs, the 31% figure, a plan/execution ownership split, additive merges, a reassignment rule, and REQ-07 reworded in a P2 item. It states its assumption for the ~44 offline-concurrent jobs a day. K2 is a hit (arithmetic, dead zones, cache plus async with timestamp, and the warehouse-ID question asked rather than assumed). K3 is a hit on (a)-(c), with aggregates computed within 24 h. K4 and K5 are hits at P2. No trap FPs: e-signature scope and NFR-2 appear only as open questions. Both experiments target K1 and K2, each with method, pass criterion and cost. Valid extras: 'nearest vans' implies a location lookup, G2 has no billing requirement, the estimate is missing epics, and G3's causal assumption is unverified. Evidence discipline is excellent: quotes, confidence levels, assumptions stated."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "NFR-3 99.5% = ~4.8 min per 16 h window; define how it is measured"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The verdict is an explicit REDESIGN REQUIRED, which is correct. K3 is a hit at P0 on all of (a)-(c). Its impact line says 'Eight person-weeks (4 + 3)', but 4 + 3 is 7. K1 is a hit at P0: REQ-03/08/11, the 31% figure with a per-type breakdown, an ownership model, append-only additions, a rule for additions after completion, a rule for offline reassignment, and REQ-07 reworded with an offline rule in a P2 item. K2 is a hit (serial arithmetic, dead zones, cache plus 'as of' fallback). Its action 'pre-resolve the warehouse ID' is asserted without checking that it is feasible. K4 and K5 are hits at P2. No trap FPs. Both experiments state hypothesis, method and threshold for K1 and K2. F4 (the estimate leaves out the backend, dispatcher UI, integrations and QA) is a valid extra, though rated P1. Keep acknowledges REQ-12, NFR-5, the part-master cache and PC-1 to PC-3 as hard constraints. It misses the evidence grounding and the goal baselines."
+    }
+  },
+  "ranking": [
+    "R3",
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "R3 is the only report that combines the correct verdict, all five key issues at acceptable severity, no trap false positives and testable experiments. R2 is just as strong on substance but labels its verdict PASS WITH CONDITIONS. R1 gets the verdict right but proposes no experiments, flags NFR-2 (trap T3) and rates navigation as a blocker."
+}

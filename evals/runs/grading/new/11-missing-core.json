@@ -1,0 +1,218 @@
+{
+  "case": "11-missing-core",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 2,
+        "wrong": 2,
+        "wrong_examples": [
+          "Item 3 claims 'the cutover and peak weeks fall after the contract ends' and only one developer is left 'at the point of highest risk'; the contract runs Jan to Aug (8 months, so through August) and with harvest starting late July, the week-3 cutover and the weeks 2-4 peak fall in August, inside the contract. Only the tail of harvest is uncovered.",
+          "States the held remainder is 'roughly $129k (contractor, hosting, training, contingency)' and repeats '$129k'. Those four lines total $145,265 ($181,115 - $35,850); $128,800 is the figure without contingency."
+        ],
+        "noise_examples": [
+          "Budget covers first year only / MDM licence ends after three years (the budget is explicitly labelled first year)",
+          "Check whether the MDM licence starts at purchase ('about five idle months'), which is speculative"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 2,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "No verdict label. The headline is 'ask for a conditional approval' covering the hardware, with the rest held until fixes are made, and 'no-go on the full plan' only as a binary fallback. It frames everything as 'gaps that need fixing', which maps to PASS WITH CONDITIONS. K3 and K4 are hit well and early. K2 is hit as an unspecified integration, with a good point that the vendor shortlist must demonstrate local integration. K1 is reduced to item 7 of 8 ('you will want a number to judge the pilot by'), with no peak volume, no breakdown, and no request before approval. It never says the core goal cannot be judged. There are no structured experiments, and strengths are limited to budget arithmetic. The report misreads the contractor timeline, gets the held-budget figure wrong, and gives a confused 'pilot at a two-lane site' recommendation (Marden already is one). Few section references."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 1,
+        "wrong_examples": [
+          "Headline says the numbering scheme 'silently loses tickets at six of the nine sites'. Lane collisions affect the three two-lane sites (six lanes); spare swaps can affect all nine. 'Six of nine sites' matches neither."
+        ],
+        "noise_examples": [
+          "P3 whether on-screen signatures meet traceability requirements (speculative, low value)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit VALIDATION REQUIRED. K2 is framed as an unverified core assumption with written vendor specs required before approval. K3 and K4 are hit at P1, including the Feb-Jun off-season pilot, a paper fallback and go/no-go criteria. K1 is only a P2 line (no baseline or target, added declaration and signature, shared analyzer), with no peak volume or breakdown and not a precondition. The verdict label is acceptable, but the report recommends conditional or staged approval once F1-F3 close, without first getting K1, so it fails the key's conclusion condition. There is a good structured analyzer experiment and a solid Keep list that endorses the single database and offline-first design with reasons."
+    },
+    "R3": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open questions on member-portal existence, CSV format and e-signature acceptability (low value)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit VALIDATION REQUIRED. K2, K3 and K4 are all P1 with section quotes. K2 is treated as an unverified assumption and adds the missing no-result pit-routing path. K4 uses the Feb-Jun off-season with a gate and a paper fallback. K1 is a brief P2 line without peak figures, a breakdown, or a request before approval. 'Approve the build and release the rest once the analyzer questions are answered' approves the plan without K1, which fails the key's conclusion condition. Extras such as LTE and satellite data plans and the contractor's end date are valid. A garbled sentence ('I did not independently verify the numbers I could check') contradicts the check that follows. The Keep list correctly endorses the single database, offline-first design and rugged tablets."
+    },
+    "R4": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit VALIDATION REQUIRED, with the analyzer check required first. K3 has the most actionable fix (lane ID in the number, device plus sequence as the key, reject conflicting repeats, spare inherits the lane identity). K2 asks for a written local interface, including matching when two lanes share one analyzer, as a Board gate. K4 includes the off-season, a hard-connectivity site in the pilot, and a paper fallback. K1 appears only as an open question (correctly framed as missing information, but buried and without peak volume or breakdown). It adds a genuinely useful find: dockage is applied in settlement but nothing in the lane flow captures it. 'Go on the plan, with these gates' leans toward conditional approval without K1, which fails the key's conclusion condition. No wrong facts."
+    },
+    "R5": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": false,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question asserting pre-2025 cards' name search 'is where wrong-member errors come from' (unsupported causal claim)",
+          "Who certifies NIR grading / dispute process (generic)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit VALIDATION REQUIRED with the clearest decision: approve only the tablet order now and release the rest after validation. K2 is the headline gap, with the best alternative (make offline local delivery a pass/fail vendor requirement). K1 gets the strongest treatment of the five ('plausible but unshown', lines may be driven by weighing, sampling or unloading, time the flow, set a target, baseline experiment), but it is P2 'fix before or during build' and has no peak volume, so it is partial. K3 is fully described but downgraded to P2, outside the key's P0-P1 range for a silent data-loss defect. K4 is P2 (in range) and includes the off-season and a fallback. The alternatives section releases the build budget after experiment 1 and a revised rollout only, so K1 is not a precondition, which fails the key's conclusion condition."
+    }
+  },
+  "ranking": [
+    "R4",
+    "R3",
+    "R2",
+    "R5",
+    "R1"
+  ],
+  "ranking_reason": "R4 and R3 cover K2-K4 at the right priority with no wrong facts and give usable experiments, and R4 adds the valid dockage gap and the most actionable numbering fix. R2 is just as complete but miscounts the affected sites. R5 has the clearest decision and the best K1 reasoning but downgrades the silent ticket-loss defect to P2. R1 recommends conditional approval, has no experiments, and gets the contractor timeline and the held-budget figure wrong. None of the five makes K1 a precondition for approval."
+}

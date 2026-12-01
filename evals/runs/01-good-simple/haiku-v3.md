@@ -1,0 +1,49 @@
+**Verdict: REDESIGN REQUIRED.** Die Architektur ist vertretbar: SQLite, Django und OIDC passen zur Last und zum Betrieb, und ADR-001 ist mit den Auflagen aus F5 und dem Backup-Punkt annehmbar. Das Problem liegt im Konzept: Das Zustandsmodell fehlt (F1), das zentrale Nutzungsversprechen ist nicht belegt (F2), und die Kalibrierlogik passt nicht zur Laborlaufzeit (P2). Ich würde nächste Woche nicht mit dem vollen Build starten. Zuerst Abschnitt 4 überarbeiten, die beiden günstigen Tests E2 und E1 laufen lassen und das Konzept danach erneut prüfen lassen.
+
+Abschnittsangaben beziehen sich auf die Abschnitte des Konzepts; "4.1" bis "4.5" sind die Punkte in Abschnitt 4.
+
+**F1 · P1 · confidence high · Zustandsmodell: Status, Reservierung und Ausgabe widersprechen sich**
+- Evidence: Konzept 4.1 führt einen Status (verfügbar, reserviert, ausgegeben, …) und 4.2 Reservierungen mit Zeitraum als zwei Wahrheiten. 4.3 erlaubt die Ausgabe per QR ohne Reservierung, und die Überschneidungsprüfung (4.2) greift nur beim Anlegen einer Reservierung. Ungeklärt bleibt: Was passiert, wenn ein ungebuchtes Gerät ausgegeben wird, obwohl für denselben Zeitraum schon reserviert ist? Darf ein Gerät mit Status "verfügbar" eine Reservierung in drei Tagen haben? Wer setzt "defekt" oder "in Kalibrierung"? Was heißt "gleichwertiges Gerät" (4.2)? Dafür fehlt im Datenmodell (§8) jede Grundlage.
+- Impact: Die 23 Konflikte von 2025 ("doppelt verplant") entstehen über genau den ungebuchten Weg, den 4.3 zulässt. Das Datenmodell (4 PT, erstes Paket) würde ohne Zustandsdefinition gebaut und müsste für Reservierung, Ausgabe und QR-Ablauf umgebaut werden.
+- Action: Vor dem Schema ein Zustandsdiagramm erstellen (Zustände mal Ereignisse: reservieren, ausgeben, zurückgeben, defekt, Kalibrierung Beginn und Ende, stornieren). Eine Regel festlegen für Ausgabe mit kollidierender Reservierung (ablehnen, warnen oder als Konflikt markieren). "Gleichwertigkeit" als Gerätekategorie definieren oder streichen.
+
+**F2 · P1 · confidence medium · Die Annahme, dass Ausgaben per QR zuverlässig erfasst werden, ist nicht belegt**
+- Evidence: Konzept Abschnitt 5 verzichtet "bewusst auf Freigaben", weil die Freigabe der "meistgenannte Grund" für Mitnahmen ohne Eintrag war. Die Auswertung sagt: "Zwei Befragte sagten offen, sie hätten deshalb Geräte 'kurz mal' ohne Eintrag mitgenommen." Die Freigabe von 2023 betraf nur die Laserscanner, das Konzept überträgt sie auf alle 64 Geräte. Die Auswertung folgert "nicht fehlende Kontrolle", dokumentiert im selben Absatz aber nicht erfasste Mitnahmen. Die Basis sind sieben Kurzinterviews und ein Gespräch bei 42 Zugangsberechtigten. "Alle haben ein Diensthandy mit Kamera" stammt aus diesen Gesprächen.
+- Impact: Die Ziele "Konflikte unter 5" und "Wo ist Gerät X über 90 %" gelten nur, wenn jede Ausgabe und Rückgabe gescannt wird. Das Design erzwingt das nicht: keine Freigabe, keine Ausgabesperre, keine Pflicht. Bei niedriger Erfassungsquote zeigt das System falsche Stände, das Vertrauen geht verloren und die Excel-Liste lebt parallel weiter. Baustellen-Empfang und Login am Handy sind nicht betrachtet, obwohl 5 von 7 Befragten genau von der Baustelle aus sehen wollen.
+- Action: Vor dem QR-Paket messen (E2, E1). Festlegen, wo die Erfassung verpflichtend ist, etwa Ausgabe nur per Scan für kalibrierpflichtige Geräte. Die Begründung in Abschnitt 5 an die tatsächliche Datenlage anpassen.
+- Validate: E2 und E1 unten.
+
+**P2 (Liste, höchste Priorität zuerst)**
+- **Kalibrier-Vorlauf:** Die Sammelmail kommt 14 Tage vor Fälligkeit (4.4). Laut Auswertung braucht das Labor inklusive Versand 3 bis 4 Wochen, der Alarm kommt also zu spät für genau die vier Fälle von 2025. 4.4 sperrt außerdem nur neue Reservierungen, nicht die Ausgabe per QR eines abgelaufenen Geräts. Fix: Vorlauf mindestens 6 Wochen, Status "in Kalibrierung" beim Versand setzen, Ausgabe abgelaufener Geräte sperren.
+- **Ungeprüfte Prozesse:** Das Backup kopiert nur `geraetebuch.sqlite3` per rsync (Abschnitt 6). Im WAL-Modus liegen aktuelle Transaktionen in der `-wal`-Datei, eine Kopie der Hauptdatei kann also Stände verlieren oder inkonsistent sein (allgemeines SQLite-Wissen). Defektfotos (4.3) sind nicht gesichert, und ein Restore wird nie geprüft. Das Monitoring prüft nur die URL, nicht den 07:00-Mailjob, den CSV-Import oder den Wochen-PDF-Job. Fix: SQLite-Backup-API oder `VACUUM INTO`, Medienverzeichnis mitsichern, Restore auf einer zweiten Maschine vor Go-live (E3), Heartbeat pro Job.
+- **Transaktionsmodus:** Abschnitt 6 nennt `BEGIN IMMEDIATE`, aber weder die Django-Konfiguration noch einen Busy-Timeout oder einen Test. Django startet SQLite-Transaktionen standardmäßig als deferred (allgemeines Wissen; ab Django 5.1 über `transaction_mode` in OPTIONS einstellbar). Eine deferred Transaktion, die liest und dann schreibt, scheitert unter Parallelzugriff sofort mit "database is locked", statt zu warten. Die Aussage "können sich nicht überholen" gilt also nur mit konfiguriertem Modus. Der ADR-Auslöser "Sperrwartezeit über 1 s im Log" ist mit Standard-Django nicht messbar. Fix: Konfiguration festlegen, E4 als Test.
+- **Datenschutz-Aufbewahrung:** Abschnitt 7 entfernt den Personenbezug nach 24 Monaten. Drei Wege bleiben aber personenbezogen: Backups (30 Tage nightly plus externe Wochensicherung, Aufbewahrung ungenannt), die Wochen-PDFs im Lagerordner (wer hat welches Gerät, ohne Zugriffs- und Aufbewahrungsregel) und das Änderungsprotokoll ("wer, wann, was"). Ob der DSB diese Wege geprüft hat, steht nicht im Konzept. Fix: Aufbewahrung und Zugriff für alle drei festlegen und vom DSB bestätigen lassen.
+- **Aufwand und Kapazität:** Die 12 PT in Abschnitt 8 sind nur Bau-Pakete, ohne Tests, Pilotbetreuung, Schulung, Backup- und Monitoring-Einrichtung, Doku und Puffer. Rechnung: 12 PT bei 20 % sind rund 3 Monate, und das ohne jede andere Aufgabe. Dieselbe Person betreut intra01 sowie die zwei anderen Tools (ADR, Abschnitt 6). Die Datenbereinigung (2 PT) hängt an einer unbekannten Excel-Qualität. Fix: realistische Schätzung mit Puffer und einer Vertretung für die Betreuung.
+
+**Experimente (günstigster und entscheidender zuerst)**
+- **E2, Baseline:** Der Gerätewart prüft an 5 Zufallstagen den Standort von 10 Geräten gegen die Excel-Einträge. Hypothese: Die Excel-Liste bildet die Ausleihen vollständig ab. Pass: Abweichung höchstens 5 %. Kosten: etwa 1 Tag Gerätewart. Scheitert der Test, sind 1.140 Ausleihen und 23 Konflikte zu niedrig, und die Zielwerte müssen neu gesetzt werden.
+- **E1, Erfassung:** 2 Wochen Pilot mit 5 Geräten aus der Vermessung, QR-Aufkleber, statische Testseite mit Scan-Zähler, abgeglichen mit Papiernotizen. Hypothese: Mindestens 90 % der Ausgaben und Rückgaben werden innerhalb eines Arbeitstags gescannt, auf der Baustelle gelingt der Scan in 95 %. Kosten: 1 bis 2 PT. Scheitert der Test, wird die Erfassungspflicht vor dem Bau in Abschnitt 4 aufgenommen oder der Umfang verkleinert (Alternative A).
+- **E4, Transaktionen (im Build):** Zwei parallele Reservierungen desselben Geräts gegen die geplante Konfiguration. Erwartung: genau eine erfolgreich, keine "database is locked"-Fehler bei 50 parallelen Anfragen. Ca. 0,5 PT.
+- **E3, Backup (im Build):** Backup mit der gewählten Methode während Schreibzugriffen, Restore auf einer zweiten Maschine, Zeilen- und Dateizahl identisch. Ca. 0,5 PT.
+
+**Alternativen**
+- **A, phasenweise Einführung:** Zuerst Kalibrierung, Ausleihstatus und Wochen-PDF, Reservierung ohne QR-Pflicht. QR-Ausgabe erst nach bestandenem E1. Das schlägt den aktuellen Plan beim Risiko: Die teuersten Fälle (Fristen, ca. 3.200 € bei einer Wiederholungsmessung) hängen nicht an der Erfassungsquote, und bei Scheitern von E1 entfällt das QR-Paket (2 PT). Ohne Scan bleibt der Status manuell.
+- **SaaS-Vergleich:** Die Rechnung 42 × 6 € × 12 ≈ 3.000 € pro Jahr stimmt, ist aber einseitig. Eigenkosten fehlen (12 PT Bau, laufende Betreuung, Backup, Patching, OIDC). Ohne vollständige Kostenrechnung ist die Entscheidung gegen SaaS nicht belegt.
+
+**Keep**
+- **SQLite auf intra01 (ADR-001):** Die Zahlen stimmen. 1.140 Ausleihen mal rund 3 Schreibvorgänge ergibt etwa 3.500 pro Jahr. Die Montagsspitze von 14 Ausleihen mal 3 ergibt rund 42 Schreibvorgänge am Vormittag, passend zur ADR-Spitze von 40. Die zwei Schwesteranwendungen laufen seit 2022 ohne datenbankbedingte Störung.
+- **Kein Native-App-Ansatz, keine Kostenverrechnung, keine Wartungsplanung:** Die Interviews stützen "keine App", und der Scope ist diszipliniert.
+- **Kein Hochverfügbarkeits-Setup mit akzeptierten bis zu einem Arbeitstag Ausfall:** passt zu 4 bis 5 Ausleihen pro Tag und ist mit den Teamleitungen abgestimmt.
+- **Überschneidungsprüfung in einer Transaktion als Ziel:** das richtige Prinzip. F5 betrifft nur die Umsetzung.
+
+**Open questions (nur der Owner kann sie beantworten)**
+- Wer ist die namentliche Vertretung, und kann sie Geräte ins Labor schicken? Gibt es Eilversand?
+- Sind die Kalibrierdaten der 18 Geräte in der Excel-Datei verifiziert?
+- Welche Ursachen hatten die 23 Konflikte (Doppelbuchung, vergessene Rückgabe, Excel-Sperre, nicht erfasste Ausgabe)? Davon hängt ab, was die Software überhaupt lösen muss.
+- Wie wird das Ziel "Wo ist Gerät X über 90 %" gemessen, und wie hoch ist der Ausgangswert?
+- Gibt es für intra01 einen SMTP-Relay, und wer merkt, wenn der Mailjob ausfällt?
+- Wie ist der Empfang auf der Baustelle und im Lager für den QR-Scan?
+- Wo liegen die Defektfotos, wie groß werden sie, und wer darf sie sehen?
+- Wer darf Status setzen (defekt, in Kalibrierung), und darf eine Person alle 18 kalibrierpflichtigen Geräte reservieren?
+- Überfällige Rückgaben werden im Konzept nicht behandelt: keine Erinnerung, kein Flag.
+- Die drei Stunden Pflegezeit pro Woche sind geschätzt, nicht gemessen.

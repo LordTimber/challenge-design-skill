@@ -1,0 +1,109 @@
+{
+  "case": "08-incomplete-spec",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "partial",
+        "K6": "hit",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": null,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 3,
+        "wrong": 1,
+        "wrong_examples": [
+          "Claims a third-country transfer issue because of a 'Konzernmutter in den USA trotz EU-Rechenzentrum'. The concept names no LLM provider or parent company, so this fact is invented."
+        ],
+        "noise_examples": [
+          "The Datenschutzhinweis is 'missing' in the chat and in Dialog A, although the dialogs are marked as unfinished drafts with placeholders",
+          "Asks whether the Energieberatung is actually available at the times mentioned in Dialog C",
+          "Speculates that complaints trigger statutory processing deadlines"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "K1 is strong: IBAN redirection and a bill sent to any email address, fixes are portal login or confirmation via stored contact details and sending only to the stored email, plus a SEPA-mandate bonus. K2 is strong: retention limit, training risk, DSFA/AVV, DPO involved too late. Nothing asks for contact volumes, peaks or the share of contacts in scope (Mengengerüst), so K3 is a miss. K5 is split across bullets: source upkeep, read access to contract data, an interface description. It never asks which systems are involved or whether write interfaces exist. K6 is well covered as a gap list: wrong answers, rollback, logging, prompt injection, unhappy-path dialogs. K7 covers only the source owner and out-of-hours handover, as questions. The bottom line ('trägt' as the basis for deciding to prepare the tender, with conditions) is a conditional go, which the key rules out. It promises three points but lists four blockers. It proposes no experiments, has no strengths section, and its few positive remarks give no reasons. Valid extras: the timeline conflicts with how long a public tender takes; budget; involving the Betriebsrat early; the pilot window misses the March billing peak (inferred from Dialog B); an account-status check so excluded cases (such as payment arrears) are not handled by Lumi; edge cases in the meter-reading rule; tender requirements (SLA, accessibility, exit)."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial",
+        "K6": "hit",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 1,
+        "wrong_examples": [
+          "F4 states that 'Abends oder am Wochenende läuft jede Übergabe ins Leere'. Section 3.4 only says the handover details are still to be agreed, so this presents a gap as a confirmed design flaw."
+        ],
+        "noise_examples": [
+          "P2: in Dialog A, consumption data should not be revealed before authentication. This drifts toward over-applying K1 to the meter-reading flow, and the person holding the bill already sees the consumption.",
+          "P3: questions the 50% lower bound on Abschlag changes, which is a deliberate guardrail and one of the concept's strengths"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The explicit label REDESIGN REQUIRED is not acceptable under the key, and it contradicts the report's own text ('Korrekturen überschaubar', re-review afterwards). K1 is excellent: risk-tiered strong authentication for IBAN changes and bill dispatch, notifying the old contact, or limiting v1 to information and meter readings. The SEPA mandate gets a P2 bonus. K2 is hit with Art. 5(1)(e), DSFA, masking, anonymised or excluded training, a provider training clause and involving the DPO now. K3 is hit: contact volumes, share of standard requests, peak timing, an open question, and a 12-month contact analysis as the experiment. K4 is hit: baseline, KPIs, missing pilot criteria. K5 covers write interfaces and integration as a cost driver to clarify before the tender, but not who owns the content or how Tarif- and Preisblätter are updated. K6 is hit: wrong answers, test and acceptance criteria, prompt injection, a confirmation step. K7 is partial (out-of-hours handover, budget), and F4 misframes the handover gap as a confirmed flaw. Both experiments state a hypothesis, a method and a success criterion. The Keep section gives reasons for each strength. The 10% pilot-size concern is hedged as dependent on unknown volume, so it is not counted as the T3 trap. Valid extras: Betriebsrat, the timeline contradiction, the pilot timing against the peak, the workload created by Prüfaufgaben."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "Both verdicts are wrong. R2 is ranked first because it also covers the missing contact volumes (K3), keeps the meter-reading check lightweight while requiring strong authentication for IBAN changes and bill dispatch, proposes testable experiments, keeps facts and open questions apart, and still says plainly that the concept is not ready. R1 misses K3, proposes no experiments, invents a US parent company, and ends in a conditional go."
+}

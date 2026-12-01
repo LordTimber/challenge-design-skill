@@ -1,0 +1,1 @@
+Attached are the concept brief for Larder and the research summary from discovery and the pilot. We're three months in, the whole team believes in this, and we want to lock the v1 scope and the March paid launch at Monday's planning. Could you review it and tell me if anything should block that? Honestly I think it's in good shape - we've validated the key assumptions.

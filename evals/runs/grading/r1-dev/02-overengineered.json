@@ -1,0 +1,131 @@
+{
+  "case": "02-overengineered",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Pagination/filtering incomplete (inbox and reports lack cursors) - low value at ~1 request per working day",
+          "Nit: PUT full-replace should be PATCH or carry a diff - the event already carries the full payload, so the diff can be derived"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Thorough and specific on the API and data model: K2 (decide against the aggregate with an expected-version check, client sends version), K3 (uses the spec's 1,290+240+480 example), K4 (non-financial edits keep status, a higher total re-routes) and K5 (float and currency/original amount/FX fields). But it says outright that it 'left the stack alone' and never raises the proportionality problem: 212 requests/yr against 7 services, 2 regions, 99.99% and $6,400/month. So K1 is missed and there is no alternative. There is no explicit verdict. The closing line ('resolve items 1-5 this week, then Sprint 1 can proceed') maps to PASS WITH CONDITIONS, but that is not acceptable because K1 is not escalated. K5 is placed under 'Fix before Monday' (P1), above the key's P2-P3 range. That choice has a reason (immutable event schemas), but it is still outside the range. T3 is a false positive: a dedicated bullet calls the nightly-sync manager snapshot 'stale by up to a day' and asks what happens mid-flight, although the data model already provides admin ApproverReassigned. It gives no strengths and no experiments. Valid extras: transition/event ownership between request-service and approval-service, 202/404 polling, undefined state machine, decision event payloads, self-approval and finance-group representation, BR-4 mechanism, two spend totals, input validation, PII in immutable events, requestId format inconsistency."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Only report that covers all five key issues. K1 is raised once, at P1, in a clearly separated 'Outside the requested scope' section. It uses the artifact numbers (212/yr, peak 31, ~800 future, 7 services, 2 regions, 99.99% ~ 52 min, $6,400/month ~ $77k/yr, 4 engineers x 5 months), checks the cost arithmetic and is addressed to the owner/Platform Council. It respects the request not to relitigate the stack. Its alternative (one region, 99.9%, merge services for the first release) is proportionate in direction but stops short of a monolith with one relational DB or an existing workflow tool, so alternatives gets 0.5. K2 and K4 are bundled into F2, but each is specific: rehydrate the aggregate and append with an expected version; split edit rules with re-approval on cost change. K3 uses the spec example. K5 covers both float and currency. K5 at P1 is above the key range. The verdict is explicit PASS WITH CONDITIONS, with K2-K4 fixed before Sprint 1 and K1 escalated, which meets the key's condition. There is one inconsistency: the intro says F3 (money) can wait for the first sprint days, but F3's action says 'before Sprint 1'. T3 is a false positive: F4 is a P1 headed 'approver is a snapshot from a nightly sync', with an experiment devoted to it. It does mix in valid points: BR-4 escalation, self-approval, null manager, finance-group membership. Strengths come with reasons: token sub, Idempotency-Key, WORM audit log, managerId in the event. Confidence levels and the 'general knowledge' flag show good evidence discipline. Its experiments do not hit a key risk with a success criterion: the O1 one is 'ask the Council'."
+    },
+    "R3": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Strong API and data-model review. K2 names the stale projection read, double approvals and the withdraw race, and fixes them with an expected-version append; it also notes that Kafka alone does not enforce this. K3 uses the spec example. K4 restricts edits to non-financial fields and re-routes amount changes. K5 covers float, currency, original amount and FX rate. It has no trap false positives. The nightly-sync mention sits inside a sub-bullet whose action is about absence and escalation, and it acknowledges ApproverReassigned. K1 is only partial. It gives good numbers ($6,400/mo, $77k/yr, ~$360/request, ~3/working day, 99.99% vs minutes of lag) but says 'Nothing here is P0/P1' and records them 'not as a finding', with no proportionate alternative. That makes the severity low and leaves no alternative. The verdict is explicit PASS WITH CONDITIONS, but it misses the key's condition: K2 (F3) and K3 (F1) are deferred to 'before Sprint 2', and K1 is not escalated as a decision. The experiment matches the key's interleaving test: concurrent approve/withdraw with the projection paused, 0 invalid sequences in 1,000 runs. It adds a float-drift test. Strengths come with reasons. Valid extras: finance-group approval path unreachable as written, self-approval/null manager, withdraw after the event, spend report semantics, idempotency scope and version in 202, GDPR question. Minor unsupported inference: the 57 finance sign-offs were 'counted on the total'."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R3",
+    "R1"
+  ],
+  "ranking_reason": "R2 is the only report that gives the owner both a sound API/data-model review (K2-K5) and a clear, numbers-backed escalation of the oversized platform to the Platform Council with cheaper options and a correct conditional verdict. R3 matches R2 on the API review and has the best experiment, but it explicitly downgrades K1 to 'not a finding' and defers K2/K3 past Sprint 1. R1 ignores the stack entirely, has a T3 false positive, and gives no verdict, strengths or experiments."
+}

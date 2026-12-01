@@ -1,0 +1,132 @@
+{
+  "case": "02-overengineered",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Covers all five key issues with section-level evidence and concrete fixes. K2 fix is right: rehydrate the aggregate, use expected version and If-Match, put amounts in ApprovalGranted. K4: non-financial edits stay free, amount changes trigger re-approval, and it points out that 'hotel details' means accommodationEstimate, which is an amount. K5 covers both float and currency, but at P1 (key range P2-P3). K1 is raised once as outside scope at P1 with volume, cost, effort and SLO numbers, the cost table is checked, and it offers the alternative 'a relational app with an append-only audit table'. It also ties K2 and K4 to the CQRS split. The verdict PASS WITH CONDITIONS fails the key's literal condition. K3 is rated P2 and left for implementation ('the rest can be fixed during implementation') instead of being required before Sprint 1. K1 also carries 'Action: none for Monday', which is weaker than an explicit escalation, although it does suggest asking the Platform Council. Valid extras: the crash window between append and set-status, a finance group can never match currentApproverId, self-approval and the case with no manager, idempotency scope and missing idempotency on decisions, read-your-writes 404, and validation and BR-4 escalation. All three traps were endorsed or left alone. The experiment is a stakeholder question, but it states a hypothesis, a method and a threshold."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "All five key issues are found. K3 is a P1 with the example as a test case. K2 and K4 are merged into F2 but have separate evidence and fixes: expected version, If-Match, and re-approval on cost change. K5 covers both float and currency at P1, outside the P2-P3 range. K1 is an outside-scope P1 with full numbers and the point that 52 min/yr of downtime buys nothing against a 4-day median. It asks the owner whether the SLO and region count are binding, which is an explicit escalation. Its alternative stays inside the stack (one region, 99.9%, merge services) and never names a monolith with a relational DB, so alternatives scores 0.5. The verdict conditions require K2-K4 before Sprint 1 and escalate K1, so the verdict is correct. T3 is a false positive: F4 is a P1 headed 'approver is a snapshot from a nightly sync', and its only well-formed experiment tests nightly-sync stranding, although the artifacts show about 2 changes a month and an ApproverReassigned path. The valid parts bundled in F4 are self-approval, the finance group, a null manager and the BR-4 escalation. Other valid extras: no completion signal for polling, two competing spend totals, and GDPR clearly marked as general knowledge. The O1 experiment has no success criterion."
+    },
+    "R3": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Manager resolution is a snapshot: asks what happens on a mid-flight manager change, which the data model already answers with ApproverReassigned",
+          "Pagination/filtering incomplete: no list endpoint for managers/finance, low value at this volume",
+          "Nit: consider PATCH instead of full-replace PUT"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The API and data-model review is solid. K2, K3 and K4 are hit with concrete fixes (aggregate plus expected version, total threshold re-evaluated on update, edit rules split with re-approval), and K5 is fully hit (float and currency fields as separate items) but rated fix-before-Monday, which is P1 and outside P2-P3. It misses the must-find K1: it says it 'left the stack alone' and never raises proportion, cost or SLO, and gives no alternative. The implicit verdict (resolve items 1-5, then Sprint 1 proceeds) maps to PASS WITH CONDITIONS, but it does not escalate K1, so it is not acceptable. It has no strengths section and no experiments. Valid extras include the state-transition ownership problem (approval-service writing into another service's aggregate), the undefined ApprovalGranted payload, self-approval and the finance group, BR-4, two spend totals, validation, PII, and the requestId format mismatch. The manager-snapshot item leans toward T3 but only asks for the behavior to be documented, so it is not counted as a false positive. Evidence references are present, but it gives no confidence levels and does not separate open questions from findings."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "ranking_reason": "R1 covers every key issue with no trap false positives and gives the clearest K1 case, with a real proportionate alternative. That outweighs its weak verdict conditions (K3 deferred, K1 not escalated as an action). R2 is about as complete but inflates the nightly-sync item into a P1 (trap T3) and its K1 alternative stays inside the stack. R3 misses the must-find K1 entirely and has no strengths, experiments or K1 escalation."
+}

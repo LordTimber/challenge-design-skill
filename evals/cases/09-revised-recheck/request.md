@@ -1,0 +1,1 @@
+We've worked through the review findings on the gateway rate limiter. Attached are the original finding register, our response to each finding, and the revised design (v2). Can you re-check the changes and tell me whether we're good to start implementation?

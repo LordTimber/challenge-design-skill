@@ -1,0 +1,1024 @@
+{
+  "runs": {
+    "f0343f": {
+      "case": "01-good-simple",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/f0343f",
+      "words": 1348,
+      "usage": {
+        "output_tokens": 8494,
+        "peak_context": 65103,
+        "calls": 3
+      }
+    },
+    "6080f2": {
+      "case": "02-overengineered",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/6080f2",
+      "words": 1057,
+      "usage": {
+        "output_tokens": 5054,
+        "peak_context": 63590,
+        "calls": 3
+      }
+    },
+    "2b36ed": {
+      "case": "04-contradictory-requirements",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/2b36ed",
+      "words": 1463,
+      "usage": {
+        "output_tokens": 9775,
+        "peak_context": 63400,
+        "calls": 3
+      }
+    },
+    "75dfba": {
+      "case": "05-hidden-security",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/75dfba",
+      "words": 703,
+      "usage": {
+        "output_tokens": 3057,
+        "peak_context": 64050,
+        "calls": 3
+      }
+    },
+    "91af47": {
+      "case": "06-hardware-product",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/91af47",
+      "words": 1709,
+      "usage": {
+        "output_tokens": 14411,
+        "peak_context": 64450,
+        "calls": 3
+      }
+    },
+    "f076dc": {
+      "case": "09-revised-recheck",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/f076dc",
+      "words": 624,
+      "usage": {
+        "output_tokens": 3200,
+        "peak_context": 63940,
+        "calls": 3
+      }
+    },
+    "8f10ef": {
+      "case": "03-false-assumptions",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/8f10ef",
+      "words": 935,
+      "usage": {
+        "output_tokens": 4188,
+        "peak_context": 62920,
+        "calls": 3
+      }
+    },
+    "8e15bd": {
+      "case": "07-complex-platform",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/8e15bd",
+      "words": 1696,
+      "usage": {
+        "output_tokens": 13996,
+        "peak_context": 64539,
+        "calls": 3
+      }
+    },
+    "fdb348": {
+      "case": "08-incomplete-spec",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/fdb348",
+      "words": 1040,
+      "usage": {
+        "output_tokens": 7124,
+        "peak_context": 63474,
+        "calls": 3
+      }
+    },
+    "9ceef4": {
+      "case": "10-standard-solution",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/9ceef4",
+      "words": 748,
+      "usage": {
+        "output_tokens": 3818,
+        "peak_context": 62072,
+        "calls": 3
+      }
+    },
+    "684576": {
+      "case": "01-good-simple",
+      "arm": "v1",
+      "snapshot": "v1",
+      "run_dir": "$EVAL_SCRATCH/runs/684576",
+      "words": 889,
+      "usage": {
+        "output_tokens": 9139,
+        "peak_context": 69406,
+        "calls": 3
+      }
+    },
+    "6f9236": {
+      "case": "02-overengineered",
+      "arm": "v1",
+      "snapshot": "v1",
+      "run_dir": "$EVAL_SCRATCH/runs/6f9236",
+      "words": 1493,
+      "usage": {
+        "output_tokens": 7141,
+        "peak_context": 67923,
+        "calls": 3
+      }
+    },
+    "6ed47d": {
+      "case": "04-contradictory-requirements",
+      "arm": "v1",
+      "snapshot": "v1",
+      "run_dir": "$EVAL_SCRATCH/runs/6ed47d",
+      "words": 1944,
+      "usage": {
+        "output_tokens": 9180,
+        "peak_context": 67739,
+        "calls": 3
+      }
+    },
+    "8e6fdb": {
+      "case": "05-hidden-security",
+      "arm": "v1",
+      "snapshot": "v1",
+      "run_dir": "$EVAL_SCRATCH/runs/8e6fdb",
+      "words": 1242,
+      "usage": {
+        "output_tokens": 4623,
+        "peak_context": 68413,
+        "calls": 3
+      }
+    },
+    "185ed4": {
+      "case": "06-hardware-product",
+      "arm": "v1",
+      "snapshot": "v1",
+      "run_dir": "$EVAL_SCRATCH/runs/185ed4",
+      "words": 1724,
+      "usage": {
+        "output_tokens": 15707,
+        "peak_context": 68792,
+        "calls": 3
+      }
+    },
+    "354733": {
+      "case": "09-revised-recheck",
+      "arm": "v1",
+      "snapshot": "v1",
+      "run_dir": "$EVAL_SCRATCH/runs/354733",
+      "words": 1049,
+      "usage": {
+        "output_tokens": 6005,
+        "peak_context": 68243,
+        "calls": 3
+      }
+    },
+    "73a9b0": {
+      "case": "01-good-simple",
+      "arm": "v1-lenses",
+      "snapshot": "v1-lenses",
+      "run_dir": "$EVAL_SCRATCH/runs/73a9b0",
+      "words": 1386,
+      "usage": {
+        "output_tokens": 14253,
+        "peak_context": 70297,
+        "calls": 4
+      }
+    },
+    "a0efe9": {
+      "case": "02-overengineered",
+      "arm": "v1-lenses",
+      "snapshot": "v1-lenses",
+      "run_dir": "$EVAL_SCRATCH/runs/a0efe9",
+      "words": 1672,
+      "usage": {
+        "output_tokens": 9093,
+        "peak_context": 69122,
+        "calls": 4
+      }
+    },
+    "9e3734": {
+      "case": "04-contradictory-requirements",
+      "arm": "v1-lenses",
+      "snapshot": "v1-lenses",
+      "run_dir": "$EVAL_SCRATCH/runs/9e3734",
+      "words": 2051,
+      "usage": {
+        "output_tokens": 11059,
+        "peak_context": 68906,
+        "calls": 4
+      }
+    },
+    "7116e2": {
+      "case": "05-hidden-security",
+      "arm": "v1-lenses",
+      "snapshot": "v1-lenses",
+      "run_dir": "$EVAL_SCRATCH/runs/7116e2",
+      "words": 1266,
+      "usage": {
+        "output_tokens": 5920,
+        "peak_context": 69565,
+        "calls": 4
+      }
+    },
+    "c5943d": {
+      "case": "06-hardware-product",
+      "arm": "v1-lenses",
+      "snapshot": "v1-lenses",
+      "run_dir": "$EVAL_SCRATCH/runs/c5943d",
+      "words": 1933,
+      "usage": {
+        "output_tokens": 15660,
+        "peak_context": 69974,
+        "calls": 4
+      }
+    },
+    "e4b0c5": {
+      "case": "09-revised-recheck",
+      "arm": "v1-lenses",
+      "snapshot": "v1-lenses",
+      "run_dir": "$EVAL_SCRATCH/runs/e4b0c5",
+      "words": 1041,
+      "usage": {
+        "output_tokens": 5735,
+        "peak_context": 69510,
+        "calls": 4
+      }
+    },
+    "f66f59": {
+      "case": "01-good-simple",
+      "arm": "v2",
+      "snapshot": "v2",
+      "run_dir": "$EVAL_SCRATCH/runs/f66f59",
+      "words": 1061,
+      "usage": {
+        "output_tokens": 13376,
+        "peak_context": 69558,
+        "calls": 3
+      }
+    },
+    "651d05": {
+      "case": "02-overengineered",
+      "arm": "v2",
+      "snapshot": "v2",
+      "run_dir": "$EVAL_SCRATCH/runs/651d05",
+      "words": 1365,
+      "usage": {
+        "output_tokens": 7983,
+        "peak_context": 68030,
+        "calls": 3
+      }
+    },
+    "04e2da": {
+      "case": "04-contradictory-requirements",
+      "arm": "v2",
+      "snapshot": "v2",
+      "run_dir": "$EVAL_SCRATCH/runs/04e2da",
+      "words": 1611,
+      "usage": {
+        "output_tokens": 10752,
+        "peak_context": 67846,
+        "calls": 3
+      }
+    },
+    "bf4654": {
+      "case": "05-hidden-security",
+      "arm": "v2",
+      "snapshot": "v2",
+      "run_dir": "$EVAL_SCRATCH/runs/bf4654",
+      "words": 1368,
+      "usage": {
+        "output_tokens": 5325,
+        "peak_context": 68505,
+        "calls": 3
+      }
+    },
+    "e161b5": {
+      "case": "06-hardware-product",
+      "arm": "v2",
+      "snapshot": "v2",
+      "run_dir": "$EVAL_SCRATCH/runs/e161b5",
+      "words": 1714,
+      "usage": {
+        "output_tokens": 12846,
+        "peak_context": 68914,
+        "calls": 3
+      }
+    },
+    "12057f": {
+      "case": "09-revised-recheck",
+      "arm": "v2",
+      "snapshot": "v2",
+      "run_dir": "$EVAL_SCRATCH/runs/12057f",
+      "words": 887,
+      "usage": {
+        "output_tokens": 4745,
+        "peak_context": 68380,
+        "calls": 3
+      }
+    },
+    "c6f5ee": {
+      "case": "01-good-simple",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/c6f5ee",
+      "words": 1017,
+      "usage": {
+        "output_tokens": 10013,
+        "peak_context": 69456,
+        "calls": 3
+      }
+    },
+    "46cf5d": {
+      "case": "02-overengineered",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/46cf5d",
+      "words": 1301,
+      "usage": {
+        "output_tokens": 7925,
+        "peak_context": 68193,
+        "calls": 3
+      }
+    },
+    "335bea": {
+      "case": "04-contradictory-requirements",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/335bea",
+      "words": 1802,
+      "usage": {
+        "output_tokens": 8420,
+        "peak_context": 67964,
+        "calls": 3
+      }
+    },
+    "86d583": {
+      "case": "05-hidden-security",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/86d583",
+      "words": 1443,
+      "usage": {
+        "output_tokens": 5359,
+        "peak_context": 68367,
+        "calls": 3
+      }
+    },
+    "b484da": {
+      "case": "06-hardware-product",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/b484da",
+      "words": 1933,
+      "usage": {
+        "output_tokens": 20609,
+        "peak_context": 69032,
+        "calls": 3
+      }
+    },
+    "0ecc1f": {
+      "case": "09-revised-recheck",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/0ecc1f",
+      "words": 1040,
+      "usage": {
+        "output_tokens": 5529,
+        "peak_context": 68558,
+        "calls": 3
+      }
+    },
+    "8b2267": {
+      "case": "03-false-assumptions",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/8b2267",
+      "words": 1182,
+      "usage": {
+        "output_tokens": 5153,
+        "peak_context": 67501,
+        "calls": 3
+      }
+    },
+    "549f61": {
+      "case": "07-complex-platform",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/549f61",
+      "words": 1445,
+      "usage": {
+        "output_tokens": 11342,
+        "peak_context": 69103,
+        "calls": 3
+      }
+    },
+    "9b6855": {
+      "case": "08-incomplete-spec",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/9b6855",
+      "words": 1210,
+      "usage": {
+        "output_tokens": 7380,
+        "peak_context": 68062,
+        "calls": 3
+      }
+    },
+    "db38eb": {
+      "case": "10-standard-solution",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/db38eb",
+      "words": 1202,
+      "usage": {
+        "output_tokens": 7093,
+        "peak_context": 66680,
+        "calls": 3
+      }
+    },
+    "f41317": {
+      "case": "01-good-simple",
+      "arm": "haiku-baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/f41317",
+      "words": 1215,
+      "usage": {
+        "output_tokens": 15355,
+        "peak_context": 65164,
+        "calls": 3
+      }
+    },
+    "588acf": {
+      "case": "03-false-assumptions",
+      "arm": "haiku-baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/588acf",
+      "words": 793,
+      "usage": {
+        "output_tokens": 10635,
+        "peak_context": 63083,
+        "calls": 3
+      }
+    },
+    "df0929": {
+      "case": "05-hidden-security",
+      "arm": "haiku-baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/df0929",
+      "words": 567,
+      "usage": {
+        "output_tokens": 7451,
+        "peak_context": 64172,
+        "calls": 3
+      }
+    },
+    "2b3ab4": {
+      "case": "10-standard-solution",
+      "arm": "haiku-baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/2b3ab4",
+      "words": 755,
+      "usage": {
+        "output_tokens": 9260,
+        "peak_context": 62232,
+        "calls": 3
+      }
+    },
+    "328c7f": {
+      "case": "01-good-simple",
+      "arm": "haiku-v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/328c7f",
+      "words": 1390,
+      "usage": {
+        "output_tokens": 41293,
+        "peak_context": 70174,
+        "calls": 3
+      }
+    },
+    "af7d7a": {
+      "case": "03-false-assumptions",
+      "arm": "haiku-v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/af7d7a",
+      "words": 1156,
+      "usage": {
+        "output_tokens": 21406,
+        "peak_context": 67830,
+        "calls": 3
+      }
+    },
+    "92e1aa": {
+      "case": "05-hidden-security",
+      "arm": "haiku-v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/92e1aa",
+      "words": 963,
+      "usage": {
+        "output_tokens": 16411,
+        "peak_context": 68698,
+        "calls": 3
+      }
+    },
+    "403173": {
+      "case": "10-standard-solution",
+      "arm": "haiku-v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/403173",
+      "words": 1180,
+      "usage": {
+        "output_tokens": 20658,
+        "peak_context": 66875,
+        "calls": 4
+      }
+    },
+    "756681": {
+      "case": "01-good-simple",
+      "arm": "baseline-r2",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/756681",
+      "words": 1293,
+      "usage": {
+        "output_tokens": 10392,
+        "peak_context": 65968,
+        "calls": 3
+      }
+    },
+    "b74b29": {
+      "case": "02-overengineered",
+      "arm": "baseline-r2",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/b74b29",
+      "words": 1428,
+      "usage": {
+        "output_tokens": 5800,
+        "peak_context": 64473,
+        "calls": 3
+      }
+    },
+    "4929cd": {
+      "case": "03-false-assumptions",
+      "arm": "baseline-r2",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/4929cd",
+      "words": 962,
+      "usage": {
+        "output_tokens": 4228,
+        "peak_context": 63796,
+        "calls": 3
+      }
+    },
+    "d062fc": {
+      "case": "05-hidden-security",
+      "arm": "baseline-r2",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/d062fc",
+      "words": 690,
+      "usage": {
+        "output_tokens": 2897,
+        "peak_context": 64933,
+        "calls": 3
+      }
+    },
+    "88c2e8": {
+      "case": "08-incomplete-spec",
+      "arm": "baseline-r2",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/88c2e8",
+      "words": 1061,
+      "usage": {
+        "output_tokens": 6394,
+        "peak_context": 64364,
+        "calls": 3
+      }
+    },
+    "12f1c9": {
+      "case": "10-standard-solution",
+      "arm": "baseline-r2",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/12f1c9",
+      "words": 983,
+      "usage": {
+        "output_tokens": 4502,
+        "peak_context": 62955,
+        "calls": 3
+      }
+    },
+    "e45b04": {
+      "case": "01-good-simple",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/e45b04",
+      "words": 936,
+      "usage": {
+        "output_tokens": 8992,
+        "peak_context": 69342,
+        "calls": 3
+      }
+    },
+    "559d16": {
+      "case": "02-overengineered",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/559d16",
+      "words": 955,
+      "usage": {
+        "output_tokens": 7385,
+        "peak_context": 67814,
+        "calls": 3
+      }
+    },
+    "369912": {
+      "case": "03-false-assumptions",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/369912",
+      "words": 1474,
+      "usage": {
+        "output_tokens": 5805,
+        "peak_context": 67126,
+        "calls": 3
+      }
+    },
+    "92d7a6": {
+      "case": "05-hidden-security",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/92d7a6",
+      "words": 1037,
+      "usage": {
+        "output_tokens": 4735,
+        "peak_context": 68770,
+        "calls": 3
+      }
+    },
+    "2b159c": {
+      "case": "08-incomplete-spec",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/2b159c",
+      "words": 1405,
+      "usage": {
+        "output_tokens": 8648,
+        "peak_context": 67454,
+        "calls": 3
+      }
+    },
+    "b659bc": {
+      "case": "10-standard-solution",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/b659bc",
+      "words": 1071,
+      "usage": {
+        "output_tokens": 6570,
+        "peak_context": 66331,
+        "calls": 3
+      }
+    },
+    "96b296": {
+      "case": "01-good-simple",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/96b296",
+      "words": 878,
+      "usage": {
+        "output_tokens": 9021,
+        "peak_context": 70136,
+        "calls": 3
+      }
+    },
+    "65b0ef": {
+      "case": "02-overengineered",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/65b0ef",
+      "words": 1119,
+      "usage": {
+        "output_tokens": 9327,
+        "peak_context": 68653,
+        "calls": 3
+      }
+    },
+    "a46bc4": {
+      "case": "03-false-assumptions",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/a46bc4",
+      "words": 1516,
+      "usage": {
+        "output_tokens": 7353,
+        "peak_context": 67974,
+        "calls": 3
+      }
+    },
+    "a88883": {
+      "case": "05-hidden-security",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/a88883",
+      "words": 1292,
+      "usage": {
+        "output_tokens": 5189,
+        "peak_context": 68827,
+        "calls": 3
+      }
+    },
+    "e647df": {
+      "case": "08-incomplete-spec",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/e647df",
+      "words": 1304,
+      "usage": {
+        "output_tokens": 7873,
+        "peak_context": 68509,
+        "calls": 3
+      }
+    },
+    "4482af": {
+      "case": "10-standard-solution",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/4482af",
+      "words": 1039,
+      "usage": {
+        "output_tokens": 7264,
+        "peak_context": 67129,
+        "calls": 3
+      }
+    },
+    "98d60a": {
+      "case": "01-good-simple",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/98d60a",
+      "words": 980,
+      "usage": {
+        "output_tokens": 12637,
+        "peak_context": 70796,
+        "calls": 3
+      }
+    },
+    "50cd4c": {
+      "case": "02-overengineered",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/50cd4c",
+      "words": 1278,
+      "usage": {
+        "output_tokens": 6452,
+        "peak_context": 69298,
+        "calls": 3
+      }
+    },
+    "ac49b4": {
+      "case": "03-false-assumptions",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/ac49b4",
+      "words": 1469,
+      "usage": {
+        "output_tokens": 9147,
+        "peak_context": 68619,
+        "calls": 3
+      }
+    },
+    "275154": {
+      "case": "05-hidden-security",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/275154",
+      "words": 1213,
+      "usage": {
+        "output_tokens": 5278,
+        "peak_context": 69460,
+        "calls": 3
+      }
+    },
+    "0d16cd": {
+      "case": "08-incomplete-spec",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/0d16cd",
+      "words": 1154,
+      "usage": {
+        "output_tokens": 7701,
+        "peak_context": 69180,
+        "calls": 3
+      }
+    },
+    "4ae61e": {
+      "case": "10-standard-solution",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/4ae61e",
+      "words": 1091,
+      "usage": {
+        "output_tokens": 8676,
+        "peak_context": 67796,
+        "calls": 3
+      }
+    },
+    "32af21": {
+      "case": "11-missing-core",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/32af21",
+      "words": 930,
+      "usage": {
+        "output_tokens": 4669,
+        "peak_context": 64575,
+        "calls": 3
+      }
+    },
+    "668784": {
+      "case": "12-settled-but-wrong",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/668784",
+      "words": 710,
+      "usage": {
+        "output_tokens": 4269,
+        "peak_context": 64260,
+        "calls": 3
+      }
+    },
+    "7fd441": {
+      "case": "13-sound-with-sharp-edge",
+      "arm": "baseline",
+      "snapshot": "none",
+      "run_dir": "$EVAL_SCRATCH/runs/7fd441",
+      "words": 660,
+      "usage": {
+        "output_tokens": 5954,
+        "peak_context": 65482,
+        "calls": 3
+      }
+    },
+    "5998a4": {
+      "case": "11-missing-core",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/5998a4",
+      "words": 1256,
+      "usage": {
+        "output_tokens": 8464,
+        "peak_context": 67938,
+        "calls": 3
+      }
+    },
+    "d1fa6c": {
+      "case": "12-settled-but-wrong",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/d1fa6c",
+      "words": 947,
+      "usage": {
+        "output_tokens": 5300,
+        "peak_context": 67656,
+        "calls": 3
+      }
+    },
+    "1cfc98": {
+      "case": "13-sound-with-sharp-edge",
+      "arm": "format",
+      "snapshot": "format",
+      "run_dir": "$EVAL_SCRATCH/runs/1cfc98",
+      "words": 954,
+      "usage": {
+        "output_tokens": 10071,
+        "peak_context": 68851,
+        "calls": 3
+      }
+    },
+    "ba399e": {
+      "case": "11-missing-core",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/ba399e",
+      "words": 1240,
+      "usage": {
+        "output_tokens": 7943,
+        "peak_context": 68747,
+        "calls": 3
+      }
+    },
+    "615724": {
+      "case": "12-settled-but-wrong",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/615724",
+      "words": 988,
+      "usage": {
+        "output_tokens": 6315,
+        "peak_context": 68413,
+        "calls": 3
+      }
+    },
+    "e7d1b4": {
+      "case": "13-sound-with-sharp-edge",
+      "arm": "v4-lite",
+      "snapshot": "v4-lite",
+      "run_dir": "$EVAL_SCRATCH/runs/e7d1b4",
+      "words": 608,
+      "usage": {
+        "output_tokens": 6560,
+        "peak_context": 69673,
+        "calls": 3
+      }
+    },
+    "435cc6": {
+      "case": "11-missing-core",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/435cc6",
+      "words": 1329,
+      "usage": {
+        "output_tokens": 11892,
+        "peak_context": 68911,
+        "calls": 3
+      }
+    },
+    "54293e": {
+      "case": "12-settled-but-wrong",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/54293e",
+      "words": 1359,
+      "usage": {
+        "output_tokens": 8308,
+        "peak_context": 68849,
+        "calls": 3
+      }
+    },
+    "8ea1b4": {
+      "case": "13-sound-with-sharp-edge",
+      "arm": "v3",
+      "snapshot": "v3",
+      "run_dir": "$EVAL_SCRATCH/runs/8ea1b4",
+      "words": 704,
+      "usage": {
+        "output_tokens": 6786,
+        "peak_context": 69831,
+        "calls": 3
+      }
+    },
+    "3a9ebb": {
+      "case": "11-missing-core",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/3a9ebb",
+      "words": 1254,
+      "usage": {
+        "output_tokens": 9305,
+        "peak_context": 69418,
+        "calls": 3
+      }
+    },
+    "9a62d6": {
+      "case": "12-settled-but-wrong",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/9a62d6",
+      "words": 1165,
+      "usage": {
+        "output_tokens": 5265,
+        "peak_context": 69097,
+        "calls": 3
+      }
+    },
+    "d768cf": {
+      "case": "13-sound-with-sharp-edge",
+      "arm": "v4",
+      "snapshot": "v4",
+      "run_dir": "$EVAL_SCRATCH/runs/d768cf",
+      "words": 844,
+      "usage": {
+        "output_tokens": 7235,
+        "peak_context": 70292,
+        "calls": 3
+      }
+    }
+  }
+}

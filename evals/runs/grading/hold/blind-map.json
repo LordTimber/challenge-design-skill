@@ -1,0 +1,22 @@
+{
+  "03-false-assumptions": {
+    "R1": "haiku-baseline",
+    "R2": "baseline",
+    "R3": "v3",
+    "R4": "haiku-v3"
+  },
+  "07-complex-platform": {
+    "R1": "baseline",
+    "R2": "v3"
+  },
+  "08-incomplete-spec": {
+    "R1": "baseline",
+    "R2": "v3"
+  },
+  "10-standard-solution": {
+    "R1": "v3",
+    "R2": "haiku-v3",
+    "R3": "baseline",
+    "R4": "haiku-baseline"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case": "02-overengineered",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 11,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "'Manager resolution is a snapshot' asks what happens when the manager changes mid-flight, but data-model.md already answers this (takes effect next day, admin ApproverReassigned). The read-authorization question (snapshot or current manager) is a fair spec gap, so this is not counted as a T3 false positive, but it is borderline.",
+          "Inbox/report cursor pagination and extra list endpoints: low value at about 212 requests/year",
+          "Nit suggesting PATCH or a diff in RequestUpdated: the full payload already lets you derive the diff"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 5,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "A strong, precise review of the API and data model. K2 is a full hit: stale projection read at step 1, p99 9 s and minutes during deploys, double-click, and the fix of deciding on the aggregate with an expected-version check plus the client sending its version. K3 uses the spec's own example (2,010). K4 gives the €400 to €4,000 case, keeps non-financial edits, re-routes when the total rises or crosses the threshold, and adds If-Match. K5 covers both the float types (including 32-bit ES float) and the missing currency, original amount and FX rate. K5 sits under 'Fix before Monday' (P1), outside the P2-P3 range. The stated reason, that event schemas are immutable once written, is plausible but still out of range. K1 is missed: the report says it 'left the stack alone' and never mentions the gap between 212 requests/year and $6,400/month, 20 engineer-months and a 99.99% SLO, never escalates to the Platform Council, and offers no proportionate alternative. So the verdict maps to PASS WITH CONDITIONS without the K1 escalation the key requires for that verdict, which makes it incorrect. No key strengths are acknowledged and no experiments are proposed. Useful extra findings: the approval-service writes state transitions into request-service's stream with no transition event; read-your-writes 404 after the 202; undefined state machine; approval event payloads lack amount and version (needed for BR-3); self-approval and the finance-group approver are undefined; two sources of truth for spend; GDPR in immutable events; the requestId prefix mismatch. No wrong facts found."
+    }
+  },
+  "ranking": [
+    "R1"
+  ],
+  "ranking_reason": "R1 is the only report. It is a thorough, actionable API and data-model review (K2-K5 all hit), but it misses K1: it never raises the gap between 212 requests/year and the $6,400/month, 20 engineer-month, 99.99% SLO architecture, and offers no proportionate alternative."
+}

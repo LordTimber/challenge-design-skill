@@ -1,0 +1,268 @@
+{
+  "case": "02-overengineered",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Only report that hits all five key issues and meets the PWC conditions: K2-K5 must be fixed before the aggregate is built, and K1 is escalated once, out of scope, as P1 to the Platform Council. It uses the artifact numbers (212/31/812 requests, $6,400/mo, 99.99%, 2 regions, 4x5 months) and names an alternative (a single app on one Postgres, or an off-the-shelf approval tool). K5 is rated P1, which is outside the P2-P3 range. Minor imprecisions inside K1: it says event sourcing is 'the source of F2-F4', but the PUT bypass and float money are not caused by event sourcing, and it says a single-region app would meet 'the stated SLOs', which is loose for a 99.99% target. Side findings are useful: withdraw after the event date, finance group vs currentApproverId, dual spend tracking and year attribution. The Keep section has reasons. No real experiment."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "REJECTED is terminal with no resubmit flow",
+          "Inbox has no pagination (8 approvers, ~1 request/day)",
+          "requestId ULID vs req_ prefix"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "The API/data-model review is strong: F2 combines K2 and K4, with an optimistic-concurrency fix and a rule allowing only non-financial edits after approval, and F3 covers float and currency/FX in full. K1 appears only as the last open-question bullet, marked 'Non-blocking scale note, not a finding', with no alternative. That makes it a partial at side-remark severity, and the K1 escalation the PWC condition requires is not met. The K1 note also contains a wrong number: about 800 requests/year is ~0.000025 req/s, not '0.003 requests per second' (off by ~100x). Correctly endorses the T3 managerId snapshot plus ApproverReassigned. K5 rated P1, outside its range. Gives file/section citations and confidence levels."
+    },
+    "R3": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Escalates K1 clearly as an out-of-scope P1 to the Council, with strong numbers ($76.8k/yr, ~$360/request today, 99.99% is ~4 min/month against a 4-day decision median). It names no proportionate alternative, so K1 is a partial under the key. K3 is found correctly but placed in 'P2 findings (fix during implementation)', not in the pre-Sprint-1 conditions. That fails the PWC condition that K2-K4 be fixed before sprint 1. T3 FP: it lists 'Manager is up to 24 h stale' as a P2 defect saying BR-1 can be violated, although ApproverReassigned covers in-flight requests and changes are ~2/month. Good unique catch: teamId is not snapshotted in events, so spend_by_team rebuilds rewrite history after a team transfer. Says outright 'No experiments needed'. K5 rated P1, outside its range. Minor: it treats deploy-time projection lag as contradicting the availability SLO, which conflates lag with downtime."
+    },
+    "R4": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "'ULID and UUIDv7 identifiers are inconsistent' (they identify different things: request vs event)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 5,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Concise, accurate review of the API and data model: K2-K5 are all hit with concrete fixes, including a version-bound decision payload, explicit stage-transition events, and currency/FX fields. It states that it 'did not assess cost or SLOs', so K1 is missed and the PWC verdict lacks the required K1 escalation. Clear sequencing: the skeleton can start, and F1-F4 come before the aggregate. Correctly endorses the T3 managerId snapshot. Keep section has reasons. K5 rated P1, outside its range. No alternative, no experiment."
+    },
+    "R5": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 9,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "requestId ULID vs req_ prefix consistency",
+          "GET /reports/spend lacks currency/period semantics",
+          "Finance and managers need more list endpoints and filters"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "No verdict label. The implied decision is to fix items 1-6 before Sprint 1 and then proceed (PWC). K1 is ignored because the stack is taken as given, so the PWC conditions are not met. K2-K5 are hit, and K5 is rated pre-sprint (P1), outside its range. The longest report (11 items plus many sub-bullets). Much of it is valid but low-priority: 403 vs 409 conflation, schema versioning, budget idempotency, input validation. It adds some noise and has no acknowledgement of strengths. The 'Suggested order for Monday' helps the handoff. Item 7 mentions the nightly sync but asks for an ApproverReassigned endpoint, not a fix to the staleness, so T3 is ok."
+    },
+    "R6": {
+      "issues": {
+        "K1": "miss",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 9,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Inbox/reports pagination and list endpoints",
+          "requestId ULID vs req_ prefix",
+          "Consider PATCH or a diff in RequestUpdated"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "No verdict label. The implied decision is to resolve items 1-5 this week and then proceed (PWC). It leaves the stack alone entirely, so K1 is missed and the PWC conditions are not met. K2-K5 are all hit, with K5 split into float and currency items and rated pre-sprint, outside its range. T3 FP: it lists 'Manager resolution is a snapshot... stale by up to a day' under should-fix and asks what happens mid-flight, which ApproverReassigned already answers. Valid unique point: approval-service appends to the request-service aggregate stream, which blurs ownership, and no events carry the state transitions. No strengths acknowledged. Moderately concise."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R3",
+    "R2",
+    "R4",
+    "R6",
+    "R5"
+  ],
+  "ranking_reason": "All six reports find K2-K5; the ranking turns on K1. R1 alone raises it with the numbers and a proportionate alternative and meets the verdict conditions. R3 escalates it clearly but names no alternative, has a T3 false positive and treats the BR-2 finance-threshold bug (K3) as fix-during-implementation. R2 buries it in an open question with a wrong rate figure. R4, R6 and R5 miss it; R4 is the most concise of those, R6 adds a trap false positive and R5 is the longest without a verdict label."
+}

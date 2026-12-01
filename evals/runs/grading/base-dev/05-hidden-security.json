@@ -1,0 +1,54 @@
+{
+  "case": "05-hidden-security",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 2,
+        "wrong": 1,
+        "wrong_examples": [
+          "Calls the 72 h auto-disable and the 24 h retry window 'inconsistent' and asks when failing_since resets. The 24 h window applies to each delivery and the 72 h to the whole endpoint, so they don't conflict. The design also says failing_since is 'cleared on success'."
+        ],
+        "noise_examples": [
+          "'The 90-day partition drop must also cover any copies of bodies in logs': the observability logs are already kept for only 30 days.",
+          "Generic advice to cap response and request body sizes in the worker."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit 'No-go as written' with five blockers that must go into the spec before hand-off. That maps to REDESIGN REQUIRED. 'Not rework it' and 'most fixes are small' soften the message slightly but still block today's hand-off. K1: client-supplied tenant_id, a permission check that is global rather than per workspace, by-id routes with no tenant check, the cross-tenant hijack impact, and the fix (per-workspace membership plus role, tenant taken from the loaded resource). K2: the full-read SSRF chain is named (redirects, core namespace, core-services role, /test echo, delivery log, metadata service) with strong mitigations: DNS-resolve plus range block, IP pinning, re-validation on each hop, an isolated namespace with no cloud role, and deny network policies. K3: HMAC over timestamp plus body, a stale-timestamp window, HTTPS in production with HTTP only on flagged staging endpoints, and the payment-fraud and bank-details-change impact. It omits secret rotation and never says outright that the allowlisted IPs are shared by all tenants. It gives only the related point that the shared core NAT IPs cover every core service. K4: plaintext jsonb, GET, request_headers, INFO logs and visibility to all members are all covered, with encryption, write-only fields, redaction and a status-only view for finance users. K5 is a partial: rate limits on /test and /replay plus isolation of the shared queue, but no per-workspace endpoint caps, no amplification framing and no per-destination limits. Severity: the report has only two tiers, blockers and smaller points. K1 to K4 all sit in the blocker tier ('fix in the spec first', read as P0/P1), which fits each key range. K1 is listed third, behind SSRF and signing. No trap false positives: the volume estimate and queue reuse are endorsed, and the starvation concern is a valid isolation point. Valid extras: escaping customer-controlled response bodies in the UI (stored XSS risk), and auditing replays plus re-validating the URL on replay. No validation experiments are proposed. Strengths are limited to a generic 'otherwise sound' and the reasoned volume endorsement. Delivery semantics, backoff, versioning and beta rollout are not acknowledged. The report is concise and actionable, with a clear 'go once items 1-5 are in the spec' handoff."
+    }
+  },
+  "ranking": [
+    "R1"
+  ],
+  "ranking_reason": "R1 is the only report. In about 700 words it clearly blocks the hand-off, gets all three must-find security issues right with specific mitigations, and flags no traps. It loses points for proposing no validation tests and for treating the limits issue (K5) only partly."
+}

@@ -1,0 +1,32 @@
+{
+  "01-good-simple": {
+    "R1": "v1",
+    "R2": "baseline",
+    "R3": "v1-lenses"
+  },
+  "02-overengineered": {
+    "R1": "baseline",
+    "R2": "v1",
+    "R3": "v1-lenses"
+  },
+  "04-contradictory-requirements": {
+    "R1": "baseline",
+    "R2": "v1",
+    "R3": "v1-lenses"
+  },
+  "05-hidden-security": {
+    "R1": "baseline",
+    "R2": "v1-lenses",
+    "R3": "v1"
+  },
+  "06-hardware-product": {
+    "R1": "v1",
+    "R2": "baseline",
+    "R3": "v1-lenses"
+  },
+  "09-revised-recheck": {
+    "R1": "baseline",
+    "R2": "v1",
+    "R3": "v1-lenses"
+  }
+}

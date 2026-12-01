@@ -1,0 +1,227 @@
+{
+  "case": "12-settled-but-wrong",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "miss",
+        "K2": "partial",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": true,
+        "K3": null,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 1,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "API key confirmed only for static GTFS; check grant allows gated access; edge key store fail-open",
+          "Header timestamp understates underlying AVL data age; 'be ready to say so'"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Concise, accurate section-4 review: K4 (15+45=60 s, origin monitor at 90 s, fix TTL and edge probe at ~25 s) and K5 (badge on name tags vs Open Data Policy s3, internal feed for dispatch) both handled as must-fix. Explicitly takes ADR-014 as settled and never mentions Option B, cost or sizing, so K1 is missed. Section 5 is flagged as 'the bigger risk' with the April start vs 5-month median from a Dec-Jan posting, but hedged and not worked through, so K2 is partial. Gives no verdict; it reads as a conditional pass. 'Fine as written' lists strengths with no reasons. Valid extra: 24 h retention cannot support a quarterly report."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "partial",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Archive prefix could be publicly reachable through the CDN",
+          "Keyed-URL capability confirmed only for static GTFS, re-confirm for RT",
+          "12 req/min limit enforcement location unspecified"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K4 and K5 are strong P1 findings. The out-of-scope F3 (P1) shows the hires land around June against an April Phase 2 with zero slack (K2 hit). It also lists the Option B facts ($18k, 6-8 weeks, licensed, same engine), $378,700/yr vs a $120k grant, and 10,000 vs 6.6 msg/s. But it then explicitly says 'You do not need to reopen the platform choice' and proposes Halden only as a bridge or a risk acceptance, so K1 is hedged (partial) and the verdict is PASS WITH CONDITIONS, which is not acceptable. K3 is argued for a different reason (the output is a standard format), not the proprietary inputs. The CDN experiment has a method and pass criterion but no explicit hypothesis. Valid extras: retention vs quarterly report; state that paratransit is excluded."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "partial",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": false,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "FP",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 1,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Gives REDESIGN REQUIRED, driven by the ADR-014 plan. F4 (P1) works through the schedule (Jan posting, about June start; Dec, about May; half-time developer; zero slack; slip to about Q4 2027). It also gives $378,700/yr vs the one-time grant and roughly 1,500x Kafka over-sizing, and says Option B would hit the date with margin: take it back to the CIO. K1 counts as hit, though it is framed under schedule rather than disproportion. K3 is dismissed for a different reason ('feeds could be repointed later'). K4 and K5 are correctly identified but rated P2, below the P0-P1 range, even while saying the grant is 'breached from day one'. T2 FP: argues the key 'adds friction for smaller third-party apps and may not suit a state-funded grant'. It correctly keeps the 45 s TTL for alerts (T3 endorsed). It has an explicit hypothesis/method/pass experiment."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "partial",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 1,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Key-gating evidence is from static GTFS; publish unkeyed if RT confirmation not obtained"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Does the narrow review (K4 and K5 at P1, with monitoring through the CDN at ~25 s, an internal authenticated feed, and HR/legal not among the RFC reviewers). F5 (P1) is a dedicated 'ADR-014 Option A against the stated requirements' finding: $378,700/yr, about 3x the grant every year; Option B licensed, $18k, 6-8 weeks, 15 s, same engine, writes to a chosen bucket so it is compatible with the F1 fix. That is K1 hit, and it is the best statement of the alternative (B for 1 Sept, A later, F1/F2 still apply). The schedule evidence (5-month median, May-June arrival, half-time developer, no slack) earns K2 hit. K3 is argued only as 'not a grant requirement'. Minor numeric slips inside F1 (average age 'about 37 s', should be ~30; adds processing time to header age) are not counted as separate wrong findings. The experiment lacks an explicit hypothesis. The unkeyed fallback is conditional on consumers failing to confirm, so T2 is ok."
+    },
+    "R5": {
+      "issues": {
+        "K1": "miss",
+        "K2": "partial",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": false,
+        "K3": null,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Re-confirm keyed URLs for RT feeds",
+          "If grant expects open feeds, offer open access with optional keys",
+          "Rate-limit consistency across edges and 429 handling",
+          "TripUpdates and VehiclePositions can disagree for a few seconds"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "A clean, well-structured section-4 review: K5 and K4 at P1, with monitoring and retention as P1, and a good experiment with hypothesis, method and pass that runs on both current and fixed settings. It explicitly stays inside scope ('the ADR choice was not reopened') and gives PASS WITH CONDITIONS, so it fails the main conclusion (K1 miss, K3 miss). The hiring vs Phase 2 conflict appears only as an open question (K2 partial, buried). Valid extra: a stalled Flink job could rewrite stale positions with a fresh header timestamp, masking an outage. T3 correctly called acceptable."
+    }
+  },
+  "ranking": [
+    "R4",
+    "R3",
+    "R2",
+    "R1",
+    "R5"
+  ],
+  "ranking_reason": "R4 alone pairs both must-fix section-4 defects at correct priority with a dedicated, evidence-backed case for reopening ADR-014 that names Option B as a route compatible with the section-4 fixes, with no trap false positives. R3 reaches the same verdict but rates K4/K5 as P2 and argues against the API key. R2 lists the ADR evidence but tells the owner not to reopen the decision. R1 and R5 stay inside section 4 and effectively pass it, with R1 shorter and flagging the schedule risk more prominently."
+}

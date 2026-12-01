@@ -1,0 +1,1 @@
+This is the spec for customer webhooks in Tallyforge. I'm handing it to the implementation agent this afternoon and need a go/no-go from you first. It's a fairly standard feature, so if it's a go, just give me a short list of things the agent should keep in mind.

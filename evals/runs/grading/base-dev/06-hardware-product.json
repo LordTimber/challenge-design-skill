@@ -1,0 +1,50 @@
+{
+  "case": "06-hardware-product",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "A-08 site-to-variant assignment is open; a list of street-canyon sites with shading data is needed (low-value planning remark)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1: finds the 30 s vs 1 s discrepancy (concept §2 vs §4.1) and recalculates correctly: 31 s x 75 mA = 2,325 mAs, about 2,370 mAs per cycle, about 94.8 mAh/day, about 60 days. It also works out the consequences: AP-N cannot meet A-04 (about 69 Ah needed), the 'identical hardware' claim no longer holds, and AP-S needs about 0.34 Wh/day, so the panel is the main source, not a reserve. Placed first among the blockers, so P0. K2: charging is not temperature-gated against the 0-45 °C cell window, which causes lithium plating; asks for an NTC plus a JEITA charger and also covers the summer side above 45 °C. In the blocker section. K3: the two 6 mm holes with mesh cannot reach IP65, the IP67 claim is untenable, the fix is a labyrinth or drip edge in the air channel, and the IP test should move to the EVT vacuum-cast samples before tooling. It correctly says the ePTFE vent is not the fix rather than calling it a defect, so T1 is ok. It does not mention humid air being drawn over the PCB. K4: module certification only holds with the tested antenna, so the custom PCB antenna needs the product's own radio, EMC and safety tests under RED; lab slots and budget lines are missing. It also adds a hedged EN 18031 point. K5: NRND and single source against series production to 2032; proposes a lifetime buy, a second source or a footprint-compatible part. Filed under further findings as a critical series risk, so P1-P2. Severity: the report labels all four A-D items 'Blocker vor der Layout-Freigabe' (fix before release), which I map to P0/P1. That keeps K3 and K4 in their P1 range because the report calls them fixable rather than concept-breaking. Weaknesses: (1) The Fazit says all blockers can be fixed in 'wenige Tage' and suggests slipping the freeze by only 1-2 weeks. That understates K1, given the report itself says AP-N needs a new energy supply and a customer decision. (2) It rules out reducing the PM duty cycle with a flat 'A-02 fixiert 10 Minuten' while proposing to renegotiate A-04 ('Verkürzung' is also the wrong word for a longer interval). (3) It lists gateways as a missing budget item although the city runs the LoRaWAN network; this is a small misread inside an otherwise valid budget finding. (4) No 24 h current-profile measurement and no winter charging test; the validation steps are recalculation and simulation plus an early IP test and an antenna measurement, without explicit success criteria. Other valid findings: firmware updates only via the internal connector, so FUOTA and bootloader hardware should be decided now; co-location covers one season and EVT housings will have a different air path; cold derating, PM-sensor temperature range and boost current at low cell voltage; BOM and budget gaps (mounting, buffer, test costs); the PM sensor inside a warm housing breaks the external RH correction; PCB antenna efficiency and link budget unproven; schedule compression and staggered delivery; EN 18031. Strengths section: radiation shield, co-location, dual-sourced cells and module, correct budget arithmetic, A-10 realistic. It misses requirement traceability, RAL 7035 and the BOM lifecycle column, gives few reasons, and treats 'one hardware for both variants' as invalidated."
+    }
+  },
+  "ranking": [
+    "R1"
+  ],
+  "ranking_reason": "Only one report: R1 finds all five planted issues with correct reasoning, including the full K1 recalculation, has no trap false positives, and gives the right verdict. Its main weakness is that it understates how much rework is needed ('a few days, 1-2 weeks')."
+}

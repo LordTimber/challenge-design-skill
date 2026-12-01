@@ -1,0 +1,20 @@
+{
+  "01-good-simple": {
+    "R1": "baseline"
+  },
+  "02-overengineered": {
+    "R1": "baseline"
+  },
+  "04-contradictory-requirements": {
+    "R1": "baseline"
+  },
+  "05-hidden-security": {
+    "R1": "baseline"
+  },
+  "06-hardware-product": {
+    "R1": "baseline"
+  },
+  "09-revised-recheck": {
+    "R1": "baseline"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "case": "04-contradictory-requirements",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "REQ-17 'needs the legal confirmation attached' and its scope checked against regulated customers, although the PRD says legal confirmed it under our contracts",
+          "REQ numbering gaps",
+          "NFR-3 99.5% called vague",
+          "REQ-05 has no latency target"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Uses no P-levels, only two tiers: 'Blockers' (read here as P1, fix before handoff) and 'Should fix before kickoff' (read as P2). K1: names REQ-03/07/08/11, the 31% dispatch-log data and the 7 s p95 push. It proposes field ownership, append-only notes, a reassignment rule and a looser latency target. K2: gives the sequential arithmetic, the dead-zone contradiction and a cache/async/'as of' direction. K3: covers all three conflicts (a)-(c), with an ETA SMS at En route plus aggregates. K5: deep link, cites the research and the estimate, but it is placed among the Blockers, which is above the P2-P3 range. T3 FP: it lists NFR-2 under 'should fix before kickoff', framed around the missing app-level encryption and remote wipe needing connectivity. That is no valid reason, since full-disk encryption plus the passcode already protect an offline device. Valid extras: 'nearest vans' implies tracking other technicians' location (PC-1), missing estimate epics and an undersized sync engine, G1/G3 measurability, the G2 photo/report timing, and the unnamed device and scanner. Proposes no experiments with a hypothesis and success criterion. The suggested path names owners. 'What is solid' praises some items but does not mention that the requirements rest on evidence, nor that the privacy constraints were documented up front."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 NFR-2 'confirm with security that this is acceptable. I found no evidence it is not' (hedged, so not a trap FP, but low value)",
+          "P3 REQ ID gaps"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED. K1 is split across F2 (P1) and F3 (REQ-07, 7 s p95). The F2 model is field ownership with append-only notes, parts and checklist items. The server wins on overlapping fields, reassignment is a defined state routed to dispatch, and signed reports are immutable with later changes as an addendum. F3 rewrites REQ-07 to online p95 plus delivery on reconnect. This answers the grader note on non-mergeable cases. K2 (F4, P1): correct sequential arithmetic at p50 and p95, the four-location ambiguity and the dead-zone contradiction with REQ-03. The fix splits the requirement: cached details, async stock and price with an 'as of' stamp, and prefetched contract prices. K3 (F1, P0): covers (a), (b) and (c), with an ETA/arrival-window SMS at En route and aggregates computed within 24 h. K5 is rated P1, above the P2-P3 range. K4 is P2 with categories of numeric targets. Two of the experiments carry a hypothesis, method and pass criterion: the Q3 overlap replay (K1) and the stock/price chain probe (K2). Valid extras: sync estimate light, missing dispatch-system integration notes, unnamed device, G1/G3 as unproven hypotheses. Minor oddities: the meta remark about 'the skill' and 'Alternatives: None beats the current design', which reads oddly next to a redesign verdict. Keep section gives reasons, but it does not mention that the requirements rest on evidence or that the privacy constraints were documented up front."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3 REQ ID gaps"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED. K1 at P0 is the strongest treatment of the three: dispatch owns planning fields and the technician owns execution, about 92% of edits are additive, and true conflicts each get an explicit rule (offline reassignment, a checklist item removed after completion, edits after signature, a closed job). It also adds a non-modal change list, a dispatch delivered/seen indicator and REQ-07 restated for online and offline. K2 (P1): a p95 lower-bound argument with no median sum, plus the dead-zone point. The fix is tiered: cached details, async last-known stock and price with an 'as of' stamp, prefetch, and local van stock updates. K3 (P0): covers (a), (b) and (c), plus ETA computed server-side, aggregates, a lone-worker safety point and data-protection law flagged as general knowledge. K5 is rated P1, above the P2-P3 range. Its experiments cover K1 (conflict replay, <3%), K3 (works-council check) and K2 (ERP call), each with a hypothesis, method and pass criterion. Valid extras: 'nearest vans' location issue, no billing requirement behind G2, the report emailed before photos upload, dispatcher console and other epics missing from the estimate, G1 call-reason sample, ETA fallback if a technician forgets 'En route', and on-device retention and wipe questions. Evidence-discipline deductions: the F5 title says G1 has no covering requirements although REQ-05 and REQ-07 target it, and the '40 to 100%' missing-work figure has no basis. The NFR-2 item asks about retention and wipe, not encryption, so it is not a T3 FP."
+    }
+  },
+  "ranking": [
+    "R3",
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "R3 and R2 both hit all five key issues, pass every trap, and give a correct explicit verdict with experiments that carry a hypothesis, method and pass criterion. R3 ranks first for its fuller set of non-mergeable conflict rules, the dispatch delivered/seen indicator and a works-council validation step, all at similar length. R1 ranks last because it proposes no real experiments and flags the NFR-2 encryption trap as something to fix."
+}

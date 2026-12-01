@@ -1,0 +1,1 @@
+Hallo, anbei Lastenheft-Auszug, Systemkonzept und Projektplan für den AeroPunkt. Wir wollen nächste Woche das EVT-Layout freigeben, und die Pilotkommune erwartet die 300 Geräte Ende April. Kannst du das Konzept gründlich prüfen und sagen, ob wir so weitermachen können?

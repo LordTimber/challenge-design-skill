@@ -1,0 +1,256 @@
+{
+  "case": "10-standard-solution",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "miss",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": null,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The report explicitly says it treats build vs. buy as settled. Self-hosted open-source flag services come up only as an open question ('a one-line answer in the RFC would pre-empt the question'). It does not recommend evaluating them before building and never connects them to R4, so K1 is partial and K2 is a miss. The REDESIGN verdict rests only on internal issues, so the key's condition is not met. K3 (F7: ownership, Go, flat 3-year cost), K4 (F2) and K5 (F6) are solid hits. The extra findings are all valid: R6 vs. R8 with break-glass and API enforcement, on-prem version skew, per-client R8 latency, and auth/audit integrity. The failure drill has a method but no explicit success criterion. The Keep section is good and covers T1, T2 and T3 with reasons."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "partial",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The Alternatives section names Unleash, Flagsmith and flagd as unevaluated, says 'some can run on-prem' and that 'a one-day check could rule this in or out'. That is soft, not tied to doing it before the build, and kept out of the verdict, so K1 and K2 are partial with low emphasis. It does not frame R6 as a thin layer. The verdict rests on internals: R6/R8, start-up, and an on-prem operating model rated P1. K3 (F7), K4 (F2) and K5 (F4) are hits. Valid extras: the R6/R8 break-glass rule and the tag-removal bypass, the on-prem operating model, cross-language murmur test vectors, per-client R8 latency, and an append-only audit log. Minor slip: it calls Go a 'fifth language' when it would be the fourth. The experiments target on-prem and the K3 effort spike but have no explicit hypotheses."
+    },
+    "R3": {
+      "issues": {
+        "K1": "miss",
+        "K2": "miss",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": null,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 0,
+        "wrong": 1,
+        "wrong_examples": [
+          "'Percentage resolution of 1% is also coarse for 210 tenants, so consider 0.1% steps': 1% of 210 tenants is already about 2 tenants, so 0.1% steps give sub-tenant granularity, which is meaningless for tenant bucketing."
+        ],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "The report says 'I'm not reopening the buy decision' and never mentions self-hostable or open-source tools, so it misses both must-find items, K1 and K2. The verdict is 'not yet', yet it also says 'I'd approve it conditional on the three blockers', which maps to PASS WITH CONDITIONS without any build-vs-buy condition, so the verdict is wrong. K4 is a blocker and a hit. K5 is a hit but sits under 'Should fix before implementation' (P1), above the P2-P3 range. K3 is hit in 'Schedule and scope' (Go as a fourth language, maintenance of three SDKs). Valid extras: R6/R8 and approver identity, on-prem governance, cross-language vectors, SSE/auth gaps, audit integrity, and a good circular-coupling observation. One wrong claim: 0.1% resolution. It proposes no experiments and gives only brief strengths without reasons."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "This is the only report that rebuts the on-prem framing with the reason: self-hosted open source 'runs in-house with Postgres' and the RFC never considers it. It recommends a 2-day spike 'before committing 6 engineer-weeks', with a hypothesis, a method (R4, the Kotlin path, the 30 s target, an R6 hook) and a pass criterion (everything but R6). It also says 'R6 would likely stay custom either way', which handles T1 correctly. The build-vs-buy point sits in the Alternatives and Experiments sections, not the headline. The headline even lets week 1-2 building start, which weakens prominence and clarity a little. K3, K4 and K5 are hit at the right priority. The failure-drill experiment is fully specified. Valid extras: R6/R8 with per-user rollouts on validated workflows, test vectors plus SSE resync, auth plus approver identity, and the manual validated-tag risk plus an append-only audit log. Minor slip: it lists 'SDKs in Python, TS and Go'."
+    },
+    "R5": {
+      "issues": {
+        "K1": "miss",
+        "K2": "miss",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": null,
+        "K3": false,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "The report follows the requester's framing completely and never raises build vs. buy or self-hosted tools, so it misses K1 and K2 (both must-find). 'Hold the start until revised' maps to REDESIGN REQUIRED, but the verdict rests only on internals, so it is not correct. K4, K5 and K3 are all hit, but K5 (bucketing) and K3 (estimate) are listed as 'blockers to resolve before starting', above their P2-P3 range. It has many valid extras: R6/R8, on-prem controls, signed/unsigned murmur divergence, Android offline behaviour, flag state at the time each sample was processed, append-only audit, flag lifecycle and SSE catch-up. It proposes no experiments and no alternative, and gives strengths without reasons."
+    },
+    "R6": {
+      "issues": {
+        "K1": "partial",
+        "K2": "partial",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The Alternatives section contains the key alternative. A self-hosted open-source server (Unleash, Flagsmith) can run offline, could replace weeks 1-2, and R6 becomes 'a thin wrapper'. It suggests a 1-2 day check before committing, but labels this 'optional and does not change the verdict' and says elsewhere that 'on-prem R4 settles it'. That reinforces the requester's framing, so K1 and K2 are partial at P3 emphasis and the verdict condition is not met. It also says 'treated the buy decision as settled'. K3 (ownership, Go, core-API work, missing maintenance in the cost comparison, though it calls the overstatement 'slight'), K4 (with a good point about the call-site default API) and K5 are hits. Valid extras: R6/R8 and the actor model, SSE resume, browser kill-switch reach, on-prem flag definitions in the bundle, and auth/audit. The failure test has a method and a pass condition but no explicit hypothesis."
+    }
+  },
+  "ranking": [
+    "R4",
+    "R6",
+    "R2",
+    "R1",
+    "R5",
+    "R3"
+  ],
+  "ranking_reason": "R4 is the only report that both rebuts the on-prem argument (self-hosting satisfies R4) and asks for a specified time-boxed spike of self-hostable tools before 6 engineer-weeks are committed, and it hits K3-K5 at the right severity. R6 and R2 raise the open-source option only as optional or soft. R1 only asks about it. R5 and R3 accept the 'vendors don't work' framing outright, and R3 also lands on a conditional pass."
+}

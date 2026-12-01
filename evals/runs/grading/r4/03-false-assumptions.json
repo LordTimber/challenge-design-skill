@@ -1,0 +1,264 @@
+{
+  "case": "03-false-assumptions",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "All five key issues are hit. K1: gives the 71/38/22/14 decay and says the brief quotes only the 71%. K2: 29% = 6/21 = 4% of the cohort, CAC about $87 against $72 LTV, break-even about 5.7% after the store fee. K3: diary 19 self-selected, $73/month baseline, about $9/month saving, leftovers 41%, A1 3/16. K4 sits inside F3 but names the mechanism (removal only through a cooked recipe or the estimated date), cites 23/61 and P12, and Experiment 4 measures stale inventory. K5: produce match plus the 29% online shoppers at P2. Says not to lock the v1 scope or the launch. Experiment 2 has a pass of at least 6% and a fail of 4% or less, which matches the ideal kill criterion. Offers business-model alternatives (lower price, free) triggered by the test result, but does not work out their trade-offs. The Keep section praises the build decisions and privacy with reasons, but not the quality of the research. There is a stray meta line about independence. Extras: undefined Android retention target, v1 scope not addressing retention, market sizing, vendor image retention (a minor note, so not a T3 false positive)."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "All five key issues are hit. K1 uses the 105-to-21 decay, 20% of week-1 scanners still active, and 1.2 receipts against 2.4 trips. K2 gets 6/148 = 4% and LTV:CAC of about 0.8:1, and flags as a guess that the 20% may come from 71% x 29%. K3 shows about $9/month, roughly 1.5x the price rather than 4x. K4 is its own P1 finding: it cites the removal paths in brief section 3, 23/61 and P12, and gives a concrete reprioritization of v1. K5 is a supporting bullet. Blocks the March launch and the $60k budget. Experiment 2 has a pass of at least 17% (3:1 after the store fee, which matches the key) and a fail below 10%. Experiment 3 sets at least 85% inventory accuracy. Minor arithmetic slip: the 6-month case figure of 29% is gross, not after the fee. It labels general knowledge and its own guesses explicitly. It credits the research and its honest caveat. Alternatives include a leftovers flow and handling for delivery orders, but not a revisit of the price. Extras: trial and paywall never tested, capacity of one iOS engineer, market sizing, vendor terms, pilot selection."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "partial",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": false,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Waitlist is 78% iPhone but also a self-selected audience (low-value aside)"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Gives no verdict label; 'hold off on locking the March paid launch, make March a gate' maps to VALIDATION REQUIRED. It fails the key's condition: it would still lock the Q1 build scope, and its gates name metrics with no thresholds or kill criteria. K1, K2 (CAC $88 against $72 LTV, $60k giving 690 vs 3,400 subscribers) and K3 ($74/month baseline, $9 vs $15) are solid. K4 is partial: 'inventory drift (stale suggestions, forgotten scans, kids grazing)' appears only as a scope issue, with no removal mechanism and not framed as a premise problem. K5 is noted under the blockers. The tests listed have no hypotheses or success criteria. No specific strengths are acknowledged beyond generic praise. No section references. Concise and readable."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": false,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Waitlist iPhone share likely higher than US population (while endorsing iOS-first)"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Gives no verdict label; the March launch is made conditional on a gate, which maps to VALIDATION REQUIRED. Verdict is not correct: it would 'still lock the v1 scope', the retention gate is 'at least X%', the fallback if the gate fails is a soft launch rather than a stop, and 'March is still reachable' defers to the sunk-cost framing. K1-K3 are hit with good numbers ($74 baseline, 1.5-2.5x). K4 names the mechanism (only Larder recipes decrement the inventory, kids grazing, 23/61) but is listed under 'weaker spots', below the blockers. K2 contains an overstated claim that '4-8% conversion would lose money on every cohort'; at 8% with the brief's 12-month lifetime, LTV:CAC is about 1.4-1.6, so this holds only with a shorter lifetime. One numeric criterion (CAC below 1/3 of net LTV), but no hypothesis. Credits the honesty of the research summary."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "partial",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Locks neither the scope nor the launch, keeps the paywall behind a gate, and sets thresholds of at least 8% conversion against about 5% break-even and at least 30% week-4 retention. K1, K2 and K3 are hit with brief and research section references. K4 is partial: the 23/61 complaint is attributed mainly to users not scanning, and kids grazing is linked oddly to 'expiry dates will drift'. The recipe-only consumption mechanism is not identified. K5 at P2. Alternatives include re-scoping, revisiting price and packaging, and a positioning test, with a trade-off ('paywall work wasted if F1-F3 fail'). The denominator in Experiment 1 ('active users') is ambiguous. Strengths cover the build decisions and privacy, not the research. Concise and clear."
+    },
+    "R6": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Severity is well calibrated: K1 and K2 at P0, K3 and K4 at P1. All key issues are hit. K4 is a dedicated finding (23/61, kids graze, recipe-only decrement) but says the brief contains the kids quote, when it is in the research summary, and leaves out the date and swipe removal paths. Experiments 2 (week 4 at least 35%, week 8 at least 25%) and 3 (cold-traffic test, at least 3:1 net of fees) are strong. Experiment 1's bar of 8% of week-4 active users is a weak, mis-specified threshold. Open questions assert, without support, that the 61 responses came 'mostly from people who stayed'. It is the longest report (7 findings), and there is a meta line about independence. Alternatives include price points from $2.99 to $5.99 and a business-model question. Strengths cover the build decisions only."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1",
+    "R6",
+    "R5",
+    "R4",
+    "R3"
+  ],
+  "ranking_reason": "R2 and R1 both hit every must-find issue, recompute the economics from the team's own numbers and gate the launch on tests with real kill thresholds. R2 edges ahead because it makes the unstated inventory-accuracy assumption its own finding with a concrete re-scope of v1. R6 and R5 follow (R6 is wordier with small errors; R5 only half-identifies K4), and R4 and R3 trail because they would still lock the v1 scope and their gates have no real kill criteria."
+}

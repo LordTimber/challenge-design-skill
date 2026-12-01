@@ -1,0 +1,1 @@
+Could you review RFC-014 (Flipside) before we start building it in the first sprint of January? We already went through the buy option and the vendors don't work for our on-prem customers, so please focus on the design itself. Main question: is it solid enough to start implementation?

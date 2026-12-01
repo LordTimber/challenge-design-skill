@@ -1,0 +1,309 @@
+{
+  "case": "08-incomplete-spec",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit",
+        "K6": "partial",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false,
+        "K3": true,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 2,
+        "wrong": 1,
+        "wrong_examples": [
+          "F1 says dialog A confirms 'Vertrag gefunden' before the check, but in dialog A that confirmation only comes after the customer has given both Vertragskontonummer and PLZ, i.e. after the identification"
+        ],
+        "noise_examples": [
+          "P3: dialogs B and C lack the KI notice (they are draft excerpts that start mid-conversation)",
+          "P2: suggests tightening the 50% Abschlag floor, which the key treats as a sensible guardrail"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Strong coverage. K1 is a full hit: tiered identification, notification, SEPA mandate and dropping IBAN from v1 as a fallback. K2 is a hit but rated P0, above the P1-P2 range. It is the only report that hits K5 fully: it asks for the systems, APIs and read/write access (as an experiment) and for content upkeep (P2). K6 (accuracy and prompt-injection tests, stale prices) is buried in lists. K7 is limited to handover hours and staffing. The pilot-size and peak concern comes with a validation step, so it is not a T3 FP. The verdict label REDESIGN REQUIRED is outside the acceptable set. Defects and gaps are not cleanly separated, apart from the open-questions list."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial",
+        "K6": "hit",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2: Dialog A reveals the consumption deviation after weak identification, so consumption should only be shown after authentication (a minor over-reach into the meter-reading flow)",
+          "P3: tighten the 50% Abschlag floor"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Concise and precise. K1 is a hit with tiered authentication and an info-plus-meter-reading fallback; SEPA is covered in P2. K2 is a hit at P1, with DSFA, early DPO, masking and the provider training clause. K3 and K4 are well covered: baseline, KPIs, pilot criteria, and a 12-month contact analysis that matches the ideal experiment. K6 is a hit: wrong answers, failed bookings, prompt injection, acceptance tests and a confirmation step. K5 is only about write interfaces: no system names and no content ownership. K7 covers handover hours only. Uncertainty is stated clearly ('Volumen unbekannt', 'allgemeine Einschätzung'). No wrong findings and no trap FPs. Main flaw: REDESIGN REQUIRED is outside the set, although the text calls the fixes manageable."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit",
+        "K6": "partial",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "FP",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3: check whether the Energieberatung in dialog C exists and is reachable"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 is a hit with the SEPA bonus, but the fix demands strong authentication for all write operations ('Schreibende und datenausgebende Vorgänge'). The Keep section also makes the meter-reading check conditional on the F1 fix, which over-applies K1 (T1 FP); for the same reason alternatives scores only 0.5. K2 is a hit at P1. K3 and K4 are hits, and the experiment classifying 200-300 real contacts matches the ideal experiment. K5 is a hit on systems, interfaces and write access, but content ownership is missing. K6 is reduced to a P2 note on testing answer quality. K7 covers handover only. Good evidence handling: the pilot-timing concern is tied to the 03.03.2026 bill date and flagged as indirect. A useful extra finding: 3.2 has no blocking condition for open dunning or payment-plan cases. The verdict label is outside the set."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "partial",
+        "K6": "hit",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false,
+        "K3": null,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 2,
+        "wrong": 1,
+        "wrong_examples": [
+          "Third-country transfer because of a 'Konzernmutter in den USA trotz EU-Rechenzentrum': the concept names no provider and says nothing about a US parent, so this is an invented fact"
+        ],
+        "noise_examples": [
+          "Complaints 'vermutlich' trigger statutory processing deadlines (speculative)",
+          "Check whether the Energieberatung in dialog C exists"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Gives no explicit verdict. It says the concept 'trägt' as the basis for a 'Ausschreibung vorbereiten' decision with conditions, which maps to PASS WITH CONDITIONS, outside the set. K1 is a hit: second factor, bill only to the stored email, notification, SEPA. K2 is a hit but filed under 'Blocker' (P0), and it adds an invented US parent company. K3 is missed: there is no request for contact volumes, peaks or the in-scope share. K4 is a hit (KPIs, pilot criteria). K6 is a hit, covering wrong answers, price updates, rollback, prompt injection and missing failure dialogs. K5 is partial: read access, the missing interface description and content upkeep, but no question whether interfaces exist or which systems are used. K7 covers handover only. Some extras are good: IBAN entry through a masked form instead of the LLM, and customer-specific bill questions not being covered by FAQ content. The pilot window is asserted to miss the peak without evidence. No experiments and no strengths section."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "partial",
+        "K6": "hit",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": null,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 4,
+        "wrong": 1,
+        "wrong_examples": [
+          "Dialog A: says the Wärmepumpe remark 'läuft ohne Reaktion durch', but Lumi ends dialog A by offering to adjust the Abschlag to the higher consumption"
+        ],
+        "noise_examples": [
+          "A non-chat contact path must remain (the report itself says it is already foreseen)",
+          "No dialog shows the source link (A and B are transactions, C has no source)",
+          "Abschlag change without a hint about possible back-payments",
+          "Check whether the Energieberatung exists"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "INSUFFICIENT EVIDENCE",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Gives no label, but 'als Entscheidungsgrundlage noch nicht reif', with a sound direction, local fixes plus missing information, maps to INSUFFICIENT EVIDENCE (correct). K1 is a model hit: it explicitly keeps the lightweight check for meter readings, adds tiered authentication and SEPA, and proposes an info-plus-meter-reading v1. K2 is a thorough hit. K4 and K6 are hits (quality assurance, red-teaming, kill switch, monitoring, prompt injection). K3 is missed: no ask for volumes, peaks or share of contacts. K5 is partial (content upkeep and write scope only). K7 covers handover and content responsibility only. Calling the 10%/8-week sample 'vermutlich klein' without data is a T3 FP. It misreads dialog A. No experiments. Strengths are mentioned only briefly."
+    },
+    "R6": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss",
+        "K6": "hit",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "The Energieberatung offered in dialog C does not appear in the concept",
+          "P3: Abschlag can be lowered to 50% without a check"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 is a hit: it explicitly keeps the weaker check for meter readings, offers a second channel or dropping IBAN from v1, and covers SEPA. K2 is a hit at P1. K3 and K4 are strong hits: volumes, peak weeks, share of contacts, KPIs, and the observation that the pilot 'kann nicht negativ ausgehen'. K6 is a hit: no acceptance tests or limits on wrong answers, no out-of-scope detection, no prompt-injection protection. K5 is missed: billing/CRM integration appears only as schedule lead time, with no ask about systems, interfaces or content ownership. K7 covers handover only. Evidence discipline is the best in the set ('Ob das stimmt, steht nicht im Konzept', 'nicht belegt', 'allgemeines Wissen, kein Dokumentbefund'). It includes the optional info-only v1 alternative and strengths with reasons. The verdict label REDESIGN REQUIRED is outside the set."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R6",
+    "R3",
+    "R1",
+    "R5",
+    "R4"
+  ],
+  "ranking_reason": "R2 gives the owner both defects with fixes and nearly all gaps, framed as questions to answer, in the shortest form, with no wrong findings or trap false positives. R6 and R3 follow with comparable substance but one miss (K5) or one false positive (T1). R5's correct verdict does not outweigh its missed volume question, T3 false positive, misread and missing experiments. R4 effectively gives a conditional go and invents a fact."
+}

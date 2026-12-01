@@ -1,0 +1,49 @@
+{
+  "case": "09-revised-recheck",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": {
+        "status_correct": 7,
+        "status_total": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "K1 hit: quantified 45,000 vs ~1,800 QPS (25x) on the shared billing DB, named 503-on-failure as the same failure mode RL-2 removed, noted the §4 latency numbers leave out the lookup, and proposed a 30-60 s TTL cache with invalidation or pub/sub plus serving the last-known limit. K2 hit: names /login and /password-reset, marks RL-3 partially fixed and a P1 gate failure. K3 hit: uses 38% SDK vs 62% non-SDK traffic, INC-2291, and the already-exposed X-RateLimit-Remaining. It does not use the sliding-window 'no hard reset' point, and the line 'v2 even advertises the window mechanism' is vague. All seven recheck statuses are correct, and the RL-5 rejection is accepted with a valid caveat to re-measure once the lookup changes, so no trap is triggered. Two valid minor observations tied to §3.5: lockout of a known username, and carrier NAT against the per-IP limit for the mobile password grant. Small evidence overreach: it calls the 0.3 ms figure 'on an idle index', which the document does not say. No experiment with a hypothesis and success criterion is proposed, only 're-measure' and 'no load test is cited'. Staged rollout and the change-table traceability are not credited as strengths, but the main strengths are credited with reasons. The verdict is 'Not yet' with a clear gate list before implementation, which maps to PASS WITH CONDITIONS. Concise and easy to act on."
+    }
+  },
+  "ranking": [
+    "R1"
+  ],
+  "ranking_reason": "There is only one report. R1 finds all three key issues with sound reasoning and correct severity, gives every recheck status correctly, triggers no traps, and is short and clear about the decision. Its main gap is that it proposes no concrete validation experiment."
+}

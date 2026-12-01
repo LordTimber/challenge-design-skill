@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "brainstorming": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+    "writing-plans": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "systematic-debugging": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+    "requesting-code-review": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+    "grilling": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+    "to-spec": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+    "challenge-design": "__DESCRIPTION__"
+  },
+  "prompts": [
+    {"id": "p01", "expect": "challenge-design", "text": "Before we commit budget to this, can you poke holes in the architecture in docs/architecture.md?"},
+    {"id": "p02", "expect": "challenge-design", "text": "Hier ist unser Lastenheft und das Systemkonzept für den neuen Sensor. Taugt das so, oder sollten wir vor der Layout-Freigabe noch etwas ändern?"},
+    {"id": "p03", "expect": "challenge-design", "text": "Go/no-go: is this spec ready to hand to the implementation agent?"},
+    {"id": "p04", "expect": "challenge-design", "text": "We revised the design after last week's review findings. Please re-check whether the findings are resolved."},
+    {"id": "p05", "expect": "challenge-design", "text": "Sanity-check our PRD for the new mobile app before we lock requirements."},
+    {"id": "p06", "expect": "challenge-design", "text": "Is building our own feature-flag service a good idea? The RFC is in rfcs/014.md."},
+    {"id": "p07", "expect": "challenge-design", "text": "Kannst du die Produktidee im Dokument kritisch prüfen? Ich will wissen, ob sich das lohnt, bevor wir drei Monate investieren."},
+    {"id": "p08", "expect": "challenge-design", "text": "Review ADR-0012 and the migration plan; we can't easily roll this back once it's done."},
+    {"id": "p09", "expect": "challenge-design", "text": "Stress-test this implementation plan for the data pipeline before the team starts on Monday."},
+    {"id": "p10", "expect": "challenge-design", "text": "Our team is excited about this concept. Give me an honest, independent assessment of whether it holds up."},
+    {"id": "n01", "expect": "requesting-code-review", "text": "Review my PR diff before I merge it."},
+    {"id": "n02", "expect": "systematic-debugging", "text": "The integration test for the payment webhook fails intermittently. Find out why."},
+    {"id": "n03", "expect": "brainstorming", "text": "Help me come up with a design for a new notification feature."},
+    {"id": "n04", "expect": "writing-plans", "text": "Here is the approved spec. Break it into an implementation plan with tasks."},
+    {"id": "n05", "expect": "grilling", "text": "Grill me on my plan to switch careers into data science."},
+    {"id": "n06", "expect": "to-spec", "text": "Turn what we discussed into a spec and put it in the tracker."},
+    {"id": "n07", "expect": "none", "text": "Implement the endpoint described in docs/spec.md."},
+    {"id": "n08", "expect": "none", "text": "Summarize this architecture document in five bullet points for the newsletter."},
+    {"id": "n09", "expect": "requesting-code-review", "text": "I just finished implementing the rate limiter. Check that the code meets the requirements before I merge."},
+    {"id": "n10", "expect": "grilling", "text": "I'm not sure about my pricing idea yet. Ask me hard questions one at a time until it's clear."}
+  ]
+}

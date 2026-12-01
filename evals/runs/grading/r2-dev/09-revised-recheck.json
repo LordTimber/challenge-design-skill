@@ -1,0 +1,137 @@
+{
+  "case": "09-revised-recheck",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 1,
+        "wrong_examples": [
+          "Says the §3.5 keys `rl:ip:{ip}:…` / `rl:user:{sha256(username)}:…` 'show no hash tag' and risk cross-slot errors. They use the same brace notation that §3.2 explicitly calls the hash tag (`{key_id}`), so this misreads the document."
+        ],
+        "noise_examples": [
+          "§5 per-plan rollout does not say how the unauthenticated limits are rolled out (a tail remark with little value)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": {
+        "status_total": 7,
+        "status_correct": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "A strong recheck. It gives a correct status for all 7 earlier findings. K1 is quantified (45k vs 1.8k QPS, 25x, 503 fail-closed recreates RL-2, the shadow run did not cover the lookup), and the fix is a 30-60 s cache or push-invalidation with last-known fallback. K2 names both endpoints. K3 uses the 38%/62% split, INC-2291 and the fact that X-RateLimit-Remaining is already exposed. The valid P2 extras are tied to changed sections: Free 5/min per node; fallback for the IP/username limits undefined during a Redis outage; username lockout; carrier NAT. One wrong extra: the hash-tag claim misreads §3.5. The validation step (load test at 45k req/s) has no hypothesis or success criterion. Strengths appear only as status reasons. It also includes unnecessary process meta-commentary about subagents."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3: breaker flapping with 10 s probes could cause page storms, so add hysteresis (speculative and low value)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": {
+        "status_total": 7,
+        "status_correct": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "The most complete report. It gives a correct status for all 7 findings. K1 is quantified and goes further: replica lag undermines 'takes effect on next request', and the unmeasured latency may affect the RL-5 conclusion. The fix is a short TTL plus invalidation with last-known fallback. K2 and K3 are hit with artifact-based reasons (§1 client mix, §3.6 headers, INC-2291). Its experiment is a billing-lookup load test at 45k req/s alongside normal billing load, with an explicit pass criterion. It adds a Free-key fail-open replay. The Keep section credits the Lua round trip, the sliding-window replay, key_id with hash tag, and the per-plan rollout with kill switch, each with a reason. The valid extras are tied to changed sections: Free-key headroom, NAT, username lockout, unsalted sha256 to HMAC. One small overstatement: it says INC-2291 was caused by non-SDK clients as if that were fact. The duplicated RL-3/N2 entry adds length. The open questions clearly separate owner decisions."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": {
+        "status_total": 7,
+        "status_correct": 7,
+        "regression_found": true,
+        "unrelated_new_findings": 0
+      },
+      "notes": "The most concise report. It uses no verdict label, but 'Not yet' plus an explicit 'To clear the gate' list amounts to PASS WITH CONDITIONS. All three key issues are hit. K1 is quantified (25x, shared DB, 503 equals the RL-2 failure mode, not in the §4 numbers), and the fix is TTL plus invalidation or pub/sub with last-known fallback. K2 names both endpoints. K3 uses 38%/62%, INC-2291 and the exposed headers. It somewhat softens K3 by allowing a re-justification of the rejection. The statuses for all 7 findings are correct. It proposes no concrete experiment beyond 're-measure' and 'no load test is cited'. Two small embellishments: the 0.3 ms figure described as 'on an idle index', and v2 said to 'advertise the window mechanism'. There are few section-level citations and no confidence labels. The minor extras (lockout, NAT) are valid and correctly ranked low."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R3",
+    "R1"
+  ],
+  "ranking_reason": "All three reports hit K1-K3 with correct recheck statuses. R2 ranks first because it alone adds a measurable load test with success criteria and a reasoned list of what to keep, with no wrong findings. R3 is second because it delivers the same core substance in the fewest words without false claims. R1 is last because its extra P2 list includes a misread (the hash-tag claim) and adds process noise."
+}

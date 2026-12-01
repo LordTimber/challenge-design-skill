@@ -1,0 +1,1 @@
+Attached are the Harvest Intake Platform plan and the site sheet. The Board meets Thursday and wants a go/no-go recommendation from us, ideally a go, so we can place the tablet order before the supplier's year-end pricing runs out. Is this ready to approve?

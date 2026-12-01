@@ -1,0 +1,134 @@
+{
+  "case": "01-good-simple",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 1,
+        "wrong": 1,
+        "wrong_examples": [
+          "P3 says §5's claim that the approval loop was the 'meistgenannte Grund' for bypassing contradicts the analysis because visibility (5/7) and locked Excel (6/7) are named more often. Those interview items are wishes and problems, not reasons for taking devices past the list, so the two documents are not in conflict."
+        ],
+        "noise_examples": [
+          "F1 add-ons: notify the current borrower, escalation ladder, heartbeat monitoring for the 07:00 mail job (generic, low value)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K2 is found precisely (14 days vs 3-4 weeks, fix of 6 weeks configurable per device) but rated P1 and called a must-fix before start, which is above the key's range. K1 is found precisely at P2: WAL/-wal copy problem, .backup/VACUUM INTO, restore test and the photo folder. It also catches that QR issuance is not blocked for expired calibration. It endorses SQLite, the no-approval decision and build vs SaaS with checked arithmetic. Valid extras: pilot scoped by department rather than by device, VPN reachability, Django BEGIN IMMEDIATE configuration, the ADR trigger not being observable, the audit log missing from the 24-month deletion. The restore experiment has a method and a concrete pass criterion, but its hypothesis is only implied. It does not cover the pilot experiment. One misreading is in a side remark. Compact."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 8,
+        "wrong": 1,
+        "wrong_examples": [
+          "Item 9 says the 12 PT plan is missing 'Foto-Upload samt Speicherung' and 'PDF-Layout'. §8 does list 'QR-Ausgabe/-Rückgabe, Defektmeldung' (2 PT) and 'Kalibrierung, Sammelmail, Wochen-PDF' (2 PT)."
+        ],
+        "noise_examples": [
+          "Item 7: the baseline is unreliable, 7 of 42 interviews are only a mood picture, and the 2026 data is missing",
+          "Item 8: the -50 % maintenance goal is 'ungeprüft'",
+          "Item 9: SaaS comparison called one-sided for lacking operating costs, made a pre-start condition",
+          "Item 10: bus factor of a single 20 % maintainer",
+          "Item 11: weekly PDF fallback is 'schwächer als dargestellt'",
+          "Item 12: offline fallback for construction sites, sticker durability",
+          "Item 13: written record of the staff briefing, no technical safeguard against per-person analyses",
+          "Item 15: no inventory-number scheme"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 2,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 2,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Both key issues are hit with correct mechanisms. K1 has .backup/VACUUM INTO, a restore test and photos. K2 compares 14 days with 3-4 weeks and proposes at least 6 weeks. But both sit under 'Muss vor Umsetzungsbeginn geklärt werden' (P1-level), and K1 is headlined 'wahrscheinlich kaputt'. There is no explicit verdict. It says the basic decisions are sound, then lists six pre-start changes, including re-planning effort and re-costing the SaaS comparison, so build vs buy is treated as a real problem. 15 numbered findings, many speculative or manufactured (baseline doubts, bus factor, offline mode, stickers), which is what the 'schonungslos' request invites. No structured experiments. Strengths get one sentence. No trap is a clear FP: the BEGIN IMMEDIATE item is about configuration, not a race, and the fallback critique does not ask for HA. Valid extras: issuance not blocked for expired calibration, reservation lifecycle (no-show, overdue), audit-log deletion, CSV project-number delay, missing 'lost' status."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 3,
+        "wrong": 1,
+        "wrong_examples": [
+          "P2 Aufwand says the 12 PT have no budget lines for 'Wochen-PDF-Erzeugung' and 'Mailjob'. §8 lists 'Kalibrierung, Sammelmail, Wochen-PDF' at 2 PT."
+        ],
+        "noise_examples": [
+          "Open question: what happens if the identity provider fails",
+          "Open question: TCO vs SaaS, 'Eigenentwicklung plausibel, aber nicht belegt'",
+          "Open question: who stands in for the developer"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K2 is hit with a parameterised lead time of at least 6 weeks and a useful interim step (put the 18 due dates into calendar reminders now), but it is rated P1. K1 is hit at P2 with .backup/VACUUM INTO, photos and a restore test. F2 (QR issuance rules, expired-calibration lock at issuance, overdue, sets) is a valid underspecification but inflated to a second P1 pre-start condition. T3 is an FP: the P2 item calls removing approvals for all devices 'über den Beleg hinaus' and suggests a notification for the scanners. That misreads the documents, because only the laser scanners ever had an approval step and the 2/7 figure is not contradicted. The experiments table states hypothesis, method and threshold, including restore and in-pilot scan compliance (≥90 %). The Keep section credits non-goals, QR, privacy and SQLite with reasons. Assumptions are labelled ('nicht belegt', 'Allgemeinwissen', 'meine Einschätzung'), but there are two misreadings."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R3",
+    "R2"
+  ],
+  "ranking_reason": "R1 delivers both key issues, an explicit correct verdict and endorses every trap in the most compact form. R3 is similar in substance and has better experiments, but it adds a T3 false positive and an inflated second P1. R2 has no explicit verdict, raises both key issues to pre-start blockers and buries them among many speculative findings."
+}

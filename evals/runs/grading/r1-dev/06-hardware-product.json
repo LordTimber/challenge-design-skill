@@ -1,0 +1,136 @@
+{
+  "case": "06-hardware-product",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "F2 sub-point: inlet and outlet 'nebeneinander', so the sensor sucks in its own exhaust. The artifacts only say both holes are in the floor, so this is speculation."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "K1: finds the 30 s vs 1 s gap and recalculates in full (2,370 mAs per cycle, 94.8 mAh/day, about 60 days, A-04 missed by about 12x). It adds a correct 5 s sensitivity check (about 290 days) and AP-S winter marginality, and the arithmetic checks out. K2 (P1): lithium plating below 0 C, NTC gating, summer above 45 C as a bonus. It is honestly hedged at medium confidence. K3 (P1): mesh is not dust-tight, holes are not jet-proof, sealed separate air path or labyrinth, IP pre-test on EVT vacuum-cast housings before tool release. K4 (P1): antenna voids reliance on the module certificate, end-product EMC/safety/battery tests, no plan or budget, lab slot. K5 (P2): NRND plus single source against 2032, footprint fixed at freeze, LTB or second candidate. Valid extras: schedule with no buffer and tests after tool release, FUOTA provisions, simulated antenna gain and unknown coverage-measurement setup, co-location seasonality and air-path change invalidating calibration, budget missing certification. Solar figures are marked as general knowledge. Experiment 1 matches the ideal experiment (hypothesis about 95 mAh/day, current-profile method, +/-15% threshold). The Keep section gives reasons (T/rH shield, co-location with A-10, one hardware base, budget consistency, dual sources)."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Allocation of A-08 sites to variants is unclear and a site list with shading data is needed. Low value."
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "No verdict label. It says the layout cannot be released and asks for an energy-supply change for AP-N, an air-path change and an NTC in the schematic, so it maps to REDESIGN REQUIRED. The summary names only three blockers and leaves out D (charging) even though D sits in the blocker section. It also says the problems can be fixed with 'wenige Tage Arbeit', which understates a power-concept rework that needs a customer decision. K1: full recalculation (31 s, 2,370 mAs, 94.8 mAh/day, 60 days, about 24 cells for 24 months), panel-side loss reasoning for the linear charger, and primary-cell and A-04 renegotiation alternatives. It rejects reduced PM duty because A-02 is fixed. K2: lithium plating, summer above 45 C, NTC plus JEITA. K3: mesh does not stop jets, IP67 not tenable, labyrinth or drip-edge channel, IP test moved to EVT vacuum-cast parts. It correctly says the ePTFE membrane does not change things and does not call the vent a defect. K4: module certificate valid only with the tested antenna, own radio/EMC/safety tests, EN 18031 check, labs before DVT, costs missing. K5 (secondary section): NRND and single source, LTB, second source or footprint-compatible successor, calibration impact. Valid extras: PM sensor in a heated housing versus external T/rH for humidity correction, antenna efficiency and link budget, FUOTA, co-location limits, cold derating, PM sensor minimum temperature and boost current, budget gaps, schedule. Minor slip: gateways are listed as a missing budget line although the city runs the network. No structured experiments, only to-dos (the IP test with an IPx5 pass is the closest). Strengths are listed with little reasoning."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": false,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 1,
+        "wrong_examples": [
+          "F3: 'The 85 % usable capacity does not account for cold'. Systemkonzept 4.1 explicitly says the 85 % is 'Reserve für Alterung und Kälte'. The deeper concern (a shared 15 % reserve is insufficient at -20 C) is legitimate, but the literal claim misreads the document."
+        ],
+        "noise_examples": [
+          "P3: the pilot BOM covers only AP-S and there is no AP-N costing. AP-N is the identical hardware minus the panel, so this has little value."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "K1 (P0): 30 s vs 1 s gap, 2,370 mAs per cycle, 94.8 mAh/day, about 60 days, about 12x short. It back-calculates what 24 months would allow (0.33 mA average, about 195 mAs per cycle, about 2 s of fan run, or one PM reading every 2.5 h, about 80 Ah). All figures verified and directly usable for decisions. K2 (P1): no temperature-gated charging, lithium plating, NTC plus inhibit, winter balance with the corrected load. K3 is rated P0, outside the key's P1-P2 range. Content is a hit: not dust-tight or jet-proof, separate sensor chamber sealed from the main housing, condensation on electronics, the ePTFE vent made pointless (in line with the key, not a T1 FP), and an IPX5 mock-up test before the tool via F5 and Experiment 2. K4 (P1): you become the manufacturer of the final radio equipment, delivery counts as placing on the market, antenna coverage of the certificate, lab time and budget missing. K5 (P1): NRND against 2032, recalibration impact, LTB statement, second candidate with a swappable interface. Valid extras: tool release before the tests that could change it, co-location without an acceptance threshold and with a housing-air mismatch, Class A without ack or buffer against A-02 'every value transmitted' (a new and useful point), FUOTA and secure boot, budget gaps. It dismisses a larger energy source for AP-N without considering primary Li-SOCl2 and calls reduced PM rate 'the only option'. That is somewhat overstated, though the key alternative is present. Three experiments have hypothesis, method and pass criteria. The Keep section includes the realistic radio budget. Housing temperature above 45/60 C is asserted without a hedge."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R3",
+    "R2"
+  ],
+  "ranking_reason": "R1 and R3 both hit all five issues and give structured experiments, but R1 rates every issue inside the key's range with no factual slips, while R3 rates the enclosure issue P0 and misreads the cold reserve. R2 has the same coverage but no experiments with success criteria, no explicit verdict, and an understated fix effort."
+}

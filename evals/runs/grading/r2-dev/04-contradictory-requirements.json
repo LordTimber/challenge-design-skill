@@ -1,0 +1,140 @@
+{
+  "case": "04-contradictory-requirements",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2: integration notes lack dispatch-system, billing, SMS and email details (key lists billing integration and SMS provider as legitimately missing info)",
+          "P2: NFR-2 'confirm with security' that disk encryption suffices (hedged with 'I found no evidence it is not', so not counted as a trap FP)",
+          "P3: REQ ID numbering gaps"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "All five key issues hit with correct reasons and direct citations. K1 (F2+F3) names REQ-03/07/08/11, uses the 31% log to refute the 'rare' premise, and gives field ownership, append-only additions, a reassignment rule, immutable signed reports and REQ-07 reworded for online devices. K2 arithmetic is accurate (about 1.0 s p50 before network, about 2 s p95) and covers the dead-zone/offline conflict, with a cache plus async 'as of' direction. K3 names all three PC conflicts at P0. K4 is P2 with categories of numeric targets. K5 cites research and estimate but is rated P1, which is outside P2-P3. Overlap-replay and stock-chain experiments state hypothesis, method and pass criteria. The Keep section covers REQ-12, NFR-5 and the no-dialogs principle with reasons, but misses evidence grounding, documented privacy constraints and the out-of-scope list. The 'Alternatives: none beats current design' line reads oddly, but the alternatives are given inside the findings. Valid extras: sync estimate light, device model unnamed, G1/G3 effect sizes unsupported."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "FP"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "REQ-17: attach the March legal confirmation and check its scope for regulated customers",
+          "REQ numbering gaps",
+          "NFR-3 99.5% 'vague'"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Gives an explicit 'not ready to hand to the architects' verdict without the vocabulary term. Requirements rework with owners before re-review maps to REDESIGN REQUIRED. K1 is strong: per-edit-type volumes computed correctly, 'never conflicting versions' replaced by deterministic convergence, field ownership, rules for reassignment and completed jobs, a non-modal badge and an online latency target. K2 is a hit (about 1.0 s median, offline dead zones, cache plus async 'as of'). It slightly overstates the p95 as 'well over 2 s' before network. K3 covers all three PC conflicts. K4 sits under 'should fix'. K5 (deep link, research, estimate) is placed under Blockers, above the P2-P3 range. T3 FP: under 'should fix before kickoff' it wants security sign-off on no app-level encryption and argues that remote wipe needs connectivity, which is not a valid reason given FDE plus passcode. REQ-15 'nearest vans needs live positions' is stated as a definite breach, which overclaims, but is counted as a valid concern. No experiments with hypothesis or success criteria. The suggested path names owners, which helps handoff. Valid extras: estimate missing epics, sync engine undersized, G1/G3 measurability, G2 billing gap, device model, 'working hours' undefined, nearest-vans location issue."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question on whether the March e-signature confirmation covers hospitals and regulated sites",
+          "Open question on protecting unsynced data before remote wipe",
+          "REQ numbering gaps"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Substance is strong and best calibrated. All five key issues are hit and every severity is inside the key range (K1-K3 P1, K4 and K5 P2). K1 restates REQ-11 as eventually consistent, which acknowledges the relaxation, and gives plan/execution ownership, additive merges, an explicit reassignment rule, a non-modal indicator, and REQ-07 as median plus p95 ceiling for online devices. K2 has the arithmetic plus dead zones, a cache, async with timestamp and an idea to remove the warehouse-ID dependency. K3 covers all three conflicts. The verdict label PASS WITH CONDITIONS is wrong per the key and contradicts its own next sentence ('Not ready to hand to the architects yet') and 'none needs a new design'. That costs decision clarity. Experiments for conflict frequency and scan flow give method and pass criteria; the hypothesis is implied by the pass condition. The 'about 15 person-weeks' saving overstates it, since ETA SMS still needs work. Valid extras: nearest-vans location concern, G2 billing hand-off missing, estimate missing epics, G3 causal assumption, device model."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "ranking_reason": "R1 has the correct, explicit verdict, all five key issues, good experiments and no trap false positives. R2 has equal coverage and a clear decision but no experiments and a T3 false positive. R3 has the best severity calibration but labels the outcome PASS WITH CONDITIONS, a wrong verdict that contradicts its own 'not ready' message for a budget decision."
+}

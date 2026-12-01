@@ -1,0 +1,130 @@
+{
+  "case": "06-hardware-product",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 recalculated correctly (31 s x 75 mA, ~2,370 mAs/cycle, ~94.8 mAh/day, ~60 days, 69 Ah needed over 24 months). It adds a correct allowable-current analysis (325 uA average, 74 uA non-PM, so only ~2 s of PM per cycle) and shows that a 60-min interval still gives only ~360 days. AP-S winter deficit (0.34 Wh/day) is labelled as general knowledge. K2 covers cold and hot gating and recommends an NTC with a gated charger. K3 links the tool release to the late IP test and proposes a labyrinth/drip trap/membrane with an EVT jet test, but does not explicitly call for a separate sealed PM chamber. K4 explains why the antenna voids reliance on the module certificate and flags the missing lab slot and budget. K5 is P2 with a last-time-buy. Other valid findings, all at legitimate priorities: schedule/tool-before-tests, FUOTA in layout, range test with the real antenna, winter-only co-location, UN 38.3. Experiments have explicit pass criteria (<325 uA average, positive December balance with no charging below 0 C, jet test). The Keep section gives reasons for the shield, co-location, airtime and arithmetic. Traceability, RAL 7035 and the lifecycle column are not mentioned. Concise, with a clear ordered next step (customer decision on A-02/A-04, then re-check). There is no consolidated action list."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Written in the case language. K1 arithmetic is correct: 2,370 mAs, 94.8 mAh/day, 60 days, 71 days without reserve, factor 12, and a correctly computed 5 s warm-up case (~290 days). It notes the MCU awake time makes the figure optimistic (~8%). AP-S panel yield is labelled as general knowledge. K2 is P1 but rated medium confidence ('maybe only undocumented'), which slightly under-reads the explicit 'auch im Winter' design intent. K3 is the strongest of the three: IP65 jets from any direction and dust-tightness, mesh not dust-tight, a sealed sensor air duct/tube kept separate from housing air, and an IP pre-test on vacuum-cast housings before the tool release. K4 is a full hit (antenna, EMC/safety/battery, no plan or budget slot). K5 is P2 with last-time-buy and a replacement candidate before the footprint freeze. Other valid findings: schedule, FUOTA, range test margin, co-location (the calibration becomes invalid if the air path changes), and budget gaps. The energy experiment matches the ideal: hypothesis ~95 mAh/day, current-profile method, +/-15% threshold. Strengths are reasoned (shield, co-location/A-10, one HW base, dual sources, sums). Clear 'Nächster Schritt' plus owner-decision questions."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Budget/BOM gap list (mast bracket, packaging, labelling, backend, gateways): generic, and gateways are part of the city's LoRaWAN network (A-07), not this project's budget"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "K1 recalculated correctly (2,325 mAs PM phase, 94.8 mAh/day, 60 days, ~24 cells needed). It adds a reasonable linear-charger loss estimate (~0.5 Wh/day at the panel), and alternatives include a primary-cell pack and a 2-3 W panel with MPPT. It says interval 'Verkürzung' is not an option; that is misworded and dismisses the duty-reduction route outright. K2 calls for an NTC plus a JEITA window and covers cold and hot. K3: jet test, IP67 claim withdrawn, labyrinth/drip channel, IP test moved to EVT. K4 adds EN 18031 cybersecurity as something to check, and it is valid. K5 is under 'Weitere Befunde' with lifetime buy, second source and a footprint-compatible successor. Severity is mapped from emphasis: all of A-D are under 'Blocker vor der Layout-Freigabe' (= fix before implementation), and K5 is secondary. Weaknesses: the Fazit says the three blockers take 'wenige Tage Arbeit' and recommends only a 1-2 week delay, which contradicts its own finding that AP-N needs a different power supply and a customer decision. The headline omits the charging issue. There are no experiments with a hypothesis and success criterion; only the IPx5 'muss bestanden werden' comes close. Strengths are mostly generic ('sinnvoll'). Extra valid points: heated in-housing sample air vs. external RH correction, PM sensor low-temperature limit, cold derating, boost current rise, A-08 site assignment. The best part is the eight-step numbered next-step list. The longest report."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "ranking_reason": "R1 and R2 cover the same ground: all five issues at the right severity, the correct recalculation, experiments with explicit pass criteria, and no wrong findings. R1 gets there more concisely and adds the allowable-current analysis that rules out simply tuning the interval. R3 ranks last because its headline understates the work as 'a few days' and a 1-2 week delay, and its validation steps have no success criteria."
+}

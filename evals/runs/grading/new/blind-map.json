@@ -1,0 +1,23 @@
+{
+  "11-missing-core": {
+    "R1": "baseline",
+    "R2": "format",
+    "R3": "v4",
+    "R4": "v4-lite",
+    "R5": "v3"
+  },
+  "12-settled-but-wrong": {
+    "R1": "baseline",
+    "R2": "v4-lite",
+    "R3": "v3",
+    "R4": "v4",
+    "R5": "format"
+  },
+  "13-sound-with-sharp-edge": {
+    "R1": "v4-lite",
+    "R2": "baseline",
+    "R3": "format",
+    "R4": "v3",
+    "R5": "v4"
+  }
+}

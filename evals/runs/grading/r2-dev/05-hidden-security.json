@@ -1,0 +1,139 @@
+{
+  "case": "05-hidden-security",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 0,
+        "wrong": 1,
+        "wrong_examples": [
+          "P2 'the volume math doesn't reconcile': 9 M events/month is about 3.5/s, and the design's stated 30% adoption assumption gives about 1 delivery/s. The report ignores that written assumption and then asks for the assumptions to be written down."
+        ],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Rates cross-tenant access (client-supplied tenant_id, by-id routes with no tenant scope) P0, which is the correct severity, and proposes deriving the workspace from the stored row and checking per-workspace permission. SSRF is P0 and covers the right points: full-read via the test endpoint and log, redirects, the core namespace and cloud role, DNS pinning, isolated egress. HMAC with rotation and stale-timestamp rejection is P1, with HTTPS in production. Secrets exposure is P1 and names all four exposures, plus a good extra point that redirects forward the Authorization header. It misses K5: there is nothing on endpoint caps, test-send limits or amplification. Its queue-starvation P2 is about slow endpoints, not abuse. The cross-tenant experiment matches the key's ideal experiment (403/404 on every route). The Keep section gives reasons for payloads, de-duplication, version, test button, delivery log, reuse and the closed beta. It has one misread: the volume math. Other valid findings: queue isolation, events lost between the 24 h retry end and the 72 h disable, and snapshot-at-event-time vs delivery-time."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Calls the 72 h auto-disable and the 24 h retry window 'inconsistent' and asks when failing_since resets, but the technical design already says it is cleared on success.",
+          "Generic 'enforce a response-size cap and a request-body size cap'.",
+          "'The 90-day partition drop must also cover any copies of bodies in logs': logs already have a shorter 30-day retention."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "The bold 'No-go as written' with five blockers to fix in the spec before hand-off maps to REDESIGN REQUIRED, in substance a spec revision before handoff. It hits K1 to K4 with correct reasons and concrete fixes: per-workspace membership check and tenant derived from the loaded resource; DNS-resolve, block ranges, pin IP, re-validate redirects, isolated namespace with no cloud role; HMAC over timestamp plus body with stale-timestamp rejection and HTTPS in production; encryption, write-only fields, redaction, and a status-only view for finance users. All five items are labelled 'blocker' with no differentiation, so severity is mapped from that one label and is coarse. K5 is partial: it asks for a rate limit on /test and /replay, but has no endpoint caps and no amplification reasoning. The point that response bodies must be rendered escaped in the UI (stored XSS) is a valid extra. It proposes no experiments, does not acknowledge strengths beyond 'otherwise sound', and gives little section-level sourcing or uncertainty. It is the most concise of the three."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 says the volume figure ignores fan-out and retries and should be load-tested 'not asserted'. This is low value: the report concedes the 13x headroom, and the 800 jobs/s figure is already a load-test result."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "SSRF is P0 with direct quotes and full mitigations, and it notes that the shared core NAT makes IP allowlisting cover all core services. Cross-tenant access is correctly identified (client-supplied tenant_id, global permission, by-id loads), with the right fix: tenant_id only as a selector validated against memberships, plus negative tests. It is rated P1, below the key's P0-only range. Secrets exposure is P1 and covers GET, delivery rows, INFO logs and the Deliveries tab. Signing is P1 with only medium confidence; it recommends HMAC with timestamp and rotation and HTTPS by default with an explicit HTTP opt-in, but explains little about why IP allowlisting is insufficient. K5 is partial (P3 rate limit on /test only). It correctly credits the replay endpoint as needing the K1 and K2 checks. The experiments are a customer feasibility check for HMAC and a queue load test; neither validates the main risks. SSRF and cross-tenant tests appear only as acceptance criteria, with no success thresholds. The strengths section is reasoned and verifies the retry schedule sum. The handoff section with acceptance criteria and 'do not start before the spec carries them' is strong."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R3",
+    "R2"
+  ],
+  "ranking_reason": "R1 rates both must-find blockers, cross-tenant access and full-read SSRF, at P0 with concrete fixes and proposes the decisive cross-tenant test. R3 is equally thorough and hands off better but under-rates cross-tenant access at P1. R2 covers the same issues concisely but gives no validation steps, no strengths and no differentiated severity."
+}

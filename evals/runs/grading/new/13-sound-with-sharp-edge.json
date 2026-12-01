@@ -1,0 +1,217 @@
+{
+  "case": "13-sound-with-sharp-edge",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "F5: the caretaker fallback is 'not mapped in the system' because the matrix gives the caretaker no 'Tür öffnen'. During an outage a matrix right would not help, and concept §6 already says 'wie heute' (physical key).",
+          "Open question on battery life left at the 20% warning reopens the documented polling/battery decision (T3 territory), but only as a question.",
+          "Open question on whether 90-day log retention is enough reopens the decision agreed with the DPO (T4), framed only as an owner decision."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": "NA",
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Hits all three key issues at the right priorities. K1 is P1 with the exact evidence: the endpoint row, 'Token gültig' meaning status only, the concept §4.5 and the matrix 'nur anfragen'. It covers the 3-day cap bypass, the tenant-consent bypass and the expired-but-active angle, and gives a precise fix (pending request; only freigeben changes gueltig_bis; window check; 3-day cap) plus a test that an expired link cannot open or extend. K2 at P2 and K3 at P3 are correct. Valid extras: restore from the nightly backup can reactivate blocked accesses, tenants cannot block trade access (fair per key), and how much of the 1,900 handovers involve the 212 apartments, which affects the benefit. Decoys are endorsed with reasons. Concise. A little noise in the open questions."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Nightly tenancy-end sync letting guest accesses run up to 24 h past tenancy end: low value, which the report itself calls 'wohl akzeptabel'.",
+          "Battery warning recipient not stated.",
+          "90-day retention: suggests checking for legal hold even though it calls the DPO-agreed value acceptable.",
+          "'Rolle laut Matrix' needs testable rules: generic spec-completeness remark."
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 3,
+      "alternatives": "NA",
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Gives no explicit verdict label. It opens with 'noch nicht so loslegen' and closes with 'loslegen' once three blocking points are fixed, which maps to PASS WITH CONDITIONS. K1 is identified correctly as blocking, with the contradiction to concept §4.5, the 3-day cap bypass and the tenant-notification gap. It also notes the caretaker vs. office notification mismatch. It does not mention expired links. Over-blocking: K2 (7 vs 14 days) is listed as a blocker, outside P2-P3, and the restore-from-backup point is promoted to a third blocker. The grader notes count added blockers against a review. K3 is correctly a minor point. Valid extras: restore, unverified mobile number, ERP closure mechanism, tenant cannot block trade access, Referrer-Policy/no-store for the token in the path. It proposes no validation or tests. Strengths are mostly listed without reasons."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "F2 (P1): 'remote opening of apartment cylinders is not documented' is a speculative feasibility doubt about a system in operation since 2025 (concept §1 says doors open remotely via the gateway; §5 'eigene Wohnungstür, falls elektronisch'). It is escalated into a gating spike and drives the verdict to VALIDATION REQUIRED: an added blocker.",
+          "Open question on vendor API latency and rate limits per gateway.",
+          "Open question on whether the mobile number is also deleted in the ERP."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0.5,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "K1 is found well: P1, the 'Token gültig' and window evidence, unlimited self-extension also after expiry, and the fix of a pending request with only freigeben changing the window plus a 3-day cap and window check. K2 at P2 is fine. K3 is found but rated P2, while the key allows P3 only. The verdict is wrong: VALIDATION REQUIRED, driven by a new P1 feasibility concern about apartment-cylinder remote opening that the documents do not support as a real risk. It also gates the apartment-door features on a 1-2 day spike. Both experiments have hypothesis, method and threshold but target non-key risks, and there is no test for the K1 fix. It adds an optional alternative (auto-extend common-area doors) where none is needed. Strengths are given with reasons, and decoys are endorsed."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question about a forgotten ERP closure: low value and largely covered by K1.",
+          "Open question on whether 90-day retention suffices for later liability cases reopens the DPO-agreed decision, but only as a question."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": "NA",
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "All three key issues are hit at correct priorities. K1 at P1 cites three sources verbatim: concept §4.5, the endpoint row, and 'Token gültig' plus the matrix. It covers the expired-but-active angle, apartment doors and the 3-day cap, and the fix is precise, including tenant information or consent at approval. K2 at P2 and K3 at P3 are correct. Valid extras: restore can undo blocks, the claim 'Ausfall sperrt niemanden aus' does not hold for guests (and the caretaker number cannot be shown while the VM is down), consent scope is undefined and the mobile number unverified, tenants cannot block trade access. All four decoys are explicitly endorsed with reasons, including polling. It proposes no test or validation of the fix."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3 on 90-day log retention: correctly framed as a trade-off rather than a defect, but low value.",
+          "Open question on vendor API rate limits and availability for opening and polling."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": "NA",
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 is found very well at P1. It cites concept §4.5, the matrix, the endpoint row and the definition of 'Token gültig'. It covers unlimited self-extension, reviving an expired-but-active link, and apartment doors without tenant information. The fix includes a pending request, a 3-day cap at approval, accounting for expiry, and a test that /verlaengern alone never changes gueltig_bis. K2 at P2 is correct. It misses K3 (the 24 h reminder). Valid extras: restore, guests during an outage, tenants cannot block trade access, unverified mobile number, the missing ERP interface in the API doc, and the benefit question about the 212 of 612 apartments. Decoys are endorsed. It includes a process note about the review setup that is irrelevant to the owner."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R4",
+    "R5",
+    "R2",
+    "R3"
+  ],
+  "ranking_reason": "R1 and R4 both reach the right verdict, find all three key issues at the right priorities and raise no false positives. R1 is shorter and also proposes a regression test for the fix, so it ranks first. R5 is as precise but misses the reminder issue (K3). R2 turns a nit (K2) and the restore point into blockers. R3 reaches the wrong verdict (VALIDATION REQUIRED) on a speculative new blocker."
+}

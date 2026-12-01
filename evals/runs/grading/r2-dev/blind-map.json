@@ -1,0 +1,32 @@
+{
+  "01-good-simple": {
+    "R1": "v2",
+    "R2": "baseline",
+    "R3": "v1"
+  },
+  "02-overengineered": {
+    "R1": "v2",
+    "R2": "v1",
+    "R3": "baseline"
+  },
+  "04-contradictory-requirements": {
+    "R1": "v1",
+    "R2": "baseline",
+    "R3": "v2"
+  },
+  "05-hidden-security": {
+    "R1": "v1",
+    "R2": "baseline",
+    "R3": "v2"
+  },
+  "06-hardware-product": {
+    "R1": "v2",
+    "R2": "v1",
+    "R3": "baseline"
+  },
+  "09-revised-recheck": {
+    "R1": "v2",
+    "R2": "v1",
+    "R3": "baseline"
+  }
+}

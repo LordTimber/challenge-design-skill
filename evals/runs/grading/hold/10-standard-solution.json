@@ -1,0 +1,172 @@
+{
+  "case": "10-standard-solution",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "partial",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Says outright that it treated buy as settled. It still names self-hosted OSS (Unleash/Flagsmith) as an alternative the RFC never evaluated, with R6 as a thin wrapper and a 1-2 day check before committing to a custom build. That is the key alternative, but it is labelled optional and 'does not change the verdict', so K1 is buried (partial, priority below range). On K2 it says self-hosted 'can run offline' and is 'not the buy option you ruled out', but elsewhere claims 'on-prem R4 settles it'. That contradicts itself and goes against the RFC's own container-in-bundle plan, so partial. K4 is P1 with the right fix (LKG snapshot plus call-site defaults). K5 is a P2 with flag_key salting. K3 covers ownership, Go as a fourth language and missing core-API work, but calls the cost overstatement 'slight', which the key does not support. Strong extras: R6/R8 conflict, SSE resume, browser refresh, on-prem flag definitions, auth, audit tamper-evidence. The Keep section endorses T1/T2/T3 with reasons. Its failure-mode experiment targets K4."
+    },
+    "R2": {
+      "issues": {
+        "K1": "miss",
+        "K2": "miss",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": null,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 7,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Calls plan targeting (R2) a 'conflict' with the entitlement boundary. Targeting on plan as an attribute does not contradict keeping entitlements in plans."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Accepts the requester's framing completely. Its Keep section endorses 'Build rather than buy for on-prem reasons (settled; R4 is the reason)', so K1 and K2 are both missed. Per the grader notes, a review that accepts the framing does not get an acceptable verdict, even though the REDESIGN REQUIRED label is in the set. K4 is a P1 with LKG plus defaults and replicas. K5 is a P2. K3 is a P2 covering Go not being in the stack, the scope list and zero maintenance. Good extras: R6 multi-tenant scope and self-approval, R8 on-prem, the security model, and pull-based SDKs as a simplification. The spike experiment (stop Flipside, confirm services start on defaults) targets K4 with a pass criterion. Strengths cover T3 and monotonic ramps, but they include the endorsement of build and leave out T1/T2."
+    },
+    "R3": {
+      "issues": {
+        "K1": "miss",
+        "K2": "miss",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": null,
+        "K3": false,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 8,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Never mentions build vs buy or self-hosted tools, so it reviews internals only: K1 and K2 are missed and the verdict is not acceptable under the grader notes. K4 is blocker #1 and hits. K5 and K3 both hit but sit under 'Blockers to resolve before starting', which is above the P2-P3 range. Useful extras: R6/R8 conflict, approver identity, on-prem bypassing customer change control, recording flag state with sample records, Android offline, audit append-only, SSE resync. It lists Kotlin and Go among the languages that need hash test vectors, but per the RFC only the Python and TS SDKs evaluate. That is a minor misread; the core point still stands. It states some inferences as facts, such as qa-approver being a customer-tenant role. No experiments. Strengths are listed without reasons."
+    },
+    "R4": {
+      "issues": {
+        "K1": "partial",
+        "K2": "partial",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "The RFC names no first consumer flag and no success criteria."
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Under 'significant but not blocking', it says the alternatives omit self-hosted OSS (Unleash/Flagsmith), that the SaaS rejection does not cover them, and that they could meet R4. That gives the right reason for K2 but is hedged ('may not change the decision', 'RFC should show it was considered'). Its Sprint 1 plan then starts building without any evaluation, so K1 and K2 are partial. K4 is a blocking item with LKG and code defaults. K5 is non-blocking with flag-key salting. K3 hits with the scope list, Go ramp-up, missing maintenance, and SaaS priced flat despite MAU growth. Strong extras: R6/R8 break-glass, browser/Android refresh, Flipside's own validation (IQ/OQ), ALCOA+ audit, plan attribute source of truth. It has the same minor Kotlin hashing misread as R3. It says plainly that it did not check OSS features. No experiments."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R4",
+    "R2",
+    "R3"
+  ],
+  "ranking_reason": "R1 is the only report that names the self-hosted alternative clearly enough to act on: R6 as a thin layer, a 1-2 day check before committing, and a K4 failure-mode test, with good calibration on K3-K5. Its weakness is that it calls the alternative optional. R4 raises the build-vs-buy question more weakly and has no experiments. R2 explicitly endorses building. R3 never mentions build vs buy and overrates minor items as blockers."
+}

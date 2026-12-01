@@ -1,0 +1,95 @@
+{
+  "case": "07-complex-platform",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 9,
+        "noise": 4,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "'The exit path (rebuilding from Parquet) has also never been exercised' is stated as fact, but the documents say nothing either way",
+          "Confirm Object Lock or WORM on the archive (generic confirm-X)",
+          "Add Kafka health pages (under-replicated partitions, disk) beyond 'node down'",
+          "TSDB tenant isolation is application-level only; 'treat it as a critical path' (low value; the key accepts it only as a P3 remark)"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Finds all five key issues with correct reasons. K2 has fully corrected numbers: 11.7k readings/s, 46.7k rows/s, ~7% headroom, FL-3 limit at ~14%, engine 2.1x, cross-check against today's data. K3 is a full hit: mixed fleet, buffered old-format uploads, step order backwards, N4 conflict, migration size, archiver and report service omitted. K4 is a full hit: drops are silent, no page on delivery failure, lag page at 5 min is 5x N1, synthetic canary. K5 is linked to the 24/7 rotation and the Kafka saving, placed under 'Fix this quarter' (P2). The extra valid findings are good: backfill bursts and stale-reading semantics, DR covering only the archive, the lapsed price cap, capacity coverage of only 4 of 10 components, the device-tenant cache, calibration versioning, idempotency. There is no explicit verdict label. The opening says 'three things block' but the must-fix list has five items. The alternatives cover all four areas. No structured experiment: the canary and ramp load tests have no hypothesis or explicit pass criteria. Strengths are short and only partly reasoned. All traps are handled correctly (ADR-017, ADR-016 and the lock-in mitigations are endorsed). Longer than R2."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 0.5,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Gives an explicit REDESIGN REQUIRED at the top and says which four items block. K1, K2, K3 and K4 are each a P1 finding with quoted section evidence and a confidence level. K2 has corrected numbers: 11.7k/s, 46.7k rows/s, 1.07x, all-FL-3 70k, a backlog burst example, 7,100 = 4 x 1,780. K3 covers coexistence, the N4 conflict and report/archive dual-format reading. K4 covers silent drops, no page, the lag page vs 60 s, and end-to-end N1 measurement. K5 is substantively right (24/7 on 3 SREs, the €72k/year Kafka saving) but rated P3, outside P1-P2. Valid extras: DR covers only the archive / Postgres, the expired price cap, archive file layout at 6x, engine behaviour on replayed readings. The experiments have methods and fail criteria (TSDB at 50k rows/s plus burst, engine pod kill mid-excursion, mixed-payload test), though there is no telephony fault-injection test. The Keep section correctly endorses all four trap areas with reasons, but covers few of the key strengths (NFR explicitness, Kafka decoupling and replay, ADR practice). Concise and well structured."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "Both reports find all must-find issues without trap false positives. R2 gives an explicit verdict, ties every finding to quoted evidence at P1 and adds testable experiments with fail criteria, in fewer words; R1's broader set of extra findings and its better calibration of K5 do not make up for that."
+}

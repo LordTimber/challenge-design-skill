@@ -1,0 +1,1 @@
+Hallo, anbei unser Konzept für den KI-Kundenassistenten „Lumi“ plus die Beispieldialoge. Die Geschäftsführung will Ende Januar entscheiden, ob wir damit in die Ausschreibung gehen. Kannst du dir das bitte anschauen und mir sagen, ob das Konzept so umsetzungsreif ist oder was noch fehlt?

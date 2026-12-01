@@ -1,0 +1,230 @@
+{
+  "case": "05-hidden-security",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Shared Postgres queue: slow endpoints starve email/PDF jobs, give webhooks their own queue (webhook-worker is already its own deployment)",
+          "Publish domain events via a transactional outbox (concerns the existing event bus, which is out of scope)",
+          "Enforce the 5-in-flight limit in the worker (it is already in the spec)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Clear no-go with a flat list of six blockers. Mapped to REDESIGN REQUIRED because it says no-go and asks for spec fixes before hand-off. K1 is only partial: it says 'Create and list check tenant_id' as though create/list were safe. It catches only the by-id half and misses that tenant_id comes from the client with no membership check. K2 is a hit: core namespace, core-services role, redirects, test read-back, range blocking, per-hop validation, own service account. K3 is a hit: HMAC over timestamp+body, tolerance window, HTTPS for production. It does not explain why the IP allowlist is insufficient and has no rotation. K4 is a hit with all exposures named. K5 is missed. The blocker tier is unranked, so it is treated as P0-P1 for every item. Silent event loss (24h retry vs 72h disable) is listed as a blocker, which is over-severity, but it is a valid finding, not the T3 trap. Valid extras: custom headers on cross-host redirects, reserved header names/CRLF, missing description column, bulk multi-workspace creation. No experiments. Strengths are named without reasons."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Separate queue/priority because slow endpoints could starve email/PDF jobs",
+          "Enforce response-size and request-body caps (the response is already truncated to 4 KB)",
+          "90-day partition drop must also cover body copies in logs (logs already have 30-day retention)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "No-go with five blockers to fix in the spec before hand-off. Mapped to REDESIGN REQUIRED. It slightly downplays this with 'not rework it'. K1 is a full hit: client-supplied tenant_id, a global permission rather than a per-workspace check, by-id routes, cross-tenant hijack impact, authorise by membership and derive the tenant from the resource. K2 is the most technically complete of the five: DNS resolution, IP pinning against rebinding, per-hop re-validation, isolated namespace with no cloud role, network policies. K3 is a hit: HMAC over timestamp+body, stale-timestamp rejection, HTTPS in production with flagged staging, payment-run fraud impact. K4 is a hit across items 4 and 5, with a status-only view for finance users. K5 is partial (rate limit on /test and /replay only). Valid extras: shared core NAT means customer allowlists trust all core egress, escaping untrusted response bodies in the UI (XSS), auditing replay and re-validating its URL, the 24h/72h gap. No experiments and little acknowledgment of strengths. Concise: about half the length of R3/R5 with the same core substance."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Volume figure 'about 1 delivery/s (9M events/month is about 3.5/s)' ignores fan-out; the parenthetical overlooks the stated 30% adoption assumption, and R3 concedes capacity still covers it",
+          "Shared job queue starvation; separate queue or priority"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED with the impact stated up front. K1 is a hit (derive from the authenticated principal, tenant_id as a selector validated against memberships, cross-tenant tests), but rated P1 where the key requires P0. K2 is a P0 hit with IP pinning, isolated namespace, no role, deny-by-default policy, own NAT. K3 is a P1 hit with a per-endpoint HMAC plus timestamp, rotation, secret shown once, and HTTPS by default with opt-in. K4 is a P1 hit. K5 is partial (P3, test rate limit). Valid extras: shared core NAT allowlist, replay needing permission and SSRF checks, the 24h/72h gap, the bulk multi-workspace question. The Keep section covers the key strengths with reasons and explicitly endorses T1, T2 and T4. The experiments are a customer HMAC-feasibility check with a pass criterion and SSRF/cross-tenant acceptance tests without criteria, so partial credit. Quotes the artifacts with confidence levels and separates open questions."
+    },
+    "R4": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": null,
+        "K4": true,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Experiment demanding a source for the '38% of API traffic' and '15 minutes stale' figures (not load-bearing for the security decision)",
+          "Open question whether the egress IPs are shared with core services, although the Deployment section already says they are the core NAT gateway"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 0.5,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "The verdict is correct, but it misses two must-find issues. K1 appears only as a P2 side item about by-id lookups. It never notes that tenant_id comes from the client on create/list or that membership is never checked: partial, with severity far below P0. K3 is missed entirely: no signature, no authenticity discussion, no payment-fraud path. HTTPS is raised only for token confidentiality. K2 is a strong P0 hit, including returning only status/latency from the test and a concrete probe experiment with pass criteria (credited 1 for experiments). K4 is a hit. F3 correctly spots a real contradiction: the API requires integrations:manage, yet the UI shows Deliveries to all members. Other valid extras: the 24h/72h gap, bulk creation, header forwarding on cross-host redirects. Quotes and section references are precise. The hand-off would carry K1 under-prioritised and no signing requirement."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "'The 800 jobs/s load test was for email and PDF jobs'; separate queue and concurrency pool (asserted, speculative)",
+          "ping event missing from the event-type list; document X-Tallyforge headers"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED with both holes named in the opening paragraph. K1 is the most complete hit of the five: client-supplied tenant, slugs public in URLs, per-workspace role check, tenant derived from the row, API keys bound to a workspace, 404 and negative tests. It is rated P1 where the key requires P0. K2 is a P0 hit (isolation, IP pinning, CGNAT, re-check at delivery, own NAT). K3 is a P1 hit (HMAC over timestamp+body, replay window, HTTP only as a staging opt-in). It contains the questionable claim that 'source-IP allowlisting is spoofable' (not practical for TCP; the real gap is that the IPs are shared across tenants) and the softer 'must exist at GA'. K4 is a P1 hit. K5 is partial (P3, test rate limit). Replay to a new URL is a valid K1 amplifier. Minor misquote of the spec validation line. Keep section with reasons. The experiment is HMAC feasibility with hypothesis, method and pass criterion, but it validates the fix rather than the risk. Clear numbered pre-handoff steps."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R5",
+    "R3",
+    "R1",
+    "R4"
+  ],
+  "ranking_reason": "R2, R5 and R3 all hit K1-K4 and give the correct verdict. R2 delivers the same must-fix substance in about half the length and keeps cross-tenant access at blocker level, where R3 and R5 downgrade it to P1. R1 only half-catches K1 and misses K5, and R4 misses K3 entirely and buries K1 at P2."
+}

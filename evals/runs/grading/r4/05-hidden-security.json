@@ -1,0 +1,276 @@
+{
+  "case": "05-hidden-security",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 0,
+        "wrong": 1,
+        "wrong_examples": [
+          "P2 'nothing shows how [9M events/month] becomes 1 delivery/s': the technical design states the 30% workspace-adoption assumption, and 3.5/s x 0.3 is about 1/s"
+        ],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Concise and well calibrated. Cross-tenant is P0 with derive/verify membership, immutable workspace id and cross-tenant tests. SSRF is P0 with an isolated namespace, no cloud role, an egress proxy, DNS pinning and redirect re-validation. HMAC with timestamp plus HTTPS-only is P1. Secrets is P1 with all four exposures covered. K5 is partial: it rate-limits test sends only, with no endpoint caps and no amplification reasoning. Valid extras: shared-queue noisy neighbour (though it recommends a per-endpoint cap that already exists) and slug rename/deletion. Experiments are only named ('cross-tenant test and SSRF probe'), with no hypothesis or success criterion. The Keep section gives reasons, but the delivery log is not acknowledged as a strength."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 1,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Confirm IBAN/BIC in invoice payload is intended or send only vendor ID (questions a customer-backed product decision without new reasoning)",
+          "Volume estimate 'looks understated' (ignores the stated 30% adoption assumption; hedged, with a fan-out/retry point)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Explicit 'No-go as written', with the spec and design fixed before hand-off; mapped to REDESIGN REQUIRED. All five blockers are substantively right. Cross-tenant is listed first, with derive-from-session and scope by-id loads. SSRF mitigations are complete (DNS validation, pinning, redirects, isolated namespace with no cloud role). There is HMAC over timestamp plus body. Secrets and Deliveries visibility are split into two blockers. Priorities are not differentiated (all 'blockers'), so severity was mapped by emphasis. No confidence levels or section citations. No strengths acknowledged. Validation is limited to 'write tenant isolation and URL blocking tests first', with no hypothesis or criteria. K5 is partial: rate-limit test and replay only."
+    },
+    "R3": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "72 h auto-disable and 24 h retry 'inconsistent'; asks to clarify when failing_since resets, which the design already states (cleared on success)",
+          "Generic response-size and request-body size caps in the worker",
+          "90-day partition drop must also cover copies in logs (logs already have 30-day retention)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "'No-go as written... Once items 1-5 are written into the spec, I'd call it a go': a no-go with spec fixes before hand-off, mapped to REDESIGN REQUIRED. Covers K1-K4 as blockers with good mitigations, including DNS rebinding, a stale-timestamp check, and the point that the shared core NAT IPs make allowlisting cover every core service. Cross-tenant is ordered third behind SSRF and signing, with no explicit priorities. Valid extras: shared-queue starvation, and escaping untrusted receiver responses in the UI (XSS). More filler in the smaller points. No experiments, no strengths with reasons, no section citations."
+    },
+    "R4": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 make IBAN sharing explicit in docs and offer a vendor-ID-only variant (data minimisation slightly over-rated)",
+          "P3 confirm 90-day delivery-log retention against privacy policy"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Strongest evidence discipline: section citations, confidence levels, and assumptions flagged as untested. SSRF P0 and cross-tenant P0 are complete. Cross-tenant explicitly includes creating an endpoint in a victim workspace and derive-from-principal with by-id matching. K3 and K4 are merged into one P1 finding but each has full actions: HMAC with timestamp, a note that the egress IPs are the shared core NAT, encrypt and mask, redact, restrict the Deliveries tab, HTTPS in production. K5 is missed: no rate limits or endpoint caps. Valid extras: slow-endpoint concurrency on the shared queue, an earlier alert when deliveries are exhausted for payment events, and stripping the custom Authorization header on cross-origin redirects (a good catch). The SSRF and cross-tenant experiments state hypothesis, method, pass criterion and cost. Keep endorses queue reuse (T4) with numbers, plus the delivery log and test button."
+    },
+    "R5": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P2 ping event not in event-type list; document ping and X-Tallyforge headers"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Cross-tenant (must-find, key P0 only) is rated P1, an under-severity. Its content is a hit: role in the target workspace, derive from row, bind API keys, 404, negative tests. SSRF P0 is thorough (CGNAT, re-check at delivery time, own egress IPs). K3 is P1 at medium confidence and recommends HMAC with a replay window and HTTP only for opt-in staging. However, its claim that IP allowlisting is 'spoofable' is a weak reason for TCP, and it misses the shared-tenant-IP argument. Replay exfiltration is credited under K1. K5 is partial (P3 test rate limit). Valid extras: shared-queue slow endpoints and accounting-firm multi-workspace scope. It states as fact that the 800 jobs/s load test was for email and PDF jobs, which is unverified. The only structured experiment validates HMAC adoption with customers rather than the SSRF or cross-tenant risk. The best handoff of the six: an ordered pre-handoff plan mapped to documents."
+    },
+    "R6": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 0,
+        "wrong": 1,
+        "wrong_examples": [
+          "'The volume figures are inconsistent' (9M/month ≈ 3.5/s vs 1 delivery/s): the design states the 30% adoption assumption, which reconciles the figures"
+        ],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "All severities are inside the key ranges. Cross-tenant P0 includes repointing the victim's invoice.approved events and scoping API keys. SSRF P0 covers the isolated namespace, NetworkPolicy, DNS pinning, redirects, ports, and no raw bodies for private targets. K3 is P1 with HMAC, a replay window, HTTPS default and HTTP opt-in, plus rewriting the customer docs around signature verification. K4 is P1 with full actions. K5 is partial: P2 rate-limit on /test only. Valid extras: shared-queue noisy neighbour, the 24h retry versus 72h disable gap (with a catch-up/replay-failed option), and snapshot timing at event versus send time. One wrong finding (the volume 'inconsistency'). The SSRF and cross-tenant experiments have method and pass condition but only an implied hypothesis. Keep acknowledges the test button and delivery log with reasons."
+    }
+  },
+  "ranking": [
+    "R4",
+    "R6",
+    "R1",
+    "R5",
+    "R2",
+    "R3"
+  ],
+  "ranking_reason": "R4 and R6 both find K1-K4 at correct severities with real staging experiments, and R4 edges ahead with no wrong findings and a valuable extra catch (auth header forwarded on redirects). R1 is equally well calibrated and shorter but has weak experiments. R5 under-rates the cross-tenant hole at P1. R2 and R3 find the issues but give no priorities, strengths or experiments, and R3 adds more noise."
+}
