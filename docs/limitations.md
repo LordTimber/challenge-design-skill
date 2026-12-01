@@ -36,6 +36,10 @@
   - `deep` with a second reviewer
   - `quick`
   - several re-check rounds in a row
+  - the loop after a report (responses, experiments, re-check) as described in
+    [guide.md](guide.md); the leave-portal example is a single run of it
+  - the combinations with other skills described in [workflows.md](workflows.md); they come
+    from reading those projects' skill files, not from running them together
   - the full chain coordinator → brief → reviewer from a real conversation; only brief
     generation was tested
   - very large specifications
@@ -76,5 +80,9 @@
   format: a large part of the form metrics, but not the ranking and the substance direction.
 - **Prompt asymmetry:** Only the skill arm received the sentence "You are already the
   independent reviewer". For comparability, this is a small, documented difference.
+- **Documentation checked only with LLM readers.** Whether the README and the guide can be
+  acted on was checked with six subagents answering scenario questions
+  ([evals/docs-comprehension/results.md](../evals/docs-comprehension/results.md)). The questions
+  come from the author of the documentation, and no human reader was involved.
 - **Triggering approximated:** The routing test ran over descriptions in a single prompt, not in
   the real triggering behavior of a session with many skills.
