@@ -75,6 +75,16 @@ For a single project: copy the folder to `<project>/.claude/skills/challenge-des
 in. Other agents that read Agent Skills use their own skill directory (often
 `~/.agents/skills/`). The effect there is **untested**.
 
+**OpenAI Codex** (untested): Codex reads the same skill format. According to its documentation
+([skills](https://learn.chatgpt.com/docs/build-skills),
+[subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents); checked 2026-12-01)
+it scans `~/.agents/skills` for all projects and `.agents/skills` inside a repository, and it
+starts a subagent when a skill asks for one. The documentation does not say whether that
+subagent starts without the conversation. Check this before you rely on the review being
+independent: a reviewer that inherits the conversation also inherits the opinions the brief
+keeps out. The subagent uses the parent's model and reasoning effort unless you set them. The
+effect with non-Claude models has not been measured.
+
 Copy only `skills/challenge-design/`. The `SKILL.md` files under `evals/skill-versions/` are
 frozen snapshots for the evaluation, not skills to install.
 
