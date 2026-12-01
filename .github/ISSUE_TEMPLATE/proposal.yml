@@ -1,0 +1,40 @@
+name: Proposal
+description: "An idea for the skill, the documentation, the evaluation or the contribution process."
+title: "Proposal: "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the problem you observed. For a change to `SKILL.md` or `reviewer.md`, read [Changing the skill itself](https://github.com/LordTimber/challenge-design-skill/blob/main/CONTRIBUTING.md#changing-the-skill-itself) first: such a change needs a failing case and a comparison.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What would change?
+      options:
+        - "The skill itself (SKILL.md, reviewer.md, template)"
+        - Documentation or examples
+        - Evaluation method or harness
+        - Workflow with another skill or agent
+        - Contribution process
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: "What went wrong or is missing, and where you saw it. Link a field report, an evaluation result or a case if there is one."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change you propose
+      description: "For the skill itself: also say what could be removed to make room."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence so far
+      description: "Optional. Runs, cases, sources. \"None yet\" is a fine answer."

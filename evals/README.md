@@ -18,6 +18,7 @@ the skill, and which parts of the skill contribute. Results: [results.md](result
 | `runs/` | reports per case and arm, manifest with word count and tokens, grades per round |
 | `independence/`, `triggering/` | micro-tests: independence of the brief, routing of the description |
 | `docs-comprehension/` | check of the documentation, not of the skill: can a first-time reader act on it? Six LLM readers, old vs. new documentation |
+| `community/` | evidence from people other than the maintainer, and the steps for running a comparison without the Workflow scripts |
 
 ## Cases
 
