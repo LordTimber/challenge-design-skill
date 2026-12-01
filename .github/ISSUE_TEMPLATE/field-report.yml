@@ -13,7 +13,7 @@ body:
     id: version
     attributes:
       label: Skill version
-      description: "Plugin version (for example 1.0.0) or the commit you installed from."
+      description: "Plugin version (for example 0.4.0) or the commit you installed from."
     validations:
       required: true
   - type: input

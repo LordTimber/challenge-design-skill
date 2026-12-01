@@ -30,7 +30,7 @@ use cases from the final round: 01, 02, 03, 05, 08, 10, 11, 12, 13. Case 09 is a
 its own grading field, and case 07 is written for depth `deep`.
 
 The usual arms are `baseline` (no skill) and one skill version: `../skill-versions/v4` is the
-shipped 1.0.0, or use your changed copy.
+shipped 0.4.0, or use your changed copy.
 
 The case names say what kind of problem a case holds. That is fine for you as the one who runs
 it. Do not read `../keys/` before all runs are done, whoever grades.

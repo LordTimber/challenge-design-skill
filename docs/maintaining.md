@@ -15,10 +15,26 @@ nobody.
 | minor | the instructions in `SKILL.md` or `reviewer.md` change | the comparison described in CONTRIBUTING.md |
 | major | verdict labels, the priority scale, report sections or brief fields change so that stored reports or later steps no longer fit | as minor, plus a note on what breaks |
 
-Checklist:
+Below 1.0 there is no major bump: a breaking change is a minor bump with the note on what
+breaks.
+
+### What 1.0.0 requires
+
+The version stays below 1.0 while the evidence comes only from the project's own tests. 1.0.0
+needs all three:
+
+- an independent comparison on a non-Claude model, recorded in `evals/community/`;
+- a human has graded reports blind, and the result is compared with the LLM grader;
+- field reports from at least three real projects, summarized in `docs/limitations.md`.
+
+Meeting them does not mean the results must favour the skill. It means the README can state what
+the skill does and does not do on evidence that others produced.
+
+### Checklist
 
 1. The skill files are final on `main`, and the comparison is recorded under `evals/`.
-2. Copy `skills/challenge-design/` to `evals/skill-versions/v<version>/`. (`v4` is 1.0.0.)
+2. Copy `skills/challenge-design/` to `evals/skill-versions/v<version>/`. (`v4` is 0.4.0;
+   `v1` to `v3` were never released.)
 3. Bump `version` in `.claude-plugin/plugin.json`, and in `.claude-plugin/marketplace.json` as
    long as it repeats the version.
 4. Add the `CHANGELOG.md` entry. It states whether the instructions changed, what evidence backs

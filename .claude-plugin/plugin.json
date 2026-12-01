@@ -1,6 +1,6 @@
 {
   "name": "challenge-design",
-  "version": "1.0.0",
+  "version": "0.4.0",
   "description": "Independent, read-only challenge of product ideas, concepts, architectures, specs and implementation plans before time or money is committed. Returns a verdict, prioritized evidence-backed findings, experiments for open assumptions and the decisions worth keeping.",
   "author": {
     "name": "LordTimber"
