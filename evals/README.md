@@ -17,6 +17,7 @@ the skill, and which parts of the skill contribute. Results: [results.md](result
 | `skill-versions/` | frozen skill versions per arm (v1–v4, ablations `format`, `v4-lite`, `v1-lenses`) |
 | `runs/` | reports per case and arm, manifest with word count and tokens, grades per round |
 | `independence/`, `triggering/` | micro-tests: independence of the brief, routing of the description |
+| `docs-comprehension/` | check of the documentation, not of the skill: can a first-time reader act on it? Six LLM readers, old vs. new documentation |
 
 ## Cases
 

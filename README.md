@@ -8,11 +8,14 @@ time or money is committed. The result is a report you can decide on:
 - experiments for open assumptions,
 - a list of the decisions that should stay.
 
+It is one composable step, not a development method: it reads your documents and reports. What
+you do with the report, and which tools you use before and after it, stays with you.
+
 | | |
 |---|---|
 | **Size** | `SKILL.md` (~570 words, coordinator) and `reviewer.md` (~1,100 words, reviewer), plus an optional register template |
 | **Independence** | The reviewer subagent receives a brief with fixed fields: paths, decision, depth, constraints and facts in the user's words, without opinions from the conversation |
-| **Dependencies** | no API, no MCP, no specific model required |
+| **Dependencies** | no API, no MCP, no other skill, no specific model required |
 | **Evaluated with** | Claude Sonnet 5.5 in Claude Code (see below), checked with Claude Opus 5.5 at medium effort (one run per arm); a strong model is recommended for the reviewer |
 
 ## What you get
@@ -37,78 +40,137 @@ building. The report begins like this (shortened; the document and the full repo
 >
 > […]
 
-## Installation
+## Is this the right tool?
 
-The skill follows the [Agent Skills standard](https://agentskills.io/specification).
+The skill does one thing: a reviewer who has not seen your conversation reads the design and
+says what would change the decision. It does not interview you (it asks only when it cannot
+find the main document), and it changes nothing.
 
-**As a Claude Code plugin** (inside a Claude Code session):
+| You want | That is | How `challenge-design` differs |
+|---|---|---|
+| ideas and options, nothing is decided yet | brainstorming | It needs a design that exists. It names an alternative only when one beats yours. |
+| hard questions until your own thinking is clear | an interview, such as grilling | It does not interview you. It reads the files, without your explanations. |
+| facts you do not have yet | research | It checks the claims in your documents and says which are unverified. It gathers nothing. |
+| to try out whether something works | a prototype or spike | It proposes experiments with a pass/fail threshold. It runs none. |
+| the design written up | specification writing | It reads a spec. It writes and edits none. |
+| a diff checked | code review | It reviews the design before there is code. |
+
+**Use it when** the design is written down, a decision is ahead (start building, fix the scope,
+order hardware, hand over to an implementation agent) and being wrong would cost more than the
+few minutes a review takes.
+
+**Skip it when** the change is small and undone in an hour, when nothing is written down yet,
+or when one of the tools in the table is what you need. The skill is opt-in on purpose; it is
+not meant as a fixed step before every plan.
+
+## Quick start
+
+**1. Install** (inside a Claude Code session; other ways: [docs/installation.md](docs/installation.md)):
 
 ```
 /plugin marketplace add LordTimber/challenge-design-skill
 /plugin install challenge-design@challenge-design
 ```
 
-**As a plain skill:** clone the repository and copy the skill folder.
+**2. Have the design in a file.** One document is enough if it states the need, the proposed
+solution and the numbers it rests on (users, volumes, cost, team, timeline). The reviewer sees
+files, never your conversation. Facts that are in no file go into your request.
 
-```bash
-git clone https://github.com/LordTimber/challenge-design-skill
-cd challenge-design-skill
+**3. Ask.** You need no command: the request triggers the skill. Name the files and the
+decision the review informs, and say "use challenge-design" if you want to be sure:
+
+```
+Challenge the concept in docs/concept.md before we start implementing. Decision: go/no-go for
+implementation. Save the report as docs/reviews/concept-review.md.
 ```
 
-Claude Code, for all projects (PowerShell):
+Other ways to say it: "Go/no-go on the spec before it goes to the implementation agent?",
+"Deep review of the architecture, the ADRs are in `docs/adr/`", "Check the revised version
+against the findings from the last review" (a re-check). Requests and reports work in German as
+well.
 
-```powershell
-New-Item -ItemType Directory -Force "$HOME/.claude/skills" | Out-Null
-Copy-Item -Recurse -Force skills/challenge-design "$HOME/.claude/skills/"
+**4. Choose the depth**, or let the coordinator choose by stakes and reversibility:
+
+| Depth | Roughly, when being wrong costs | You get | Status |
+|---|---|---|---|
+| `quick` | days, easy to undo | verdict, blocking findings, open questions | not evaluated |
+| `standard` | weeks of work or rework | the full report | evaluated |
+| `deep` | months or money, or it cannot be undone | two independent reports, not merged | not evaluated |
+
+A `standard` review is one subagent run; for the leave-portal example it took about two and a
+half minutes in a check run before the release.
+
+## From report to decision
+
+```mermaid
+flowchart LR
+    A[Design in files] --> B[challenge-design]
+    B --> C[Report with verdict]
+    C --> D[Author answers each finding, experiments are run]
+    D --> E[Re-check, at most two]
+    E --> F[You approve]
+    C -->|nothing blocking| F
+    F --> G[Implementation]
 ```
 
-Claude Code, for all projects (macOS/Linux):
+The verdict says what has to happen before work may proceed. The verdicts and their meaning are
+the skill's; the next steps are this project's recommendation:
 
-```bash
-mkdir -p ~/.claude/skills
-cp -r skills/challenge-design ~/.claude/skills/
-```
+| Verdict | It means | What you do next |
+|---|---|---|
+| `PASS` | no blocking problem found | approve if you agree; pass the minor findings to implementation |
+| `PASS WITH CONDITIONS` | fine once a few named, bounded fixes are made | have them made, tick them off, approve; no re-check |
+| `VALIDATION REQUIRED` | a blocking finding rests on an unverified claim | run the named experiment before committing; if the result supports the design, record it and approve, otherwise revise and re-check |
+| `REDESIGN REQUIRED` | the design or the requirements must change | return the findings to the author, revise, re-check |
+| `INSUFFICIENT EVIDENCE` | the files lack what is needed to judge | add the missing information, review again |
+| `STOP` | not worth building, or an existing solution clearly wins | your call: drop it or use what exists |
 
-Running the commands again overwrites an existing copy.
+Findings are ranked by **priority**: P0 blocker, P1 major, P2 fix during implementation, P3
+optional. P0 and P1 findings also state a **confidence** (high, medium, low): how sure the
+reviewer is that the problem is real. The two are separate. For a P1 with medium confidence,
+the sensible order is to test it before you redesign anything.
 
-For a single project: copy the folder to `<project>/.claude/skills/challenge-design` and check it
-in. Other agents that read Agent Skills use their own skill directory (often
-`~/.agents/skills/`). The effect there is **untested**.
+Three things stay with you, the human owner:
 
-**OpenAI Codex** (untested): Codex reads the same skill format. According to its documentation
-([skills](https://learn.chatgpt.com/docs/build-skills),
-[subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents); checked 2026-12-01)
-it scans `~/.agents/skills` for all projects and `.agents/skills` inside a repository, and it
-starts a subagent when a skill asks for one. The documentation does not say whether that
-subagent starts without the conversation. Check this before you rely on the review being
-independent: a reviewer that inherits the conversation also inherits the opinions the brief
-keeps out. The subagent uses the parent's model and reasoning effort unless you set them. The
-effect with non-Claude models has not been measured.
+- **The approval.** The verdict informs you. It approves nothing and blocks nothing.
+- **Disputes.** The author answers each finding: fixed, rejected with evidence, or passed to
+  you. A rejection needs a fact, not confidence. What is still disputed after two re-checks is
+  your decision.
+- **Requirements, scope and accepted risks.**
 
-Copy only `skills/challenge-design/`. The `SKILL.md` files under `evals/skill-versions/` are
-frozen snapshots for the evaluation, not skills to install.
+The skill never changes artifacts, code, requirements or ADRs. Reports are saved only if you
+ask or the project keeps reviews (e.g. `docs/reviews/`, with
+[`templates/finding-register.md`](skills/challenge-design/templates/finding-register.md)).
 
-## Usage
+**The [user guide](docs/guide.md) covers each step** with prompts to copy: what should exist
+before a review, reading findings, returning them to the design agent, handling disagreements,
+running experiments (with a worked example of an assumption that failed its test and changed the
+design), when a re-check is useful and when to stop, and the handoff to implementation.
 
-The skill is triggered by its description, for example:
+## Using it with the skills you already have
 
-- "Challenge the concept in `docs/concept.md` before we start implementing."
-- "Go/no-go on the spec before it goes to the implementation agent?"
-- "Deep review of the architecture, the ADRs are in `docs/adr/`."
-- "Check the revised version against the findings from the last review." (re-check)
+`challenge-design` starts no other skill and needs none. In any workflow it goes in the same
+place: **after the design is written down, before the work is cut into tasks**.
 
-Requests and reports work in German as well. Installed as a plugin, the skill is listed as
-`challenge-design:challenge-design`.
+| You work with | Where the challenge goes |
+|---|---|
+| nothing else | write the design down → **challenge** → revise → approve → build. An interview with `/grill-me` before or after is optional. |
+| [Matt Pocock's skills](https://github.com/mattpocock/skills) | for a build with a spec: `/grill-with-docs` → `/to-spec` → **challenge the spec** → `/to-tickets` → `/implement` |
+| [Superpowers](https://github.com/obra/superpowers) | `brainstorming` writes the design doc and asks for your approval → **challenge it before you approve** → approve → `writing-plans` |
+| [GitHub Spec Kit](https://github.com/github/spec-kit) | `specify` → `plan` → **challenge spec and plan** → `tasks` → `implement` |
 
-Depth: `quick`, `standard` or `deep`. If none is given, the coordinator chooses based on stakes and
-reversibility. `deep` starts a second reviewer, untested. A `standard` review is one subagent
-run; for the leave-portal example it took about two and a half minutes in a check run before
-the release. Examples and a sample brief: [examples/](examples/).
+[docs/workflows.md](docs/workflows.md) has each of these end to end: who starts which step, which
+files move between them, which steps are optional, the prompts, and why the Superpowers
+insertion point does not conflict with its mandatory workflow.
+
+These combinations were worked out from the other projects' current skill files (as of
+2026-12-01). **They have not been run end to end and are not part of the evaluation below.**
 
 ## What the evaluation shows
 
 Blind, paired comparisons on 9–10 synthetic cases with built-in problems and traps. Three of the
-cases are fresh: their author knew neither the skill nor its report format. The shipped version
+cases are fresh: their author knew neither the skill nor its report format (the answer keys
+still use its verdict labels and P scale). The shipped version
 was written after the results on the other cases were known, so the headline round is not
 out-of-sample. On the three fresh cases alone the direction is the same, but three cases cannot
 be significant on their own. Details: [evals/results.md](evals/results.md).
@@ -134,29 +196,9 @@ be significant on their own. Details: [evals/results.md](evals/results.md).
   modes were condensed into three depths plus a re-check, the 12-section report into 6–7
   sections. See [docs/design-decisions.md](docs/design-decisions.md).
 
-## Workflow with other agents
-
-```
-Concept/spec  ──►  challenge-design (fresh subagent, read-only)  ──►  report with verdict
-                     │
-                     └─► author answers each finding: fixed / rejected with evidence / to owner
-                           └─► re-check (max. 2)  ──►  open disputes to the human  ──►  approval
-```
-
-The skill never changes artifacts, code, requirements or ADRs. Reports are saved only if the user
-wants it or the project keeps reviews (e.g. `docs/reviews/`, with
-[`templates/finding-register.md`](skills/challenge-design/templates/finding-register.md)).
-
-## Integration with other skills
-
-| Skill / tool | Relationship |
-|---|---|
-| superpowers `brainstorming` | before: the design is created there; `challenge-design` checks the finished design document before `writing-plans` |
-| superpowers `writing-plans` | optionally after, for large or risky plans |
-| superpowers `receiving-code-review` | describes how the author handles findings |
-| mattpocock `grilling` | complementary: an interview with the author; open owner decisions belong there |
-| GitHub Spec Kit `/speckit.analyze` | consistency between spec, plan and tasks; `challenge-design` checks the problem, premises and solution |
-| Code review skills | diffs and code belong there |
+The evaluation measured the reviewer's reports. It did not measure what happens after a report:
+the loop of responses, experiments and re-checks, the workflows with other skills, or the effect
+on real projects.
 
 ## Known limitations
 
@@ -166,6 +208,7 @@ wants it or the project keeps reviews (e.g. `docs/reviews/`, with
 - PASS is not proof.
 - No substitute for expert assessments.
 - Effect shown only for strong Claude models.
+- `quick`, `deep`, several re-checks in a row and the workflows with other skills are untested.
 
 ## Project structure
 
@@ -176,6 +219,9 @@ Some cases are German on purpose, to test German input.
 |---|---|
 | `skills/challenge-design/` | the skill (identical to the evaluated state `evals/skill-versions/v4`) |
 | `.claude-plugin/` | plugin and marketplace manifest for installation via `/plugin` |
+| `docs/guide.md` | user guide: from a written design to an approved one, with prompts |
+| `docs/workflows.md` | end-to-end workflows with Matt Pocock's skills, Superpowers and Spec Kit |
+| `docs/installation.md` | all installation paths, other agents |
 | `docs/requirements.md` | condensed requirements from the original development brief |
 | `docs/gap-analysis.md` | analysis of existing skills and methods, build vs. reuse |
 | `docs/design-decisions.md` | design decisions and how the brief was challenged |
@@ -183,7 +229,7 @@ Some cases are German on purpose, to test German input.
 | `docs/review-evaluation-methodology.md` | independent critique of the evaluation methodology |
 | `docs/limitations.md` | known limitations |
 | `evals/` | cases, keys, rubric, harness, reports, gradings, results |
-| `examples/` | two everyday examples: the reviewed document, the review brief and the unchanged report |
+| `examples/` | two everyday examples: the reviewed document, the review brief and the report as the skill returned it; one of them continued through responses, an experiment and a re-check |
 
 ## License
 
