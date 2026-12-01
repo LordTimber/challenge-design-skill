@@ -85,5 +85,6 @@ example files and the locally installed skill files of Superpowers 7.0.2 and Mat
 skills 1.3.1. It reported 17 problems: one wrong statement about the example, the rest
 overstatements or recommendations presented as the skill's defined behaviour (for example "it
 asks you nothing", "each finding carries a confidence", "more re-check rounds do not converge").
-All were corrected. The Spec Kit section could not be checked locally; it rests on one research
-pass over the repository at tag v1.4.5.
+All were corrected. The Spec Kit section could not be checked locally. A second subagent later checked it
+independently against the repository at tag v1.4.5: seven of eight points held; the page now
+also names Spec Kit's own review extensions, which it had left out.

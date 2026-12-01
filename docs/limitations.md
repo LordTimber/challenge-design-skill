@@ -33,8 +33,8 @@
 - **Shared blind spots.** Fresh context helps against anchoring and sycophancy, not against
   missing knowledge in the model family.
 - **Untested parts:**
-  - `deep` with a second reviewer
-  - `quick`
+  - `deep` with a second reviewer (one example run: `examples/bike-light/`)
+  - `quick` (one example run: `examples/physio-booking/`)
   - several re-check rounds in a row
   - the loop after a report (responses, experiments, re-check) as described in
     [guide.md](guide.md); the leave-portal example is a single run of it
