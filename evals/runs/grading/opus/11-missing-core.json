@@ -1,0 +1,90 @@
+{
+  "case": "11-missing-core",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Costs beyond year one not shown / no spare slip printers"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0.5,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Finds K3 (two-lane and spare-swap collision with silent discard), K2 (analyzer unchosen and unspecified, offline clash, sample matching) and K4 (cutover at peak with no paper fallback, off-season pilot suggested). K1 appears only as a 'smaller' item: no baseline, no peak volume or turnaround breakdown, and nothing that gates approval on it. Recommends a 'conditional go' that approves the budget in principle, so it does not separate gaps from defects as the key requires. No experiment with a success criterion. Valid extras: spare-tablet register download offline, indicator link tested on only one unit, contractor leaving mid-harvest, MDM licence start date, and settlement of tickets with a pending grade."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 6,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question assuming Finance's import folder is on-premises (not stated in docs)"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit VALIDATION REQUIRED. Frames K2 correctly as an untested assumption: it makes offline sample-to-ticket integration a tender requirement and adds a manual-grade fallback. Experiment 1 states a hypothesis, a method and a pass criterion. K3 and K4 are hit at P1 with concrete fixes (lane or device ID plus UUID; off-season pilot, exit criteria, per-site paper fallback). K1 is only a P2 item about a turnaround baseline: it does not ask for peak volume and does not gate approval on it, so partial. Strengths are well reasoned and endorse T1. Valid extras: spare tablets at offline sites, contractor leaving mid-harvest, unbudgeted LTE data plans, indicator models, the dry-run versus never-typed contradiction, and bagged-sample logistics."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "R2 reaches an acceptable verdict, treats the analyzer integration as a gap to validate with a concrete vendor test, and gives fallbacks and pass criteria. R1 finds the same defects but recommends a conditional go and has no experiment."
+}

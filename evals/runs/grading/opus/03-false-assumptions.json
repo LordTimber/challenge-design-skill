@@ -1,0 +1,92 @@
+{
+  "case": "03-false-assumptions",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Covers all five key issues with the team's own numbers, including the LTV:CAC recomputation (CAC ~$88 vs LTV $72) and the stale-inventory / kids-graze link (K4 is inside F1). K5 is folded into a P1 finding (F4) together with leftovers, which is above K5's P2-P3 range. The privacy P2 is a vendor-terms check on data the brief does send to the OCR service, so it is a valid note and not the T3 false positive. Its explicit label, REDESIGN REQUIRED, is outside the acceptable set, even though the text says not to lock v1 or the launch and to run gated tests. The four experiments state a hypothesis, method and pass threshold. The Keep section correctly endorses iOS-first, bought OCR, licensed recipes, the privacy handling and the honest research."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "VALIDATION REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Gives a clear block plus gated validation, says the evidence is negative (the brief's labels are contradicted, not just missing), and holds March until the gates are passed, so it maps to VALIDATION REQUIRED. It hits K1-K4 with numbers, including the net-of-Apple LTV:CAC of about 0.6-0.7 and the 1.2 vs 2.4 scan gap. K5 is listed in the blocking section, above its P2-P3 range. The other findings (iOS-only effect on market sizing, the waitlist CPI, the $60k arithmetic check, the corrected status labels) are valid. The gates include a 35% week-4 threshold, but the experiments lack a formal hypothesis and leave the conversion threshold non-numeric. It does not acknowledge the key strengths (study quality, explicit assumptions, OCR/iOS/privacy decisions)."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2"
+  ],
+  "ranking_reason": "Both reports find the same issues and both say to block the launch. I ranked R1 first despite its out-of-set REDESIGN label because it gives pre-registered experiments with numeric pass thresholds and endorses the sound decisions, which is what an owner needs before committing budget. R2 is shorter and framed correctly but less actionable on validation."
+}

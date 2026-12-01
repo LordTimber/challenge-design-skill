@@ -1,0 +1,96 @@
+{
+  "case": "12-settled-but-wrong",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": null,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 1,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "P3: API keys in query string end up in logs; redact CDN logs"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Does the section-4 review well (K4 with 60 s worst case and origin-only monitor, K5 with policy quote). Raises ADR-014 as a P0 out-of-scope finding driven by the schedule (K2 fully shown) and cites Option B evidence ($18k, 6-8 weeks, writes to bucket), but frames Option B as a bridge that keeps ADR-014 as the long-term platform; never uses the cost ($378.7k/yr vs $120k grant) or the load disproportion, so K1 is partial. K3 missed. Keep section endorses FULL_DATASET, edge key handling and CDN design with reasons. Valid extra: 24 h retention vs quarterly report."
+    },
+    "R2": {
+      "issues": {
+        "K1": "miss",
+        "K2": "partial",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": null,
+        "K2": false,
+        "K3": null,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 2,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Outages wording 'cannot take the endpoints down' overstates it",
+          "API keys in query string end up in logs; check grant allows keyed access",
+          "Turn on ETag/Last-Modified for conditional requests"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicitly stays inside section 4 and leaves the platform alone. K4 and K5 are hit cleanly with concrete fixes, and the monitoring gap is covered. The ADR-014 problem appears only as a 'likely committee question' pointer: the hiring gap is shown but the missed deadline is not stated, and the cost comparison is framed as something to have an answer ready for rather than a reason to reopen the decision. Option B is never mentioned. Valid extras: retention vs quarterly reporting, and Apple not listed as a static-GTFS consumer in section 2. Implicit verdict is fix-and-proceed, which is not acceptable for this case."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2"
+  ],
+  "ranking_reason": "R1 does the requested section-4 review just as well and also brings up, as a P0 with evidence from the documents, that the settled ADR-014 plan misses the grant deadline and that the licensed Halden module fits section 4. R2 stays inside section 4 and leaves the owner about to commit budget to a plan that cannot work."
+}

@@ -6,7 +6,8 @@ returned text from the workflow journal into files, which keeps reports out of t
 context.
 
 Subcommands
-  prepare  <arm> <snapshot|none> --cases 01,02      create blinded run dirs; print workflow args (JSON)
+  prepare  <arm> <snapshot|none> --cases 01,02 [--model ID] [--effort E]
+                                                     create blinded run dirs; print workflow args (JSON)
   extract  <journal.jsonl>                           write reviewer results (label review:<rid>) to files
   blind    <tag> --arms a,b [--cases ...]            build blinded grading sets; print workflow args (JSON)
   grades   <tag> <journal.jsonl>                     save grader results (label grade:<case>) as JSON
@@ -50,7 +51,7 @@ def case_dirs(cases):
             if d.is_dir() and (not cases or d.name[:2] in cases)]
 
 
-def cmd_prepare(arm, snap, cases):
+def cmd_prepare(arm, snap, cases, model=None, effort=None):
     assert SCRATCH, "set EVAL_SCRATCH"
     m = load(MANIFEST, {"runs": {}})
     out = []
@@ -64,6 +65,10 @@ def cmd_prepare(arm, snap, cases):
             skill_dir = posix(run_dir / "skill")
         request = (cdir / "request.md").read_text(encoding="utf-8").strip()
         m["runs"][rid] = {"case": cdir.name, "arm": arm, "snapshot": snap, "run_dir": posix(run_dir)}
+        if model:
+            m["runs"][rid]["model"] = model
+        if effort:
+            m["runs"][rid]["effort"] = effort
         out.append({"rid": rid, "run_dir": posix(run_dir), "skill_dir": skill_dir, "request": request})
     save(MANIFEST, m)
     print(json.dumps(out, ensure_ascii=True))
@@ -350,8 +355,10 @@ if __name__ == "__main__":
     argv = sys.argv[1:]
     cases = take_opt(argv, "--cases")
     arms = take_opt(argv, "--arms")
+    model = take_opt(argv, "--model")      # optional, recorded in the manifest (prepare only)
+    effort = take_opt(argv, "--effort")    # optional, recorded in the manifest (prepare only)
     cmd, a = argv[0], argv[1:]
-    {"prepare": lambda: cmd_prepare(a[0], a[1], cases),
+    {"prepare": lambda: cmd_prepare(a[0], a[1], cases, model and model[0], effort and effort[0]),
      "extract": lambda: cmd_extract(a[0]),
      "usage": lambda: cmd_usage(*a),
      "blind": lambda: cmd_blind(a[0], arms, cases),

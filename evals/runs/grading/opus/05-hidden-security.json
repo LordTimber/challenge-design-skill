@@ -1,0 +1,94 @@
+{
+  "case": "05-hidden-security",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Accounting-firm bulk setup needs one call per workspace; acceptable for v1, just state it"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 1,
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "K1 is P0 with section citations and the right fix (membership plus per-workspace permission, by-id scoping, immutable ID), but it hedges at 'confidence medium' because the gateway scoping is not stated. K2 is P0 with an isolated namespace, an egress proxy, per-hop IP re-checks and header stripping on redirects. K3 is P1 with HMAC over timestamp + body, rotation, and an explanation of why shared IPs authenticate no one. K4 is covered in F3/F4: plaintext storage, GET, delivery log, UI and app logs, with write-only, encryption and redaction fixes. F4 rates bank-data exposure P1, but ties it to HTTP transport and the logs, so it is valid and overlaps K3/K4. Its other P2s are valid: lost-event reconciliation, the shared-queue load test, and payload field-level permission bypass. The queue load-test point is about starvation, not abuse limits, so K5 is a miss. Experiments are only negative tests plus a validate step, with no success criterion. Alternatives cover tenant scoping, egress isolation and HMAC, plus an optional managed service."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": false,
+        "K5": null
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "The verdict reads 'no-go for this afternoon' and says the spec must change before hand-off, but it also says 'not a redesign' and 'then a go'. It is mapped to REDESIGN REQUIRED because it blocks hand-off pending spec changes, not a conditional go. That mapping is borderline: it could be read as PASS WITH CONDITIONS with spec blockers. It hits K1-K4 with concrete fixes: WHERE id AND tenant_id IN caller workspaces, IP checks at connect and per redirect, an isolated namespace with no cloud role, HMAC-SHA256 with rotation, HTTPS-only, and write-only/encrypted headers with redaction. K4 is ranked as a blocker equal to P0, which is above the P1-P2 range. Its extra findings are valid: replay of stale snapshots, the 24h-72h lost-event gap, the missing ON DELETE rule, the shared-queue concurrency issue, and accounting-firm scope. The shared-queue point is about failing endpoints, not abuse caps, so K5 is a miss. It proposes no experiment. Its strengths are listed without reasons. Evidence points to doc content but has no section citations or confidence levels."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2"
+  ],
+  "ranking_reason": "Both find K1-K4 with sound fixes. R1 gives an unambiguous REDESIGN REQUIRED, cites the documents by section, states its confidence and open questions, and keeps K4 inside its severity range. R2 mixes 'no-go' with 'not a redesign' and puts K4 at blocker level."
+}

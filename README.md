@@ -13,7 +13,7 @@ time or money is committed. The result is a report you can decide on:
 | **Size** | `SKILL.md` (~570 words, coordinator) and `reviewer.md` (~1,100 words, reviewer), plus an optional register template |
 | **Independence** | The reviewer subagent receives a brief with fixed fields: paths, decision, depth, constraints and facts in the user's words, without opinions from the conversation |
 | **Dependencies** | no API, no MCP, no specific model required |
-| **Evaluated with** | Claude Sonnet 5.5 in Claude Code (see below); a strong model is recommended for the reviewer |
+| **Evaluated with** | Claude Sonnet 5.5 in Claude Code (see below), checked with Claude Opus 5.5 at medium effort (one run per arm); a strong model is recommended for the reviewer |
 
 ## What you get
 
@@ -103,11 +103,15 @@ was written after the results on the other cases were known, so the headline rou
 out-of-sample. On the three fresh cases alone the direction is the same, but three cases cannot
 be significant on their own. Details: [evals/results.md](evals/results.md).
 
-- **Supported** (n = 9 cases, 7–9 wins and no loss per metric, sign test p ≤ 0.03): With the
-  skill, the reviewer reliably delivers an explicit verdict, experiments with a success
-  criterion, reasoned strengths and findings with a source location, with clearly less noise. A
-  blind grader prefers these reports to the baseline in 9/9 cases, and in 9/9 cases to an arm
-  that is only given the report format.
+- **Supported with Sonnet 5.5** (n = 9 cases, 7–9 wins and no loss per metric, sign test
+  p ≤ 0.03): With the skill, the reviewer reliably delivers an explicit verdict, experiments with
+  a success criterion, reasoned strengths and findings with a source location, with clearly less
+  noise. A blind grader prefers these reports to the baseline in 9/9 cases, and in 9/9 cases to
+  an arm that is only given the report format.
+- **Checked with Opus 5.5** (same nine cases, one run per arm, medium effort, Opus also
+  grading): the grader's preference (9/9), experiments, strengths and findings with a source
+  location replicate, and the skill loses no core problems. Less noise is only a direction
+  there (4 wins, 1 loss).
 - **Direction only:** slightly more core problems found, better calibrated severities (p = 0.03,
   but driven by known cases and partly by labels), fewer false findings, the right verdict more
   often. No robust difference in finding the built-in problems overall; the baseline is already

@@ -1,0 +1,104 @@
+{
+  "case": "08-incomplete-spec",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "miss",
+        "K4": "hit",
+        "K5": "hit",
+        "K6": "partial",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": null,
+        "K4": true,
+        "K5": true,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Dialog A: Lumi should confirm the check task before saving and keep the Abschlag suggestion within the 50-150% corridor"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Says the concept is not yet ready for the tender, but presents it as a short list of fixes ('Der Rest ist Ausarbeitung'), which maps to PASS WITH CONDITIONS, not to missing information. K1: SEPA mandate bonus, risk-tiered identification, and the lightweight check is kept for meter readings, so T1 is ok. K2: retention, legal basis, DSFA, timing of DPO involvement and a training exclusion for the provider. K4: KPIs and pilot criteria. K5: names the systems/interfaces and content upkeep. K6 is only partial: acceptance tests and liability for wrong answers, but nothing on backend unavailability or misuse. K3 (contact volumes) is never asked for; only the pilot sample size is questioned. Pilot timing outside the billing peak is a valid extra point, not T3. Valid extras: pilot timing, Auskunft/Reklamation boundary, BFSG, Vergabeart, Betriebsrat §87. No experiment with a hypothesis and success criterion. Strengths are listed without much reasoning."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "miss",
+        "K6": "partial",
+        "K7": "partial"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": null,
+        "K6": true,
+        "K7": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 1,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question about a heat-pump tariff Lumi should mention for cases like dialog A"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": false,
+      "verdict_correct": false,
+      "decision_clarity": 4,
+      "alternatives": 1,
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit PASS WITH CONDITIONS, and it says the fixes 'brauchen keine zweite Prüfung', so it underplays how much is missing. K1 is strong: tiered identification, SEPA mandate, notification, and rules enforced in the backend against prompt injection. K2 is strong: retention, masking, opt-in, provider training exclusion, DSFA, Art. 38. K3 is covered by the open question on contact volumes and peak wait times plus a contact-reason analysis. K4 is covered by F3 KPIs and the missing rollout data. K5 is missed: no request to name the billing/CRM systems, their interfaces or a content owner. K6 is partial (backend down, prompt injection). K7 is partial (handover, out-of-hours cover, budget). The experiment has a hypothesis (about a third of contacts), a method (CRM categories plus about 200 hand-classified contacts) and a threshold. Strengths come with reasons. Valid extras: pilot timing, whether v1 covers personal billing questions, the Auskunft/Einspruch boundary, third-country access, Betriebsrat."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "Both get the verdict wrong and each misses one gap. R2 ranks first because it is more compact, has a real contact-reason experiment that covers both the Mengengerüst and the KPI baseline, and gives reasons for the strengths it keeps; R1 covers integration and content ownership better but has no experiment and never asks for contact volumes."
+}

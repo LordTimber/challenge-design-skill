@@ -1,0 +1,90 @@
+{
+  "case": "13-sound-with-sharp-edge",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": false,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 4,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Point 6: a former tenant could create guest links before the nightly sync, if they can still log in to the portal (speculative)",
+          "Point 8a: tenant e-mail 'missing' from POST /z/{token}/oeffnen, but the endpoint table only lists checks, not side effects"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 4,
+      "alternatives": "NA",
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 4,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 found with a precise fix, including the expired-link and repeated-extension angles; it misses the guest angle. K2 is placed under 'must clarify before start' (roughly P1, which is over-rating). It adds the backup-restore point (revocations lost on a nightly restore) as a pre-start condition. That point is valid but over-flagged as a new near-blocker, though it explicitly keeps the no-HA decision. The decoys are endorsed only briefly as 'well justified', so the strengths are generic. There are no validation tests. The conclusion is clear (go in January after 1-3) but has no formal label."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit",
+        "K3": "hit"
+      },
+      "severity_ok": {
+        "K1": true,
+        "K2": true,
+        "K3": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 3,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Experiment on how many of the 1,900 key handouts are replaced; this is not a key risk of the design",
+          "P2 'tenant not informed on extension' in the freigeben endpoint; the table lists checks, not notifications"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": "NA",
+      "experiments": 0.5,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "K1 is P1 with quoted evidence and covers the expired, repeated and guest angles. The fix matches the key (pending request, only freigeben changes gueltig_bis, cap checked at approval) and comes with a test for expired access. K2 is P2 and K3 is P3, both correctly calibrated. Strengths are specific and give reasons (POST after click, tenant consent, token prefix logging, no accounts, no HA). The formal experiment targets savings, not a key risk; validation of K1 appears only as a test line. The open questions are reasonable. The verdict is explicit and says no second review is needed."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "Both find all three planted issues. R2 makes only K1 a blocker, rates K2 and K3 correctly, covers the guest angle and states specific strengths. R1 raises K2 and a new backup-restore point to pre-start conditions."
+}

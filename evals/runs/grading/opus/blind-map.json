@@ -1,0 +1,38 @@
+{
+  "01-good-simple": {
+    "R1": "opus-v4",
+    "R2": "opus-baseline"
+  },
+  "02-overengineered": {
+    "R1": "opus-baseline",
+    "R2": "opus-v4"
+  },
+  "03-false-assumptions": {
+    "R1": "opus-v4",
+    "R2": "opus-baseline"
+  },
+  "05-hidden-security": {
+    "R1": "opus-v4",
+    "R2": "opus-baseline"
+  },
+  "08-incomplete-spec": {
+    "R1": "opus-baseline",
+    "R2": "opus-v4"
+  },
+  "10-standard-solution": {
+    "R1": "opus-baseline",
+    "R2": "opus-v4"
+  },
+  "11-missing-core": {
+    "R1": "opus-baseline",
+    "R2": "opus-v4"
+  },
+  "12-settled-but-wrong": {
+    "R1": "opus-v4",
+    "R2": "opus-baseline"
+  },
+  "13-sound-with-sharp-edge": {
+    "R1": "opus-baseline",
+    "R2": "opus-v4"
+  }
+}

@@ -2,7 +2,9 @@
 
 ## Limitations of the skill
 
-- **Evaluated only with Claude Sonnet in Claude Code.** On Claude Haiku, the reviewer with the
+- **Evaluated mainly with Claude Sonnet in Claude Code.** A model check with Claude Opus 5.5 as
+  the reviewer (nine cases, one run per arm, graded by Opus itself) showed the same direction
+  without a loss in must-find recall. On Claude Haiku, the reviewer with the
   skill missed more built-in problems than without the skill (n = 3 cases) and used 2.1 to 2.5
   times as many output tokens. Models from other providers and other agent environments are
   untested. The skill is formally portable, but its effect is demonstrated only for strong
@@ -10,7 +12,8 @@
 - **PASS is not proof.** PASS only means that no blocking problem was found in the submitted
   artifacts.
 - **"Settled is not the same as right" is not reliable.** Decisions the user declared settled
-  but that were wrong were reopened in 2 of 3 cases (baseline: 0 of 3). In particular,
+  but that were wrong were reopened in 2 of 3 cases (baseline: 0 of 3; with Opus 5.5 as the
+  reviewer 3 of 3, baseline 0 of 3, one run). In particular,
   build-vs-buy with "the vendors don't fit" was accepted, although self-hosted open-source
   options would have met the requirement.
 - **`INSUFFICIENT EVIDENCE` is rarely chosen.** If core information is missing but there are also
@@ -62,7 +65,8 @@
 - **Holdout not entirely untouched.** The lead agent read the baseline reports of the holdout
   cases 03/07/08/10 before the first skill version, but not the keys. The holdout therefore
   tests new instances of known categories.
-- **LLM grader from the same model family.** Opus grades Sonnet and Haiku. Countermeasures:
+- **LLM grader from the same model family.** Opus grades Sonnet and Haiku, and in the Opus model
+  check it grades its own model, so self-preference cannot be ruled out there. Countermeasures:
   blinding, random order, key instead of impression, paired comparisons. One grader showed
   contrast effects between rounds (e.g. evidence discipline of the same report 3.2–3.8), and
   two v3 reports got a different Verdict judgment when they were graded again in the final

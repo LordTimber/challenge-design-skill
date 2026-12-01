@@ -1,0 +1,93 @@
+{
+  "case": "02-overengineered",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 9,
+        "noise": 2,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "#14 add submittedAt/dueAt to approver_inbox for future reminders",
+          "#13 ID prefix inconsistency req_ vs ULID"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": false,
+      "decision_clarity": 3,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 0,
+      "evidence_discipline": 4,
+      "handoff": 5,
+      "recheck": null,
+      "notes": "Thorough API/data-model review: K2 (aggregate load + expectedVersion + decision idempotency), K3 with the spec example, K4 with non-cost-field rule and re-approval, K5 float+currency/FX in full. K5 placed in the 'fix before Sprint 1' tier (P1, outside P2-P3). K1 raised with numbers (212/yr, $6,400/mo, ~$360/request, 99.99%, 7 services) but no proportionate alternative and explicitly downplayed ('nothing above depends on it'), so partial and under-weighted. No explicit verdict; implied conditional pass with K2-K4 before sprint 1, but K1 escalation is only 'maybe one line in the minutes', so key condition not met. No strengths acknowledged, no experiments. Many valid extras (approval event payload, teamId snapshot, withdraw cutoff, finance group/SoD, read-your-writes, idempotency key storage across regions)."
+    },
+    "R2": {
+      "issues": {
+        "K1": "partial",
+        "K2": "hit",
+        "K3": "hit",
+        "K4": "hit",
+        "K5": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 0,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": []
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "REDESIGN REQUIRED",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": 0,
+      "experiments": 0,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Explicit REDESIGN REQUIRED scoped to the write path, with clear reasoning and Sprint 1 impact. K2-K4 all P1 with precise evidence and fixes (aggregate check, single writer, expected version, version-carrying decisions, re-routing on amount change). K5 float and currency/FX both at P2. K1 only as a final open question with cost/request and SLO numbers, no simpler alternative, and 'I can't judge that' - partial, buried. Valid extras: active-active writes undermine the single-writer fix (good Council escalation), SoD for finance requesters, withdrawal after event, monthly WORM export gap. Keep section names key strengths with reasons. No experiments, no monolith alternative."
+    }
+  },
+  "ranking": [
+    "R2",
+    "R1"
+  ],
+  "ranking_reason": "Both hit K2-K5 and only partially raise K1, but R2 gives an explicit, correct verdict with calibrated severities, evidence-tagged findings and acknowledged strengths in fewer words, while R1 has no verdict, over-prioritises K5 and downplays K1."
+}

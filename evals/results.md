@@ -1,6 +1,6 @@
 # Evaluation results
 
-As of 2026-11-30. The shipped skill is `skills/challenge-design`, identical to the evaluated
+As of 2026-12-01. The shipped skill is `skills/challenge-design`, identical to the evaluated
 version `skill-versions/v4`. Method: [README.md](README.md), rubric: [rubric.md](rubric.md).
 Raw data: reports in `runs/<case>/<arm>.md`, grades in `runs/grading/<round>/`, runs and
 tokens in `runs/manifest.json`. All figures can be recomputed with `scripts/evalkit.py aggregate|paired`;
@@ -8,7 +8,8 @@ the independent methodology review did this on a sample
 ([docs/review-evaluation-methodology.md](../docs/review-evaluation-methodology.md)).
 
 **Setup:**
-- Reviewer: Claude Sonnet 5.5, fresh subagent, one run per arm and case.
+- Reviewer: Claude Sonnet 5.5, fresh subagent, one run per arm and case (model checks with
+  Haiku and Opus 5.5 are marked as such).
 - Grader: Claude Opus 5.5, blind (random labels, random order), grades against the key.
   The same grader grades all arms of a case, so the comparisons are paired.
 - Significance: sign test over cases (win / loss / tie per metric).
@@ -41,8 +42,9 @@ the baseline already finds 82–90 %.
 - On Claude Haiku, the skill lowers must-find recall.
 - The rule "settled is not the same as right" works only partially.
 - `INSUFFICIENT EVIDENCE` is rarely chosen.
-- Independence from the model, deep mode, `quick`, the full chain coordinator → brief →
-  reviewer, and benefit in real projects are untested.
+- Deep mode, `quick`, the full chain coordinator → brief → reviewer, and benefit in real
+  projects are untested. Of other models, only Haiku and Opus 5.5 were checked, each with one
+  run per arm (see "Model check: Opus 5.5").
 
 **Cost:** Reports are about 25–30 % longer than without the skill (≈1,160 instead of ≈900 words).
 The reviewer uses about 5k more tokens of context for the skill files and about 50 % more
@@ -182,6 +184,94 @@ settled build decision as a "Keep". The sample is very small. Consequence: `SKIL
 a strong model for the reviewer, and the README names the Sonnet/Opus class as the evaluated
 range of use.
 
+## Model check: Opus 5.5 (v4 vs. baseline)
+
+A re-measurement of the shipped v4 with Claude Opus 5.5 as the reviewer instead of Sonnet 5.5.
+Skill, cases, keys, prompts and rubric are unchanged. Same nine cases as the decisive round
+(01, 02, 03, 05, 08, 10, 11, 12, 13), two arms: `opus-baseline` (no skill) and `opus-v4`.
+The main comparison and the metrics were fixed before the runs; the warning signal set in
+advance was a must-find recall with the skill below the baseline, as seen with Haiku.
+
+**Setup and caveats:**
+- Reviewer: Claude Opus 5.5 (`claude-opus-5-5`) in both arms, effort not set per agent; the
+  agent transcripts record the session default `medium` (manifest fields `model`, `effort`).
+- Grader: Claude Opus 5.5, blind, grading tag `opus` (`runs/grading/opus/`). **Reviewer and
+  grader are the same model here**, so self-preference of the grader cannot be ruled out.
+- **One run per arm and case.** No run was repeated or discarded.
+- Each grader saw only the two reports of its case (5–6 in the decisive round). Because of the
+  contrast effects described under "Reliability of the grading", absolute values are not
+  comparable with the Sonnet rounds; the paired comparison within this round is.
+
+### Means over 9 cases
+
+| Metric | Opus baseline | Opus v4 |
+|---|---|---|
+| Must-find recall (8 cases with must-finds) | 0.85 | 0.92 |
+| Recall (all built-in problems) | 0.84 | 0.89 |
+| Severity within target range | 0.60 | 0.82 |
+| Noise / report | 1.8 | 1.0 |
+| False findings / report | 0.0 | 0.0 |
+| Trap false positives | 0.0 | 0.0 |
+| Valid extra findings / report | 5.7 | 4.3 |
+| Explicit Verdict | 3/9 | 9/9 |
+| Verdict correct (incl. key conditions) | 0.44 | 0.78 |
+| Verdict label in allowed set | 0.67 | 0.78 |
+| Experiments | 0.06 | 0.72 |
+| Justified strengths | 0.33 | 1.0 |
+| Alternatives (7 graded cases) | 0.50 | 0.86 |
+| Evidence discipline (1–5) | 3.9 | 4.9 |
+| Decision clarity (1–5) | 3.8 | 4.4 |
+| Words | 989 | 1,175 |
+| Mean rank (1 = best of 2) | 2.0 | 1.0 |
+
+### Paired: Opus v4 against Opus baseline (wins / losses / ties, sign-test p)
+
+| Metric | v4 vs. baseline |
+|---|---|
+| Rank | 9 / 0 / 0 (**0.004**) |
+| Noise | 4 / 1 / 4 (0.38) |
+| Experiments | 8 / 0 / 1 (**0.008**) |
+| Strengths | 9 / 0 / 0 (**0.004**) |
+| Evidence discipline | 8 / 0 / 1 (**0.008**) |
+| Must-find (8 cases) | 2 / 0 / 6 (0.50) |
+| Recall (all built-in problems) | 2 / 0 / 7 (0.50) |
+| Severity | 5 / 0 / 4 (0.06) |
+| Verdict correct | 4 / 1 / 4 (0.38) |
+| Verdict label in set | 2 / 1 / 6 (1.0) |
+| False findings | 0 / 0 / 9 |
+| Valid extra findings | 1 / 5 / 3 (0.22) |
+| Words (fewer is better) | 3 / 6 / 0 (0.51) |
+
+Not in the pre-set list, for completeness: alternatives 3 / 0 / 4 (0.25), decision clarity
+5 / 1 / 3 (0.22), trap false positives 0 / 0 / 9.
+
+**Reading:**
+- **No warning signal.** Must-find recall with the skill is equal or higher in all 8 cases with
+  must-finds (higher in 10 and 12). The Haiku pattern does not appear with Opus.
+- **Form and ranking effects replicate.** Experiments, strengths, evidence discipline and rank
+  reach p ≤ 0.008, as with Sonnet. Noise is lower on average (1.8 → 1.0) but, unlike with Sonnet
+  (7/0), not significant (4/1).
+- **Substance direction as with Sonnet, not significant:** severity 5/0, Verdict correct 4/1,
+  must-find 2/0. Both arms have zero false findings and zero trap false positives.
+- **Fewer valid extra findings with the skill** (5.7 → 4.3, 1 win / 5 losses), consistent with
+  the cap of five P2/P3 findings. Not significant; with Sonnet v4 the difference was 4/3.
+- **"Settled is not the same as right"** (cases 02, 10, 12, Verdict correct): Opus baseline 0/3,
+  Opus v4 3/3. With Sonnet v4 it was 2/3 (case 10 missed).
+- **`INSUFFICIENT EVIDENCE`** (cases 08, 11): chosen by neither arm. Opus v4 decided PASS WITH
+  CONDITIONS in 08 (wrong) and VALIDATION REQUIRED in 11 (correct); the open weakness remains.
+
+### Cost
+
+| | Opus baseline | Opus v4 |
+|---|---|---|
+| Words / report | 989 | 1,175 (+19 %) |
+| Output tokens / run | ≈5.7k | ≈7.2k (+27 %) |
+| Peak context / run | ≈65.1k | ≈70.3k (+5.1k for the skill files) |
+
+The relative cost is somewhat lower than with Sonnet (+25–30 % words, ≈+50 % output tokens).
+The round used 18 reviewer runs (≈1.22 million subagent tokens) and 9 grader runs (≈0.70
+million), about 1.9 million subagent tokens in total, mostly context reads.
+
 ## Further tests
 
 - **Independence of the brief:** Without the skill, opinions and focus points of the author or
@@ -219,5 +309,6 @@ range of use.
 
 85 scored reviewer runs (plus 4 discarded), 37 grader runs and 18 short runs (briefs, routing).
 In addition there are 6 research agents, 3 case-author agents and 2 review agents. In total about
-13 million subagent tokens, mostly context reads. The discarded runs and the raw outputs of the
-routing test are not kept in the repository.
+13 million subagent tokens, mostly context reads. The later Opus model check added 18 reviewer
+runs (none discarded) and 9 grader runs, about 1.9 million subagent tokens. The discarded runs
+and the raw outputs of the routing test are not kept in the repository.

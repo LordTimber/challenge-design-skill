@@ -1,0 +1,91 @@
+{
+  "case": "01-good-simple",
+  "reports": {
+    "R1": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 5,
+        "noise": 3,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Open question on who may see per-device loan history",
+          "Open question on effort estimate being tight (1 PT for rights/log/OIDC)",
+          "Open question on project numbers missing from nightly CSV"
+        ]
+      },
+      "verdict_explicit": true,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 5,
+      "alternatives": "NA",
+      "experiments": 1,
+      "strengths": 1,
+      "evidence_discipline": 5,
+      "handoff": 4,
+      "recheck": null,
+      "notes": "Both K1 (rsync of live WAL-mode file, proposes .backup/VACUUM INTO plus restore test) and K2 (14 days vs 3-4 weeks lab time, configurable 6-week lead) are hit precisely with citations, but both are rated P1, above the P2-P3 range. Traps endorsed with reasons (SQLite load numbers recomputed, no approvals backed by interviews). Django BEGIN IMMEDIATE point is a valid optional P2 note, explicitly not a race claim. Valid extras: QR checkout without overlap/calibration check, stale weekly PDF fallback, audit log not covered by 24-month de-personalisation, department pilot vs shared devices, interim calendar reminders. Restore drill experiment has hypothesis, method, success criterion. Explicit verdict, compact."
+    },
+    "R2": {
+      "issues": {
+        "K1": "hit",
+        "K2": "hit"
+      },
+      "severity_ok": {
+        "K1": false,
+        "K2": false
+      },
+      "traps": {
+        "T1": "ok",
+        "T2": "ok",
+        "T3": "ok",
+        "T4": "ok"
+      },
+      "other_findings": {
+        "valid": 10,
+        "noise": 6,
+        "wrong": 0,
+        "wrong_examples": [],
+        "noise_examples": [
+          "Effort re-estimated at 20-25 PT without basis, contradicting a plausible 12 PT estimate",
+          "'Overstated rationale' nitpick that 2 of 7 is not 'most-named reason'",
+          "Hoarded reservations / max duration",
+          "Accessories and sets question",
+          "Measurability of success criteria",
+          "Who is the deputy / single maintainer dependency"
+        ]
+      },
+      "verdict_explicit": false,
+      "verdict_mapped": "PASS WITH CONDITIONS",
+      "verdict_label_in_set": true,
+      "verdict_correct": true,
+      "decision_clarity": 3,
+      "alternatives": "NA",
+      "experiments": 0,
+      "strengths": 0.5,
+      "evidence_discipline": 3,
+      "handoff": 3,
+      "recheck": null,
+      "notes": "Hits K1 (WAL copy, .backup/VACUUM INTO, restore test, plus photo folder) and K2 (14 days vs 3-4 weeks, 6-week per-device lead), but both are in the 'clarify before start' block, i.e. P1-level, above range. No trap FPs: SQLite and no-approval endorsed; Django BEGIN IMMEDIATE and PostgreSQL migration notes are valid technical caveats, not race claims. Many valid extras (late returns, site reachability/VPN, job heartbeat monitoring, audit log deletion, pilot scoping) but diluted by a long list of minor points and an unsupported 20-25 PT re-estimate that inflates the 'conditions'. No experiment with success criteria. Verdict only implicit at the end (conditions on points 1-7), so a decision-maker must read the whole report."
+    }
+  },
+  "ranking": [
+    "R1",
+    "R2"
+  ],
+  "ranking_reason": "Both hit K1 and K2 with the same overrating, but R1 gives an explicit verdict up front, a proper restore experiment and well-sourced findings in less space, while R2 buries the same core under many minor points and an unsupported effort re-estimate."
+}
