@@ -1,0 +1,131 @@
+name: Field report
+description: "You used challenge-design on a real design. Tell us how it went, especially if it went badly."
+title: "Field report: "
+labels: ["field-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste the review report, the reviewed documents or excerpts of either.** A report quotes the design it reviewed, and this issue is public. Describe things in your own words; the fields below are enough.
+
+        Reviews that were wrong, missed the point or were not worth the time are as useful here as the good ones.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: "Plugin version (for example 1.0.0) or the commit you installed from."
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Agent and model
+      placeholder: "Claude Code, Sonnet 5.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: subagent
+    attributes:
+      label: Did the reviewer run as a fresh subagent?
+      description: "If the same agent you discussed the design with did the review, the report says it was not independent."
+      options:
+        - "Yes"
+        - "No, the same agent reviewed"
+        - "Don't know"
+    validations:
+      required: true
+  - type: dropdown
+    id: depth
+    attributes:
+      label: Depth
+      options:
+        - quick
+        - standard
+        - deep
+        - re-check
+        - "Don't know"
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Kind of design
+      options:
+        - Product idea or concept
+        - Requirements or specification
+        - Software architecture
+        - Implementation plan
+        - Hardware
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - PASS
+        - PASS WITH CONDITIONS
+        - VALIDATION REQUIRED
+        - REDESIGN REQUIRED
+        - INSUFFICIENT EVIDENCE
+        - STOP
+        - No clear verdict
+    validations:
+      required: true
+  - type: input
+    id: blocking
+    attributes:
+      label: Number of P0 and P1 findings
+      placeholder: "P0: 1, P1: 3"
+    validations:
+      required: true
+  - type: textarea
+    id: findings
+    attributes:
+      label: How did the P0 and P1 findings hold up?
+      description: "One line per finding, in your own words: confirmed, wrong, noise, or not known yet. Say how you know (checked, tested, the team's judgement)."
+      placeholder: |
+        F1 confirmed: a load test showed the same limit
+        F2 wrong: the reviewer misread which service owns the data
+        F3 not known yet
+    validations:
+      required: true
+  - type: textarea
+    id: missed
+    attributes:
+      label: What did the review miss or get wrong overall?
+      description: "Optional. A real problem it did not find, a sound decision it attacked, a verdict you disagree with."
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Did the report change the decision or the design?
+      options:
+        - "Yes"
+        - Partly
+        - "No"
+        - Not decided yet
+    validations:
+      required: true
+  - type: dropdown
+    id: worth
+    attributes:
+      label: Was the review worth the time?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
+      description: "Optional."
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: "This issue contains no text from the review report or the reviewed documents, and nothing confidential."
+          required: true

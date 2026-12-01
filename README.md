@@ -14,7 +14,7 @@ you do with the report, and which tools you use before and after it, stays with 
 **Where to go:** [Quick start](#quick-start) · [User guide](docs/guide.md) (every step, with
 prompts) · [Workflows](docs/workflows.md) (Matt Pocock's skills, Superpowers, Spec Kit) ·
 [Examples](examples/) · [Evaluation](#what-the-evaluation-shows) ·
-[Limitations](#known-limitations)
+[Limitations](#known-limitations) · [Help test it](#help-test-it)
 
 | | |
 |---|---|
@@ -221,6 +221,26 @@ on real projects.
 - Effect shown only for strong Claude models.
 - `quick`, `deep`, several re-checks in a row and the workflows with other skills are untested.
 
+## Help test it
+
+So far every case author, reviewer and grader was a Claude model, no human has graded a report,
+and no real project is part of the evidence. If you try the skill, your result is worth more than
+another round of the project's own tests, **most of all when the review was wrong, missed the
+point or was not worth the time**.
+
+- **Used it on a real design?** A
+  [field report](https://github.com/LordTimber/challenge-design-skill/issues/new?template=field-report.yml)
+  takes about ten minutes and contains no project content.
+- **Have another model or agent?** Run a few of the cases with and without the skill and report
+  what you saw. The steps need no special tooling:
+  [evals/community/README.md](evals/community/README.md).
+- **Want a bigger piece?** Open since the first release: a non-Claude model, a human grading
+  reports blind, an end-to-end run from a real conversation, repeat runs, and new cases for the
+  two known weak spots
+  ([list with estimated effort](docs/review-response.md#open-with-estimated-effort)).
+- **Want to change the skill?** [CONTRIBUTING.md](CONTRIBUTING.md) says what evidence a change
+  needs.
+
 ## Project structure
 
 Raw evaluation data (cases, reports, the self-review) is kept in the language it was produced in.
@@ -239,7 +259,10 @@ Some cases are German on purpose, to test German input.
 | `docs/review-response.md` | responses to the self-review and the methodology critique |
 | `docs/review-evaluation-methodology.md` | independent critique of the evaluation methodology |
 | `docs/limitations.md` | known limitations |
+| `docs/maintaining.md` | release process, handling of contributions, repository settings |
 | `evals/` | cases, keys, rubric, harness, reports, gradings, results |
+| `evals/community/` | evidence from people other than the maintainer, and how to run a comparison yourself |
+| `CONTRIBUTING.md`, `CHANGELOG.md` | how to contribute; what changed in each release |
 | `examples/` | three everyday examples: the reviewed document, the review brief and the report as the skill returned it; one continued through responses, an experiment and a re-check; one hardware product reviewed at depth `deep` |
 
 ## License

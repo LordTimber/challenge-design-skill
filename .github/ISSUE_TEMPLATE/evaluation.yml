@@ -1,0 +1,86 @@
+name: Evaluation result
+description: "A run others can repeat, on synthetic or self-written cases: another model or agent, a repeat, a new case, human grading, a workflow with another skill."
+title: "Evaluation: "
+labels: ["evaluation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The steps and the files to keep are in [evals/community/README.md](https://github.com/LordTimber/challenge-design-skill/blob/main/evals/community/README.md). Small samples are fine if you label them as such. Results against the skill are welcome.
+
+        Use this form when the files are in your own public repository or gist. If you would rather add them to this repository, open a pull request to `evals/community/` instead; it needs no issue.
+
+        For a run on a real, confidential design, use the field report form instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What did you test?
+      description: "Choose all that apply."
+      multiple: true
+      options:
+        - Another model or agent
+        - A repeat of an existing comparison
+        - A new case
+        - Human grading of reports
+        - A workflow with another skill
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: "Plugin version, snapshot under evals/skill-versions/, or commit."
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: "Agent, model, reasoning effort, whether each run started in a fresh context, and whether the skill was installed where the baseline ran. Write \"not visible\" for what you cannot see."
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: Cases and arms
+      description: "Which cases, which arms (for example baseline and v4), how many runs per arm."
+    validations:
+      required: true
+  - type: dropdown
+    id: grading
+    attributes:
+      label: How were the reports graded?
+      options:
+        - LLM grader with the rubric, blind
+        - Human with the rubric, blind
+        - Human, not blind
+        - Not graded, raw reports only
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: "What you saw, including where the skill did worse or made no difference."
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Where are the raw files?
+      description: "A link to a public repository or gist with the unchanged reports and grades."
+    validations:
+      required: true
+  - type: textarea
+    id: deviations
+    attributes:
+      label: Deviations from the protocol
+      description: "Optional. Anything you did differently, and anything that went wrong."
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: "All material is synthetic or my own, and I may publish it under the MIT license."
+          required: true
