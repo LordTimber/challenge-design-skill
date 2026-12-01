@@ -51,6 +51,10 @@ Three roles appear in this guide:
   never your conversation. The agent you talk to only coordinates: it collects the files, writes
   the brief and relays the report unchanged.
 
+Everything in this guide assumes that your agent can start such a subagent. If it cannot, the
+agent you talked to does the review itself, knowing everything you said, and the report states
+that it was not independent. Treat such a report as a second look, not as an independent one.
+
 ## 1. Before the review: what should exist
 
 The reviewer can only check what is written down. Before you ask, have at least **one document**
@@ -109,7 +113,7 @@ The cost bands in the table are this guide's reading aid. The skill's own rule i
 `quick` for small or easily reversible decisions, `deep` when the decision is expensive or hard
 to reverse, otherwise `standard`. If you name no depth, the coordinator picks one by that rule. A `standard` review is one
 subagent run: about two and a half minutes for the leave portal in a check run before the
-release, a little over one minute for its re-check. For `deep`, the second reviewer runs on a different model if one is available;
+release, a little over one minute for its re-check. For `deep` (example: [examples/bike-light/](../examples/bike-light/)), the second reviewer runs on a different model if one is available;
 sending your documents to another vendor's service needs your consent first.
 
 **When not to ask at all.** The skill is opt-in. Skip it when the change can be undone in an
@@ -237,7 +241,11 @@ models tend to give way under pushback whether or not the pushback is right (sou
 [gap-analysis.md](gap-analysis.md)). Evidence settles a dispute, and after that you do.
 
 **Two reviewers disagree** (only with `deep`). You get both reports unmerged. The stricter
-verdict stands until you decide.
+verdict stands until you decide. In the [bike-light example](../examples/bike-light/) one
+reviewer returned `VALIDATION REQUIRED` and the other `REDESIGN REQUIRED`. Both said not to
+order the mould yet; they differ on whether checks are enough or the housing has to change
+first. Read where they agree as the firmer ground, and what only one of them found as a
+question to look into.
 
 **You disagree with the reviewer.** You own the design. Write down why, and go ahead. In the
 register this is the status `accepted risk`, which only the human owner can set, with a reason.

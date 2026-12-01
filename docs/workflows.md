@@ -260,16 +260,23 @@ Things to know:
 - **It does not replace Spec Kit's own gates, and they do not replace it.** `clarify` asks you
   up to five questions and writes the answers into `spec.md`: an interview. `checklist` tests how
   well the requirements are written. `analyze` is a read-only consistency check across
-  `spec.md`, `plan.md` and `tasks.md`, so it can only run after `tasks`. None of them asks
-  whether the problem, the premises and the chosen solution hold. That is the challenge's
+  `spec.md`, `plan.md` and `tasks.md`, so it can only run after `tasks`. None of these three
+  core gates asks whether the problem, the premises and the chosen solution hold. That is the challenge's
   question, and it does not check cross-file consistency the way `analyze` does.
 - **If the doubt is about the need itself**, challenge `spec.md` alone, before `plan`. It is
   cheaper than planning something that should not be built.
 - **After the findings**, have the agent revise `spec.md` and `plan.md`. If the spec changed in
   a way the plan must follow, run `plan` again before `tasks`.
-- **Command spelling depends on the agent**: `/speckit-plan` in Claude Code, Copilot and Cursor,
-  `$speckit-plan` in Codex, `/speckit.plan` in Gemini CLI and opencode.
+- **Command spelling depends on the agent**: `/speckit-plan` in Claude Code, Cursor and Copilot
+  (in its default skills mode), `$speckit-plan` in Codex, `/speckit.plan` in Gemini CLI and
+  opencode.
 - **No automatic hook.** Spec Kit has `before_<command>` and `after_<command>` hooks in
-  `.specify/extensions.yml`, but they run extension commands, and no extension wraps
-  `challenge-design`. You ask for the challenge by hand. Spec Kit's bundled workflow already
-  pauses at this point with "Review the plan before generating tasks."
+  `.specify/extensions.yml`. Extensions register them, and they run registered Spec Kit
+  commands, not arbitrary skills. No extension wraps `challenge-design`, so you ask for the
+  challenge by hand. Spec Kit's bundled workflow already pauses at this point with "Review the
+  plan before generating tasks."
+- **Spec Kit has review extensions of its own for this point.** Its community catalog lists
+  third-party extensions such as `critique` and `agentstandards` (both hook in after `plan`) and
+  `red-team` (before `plan`); Spec Kit's maintainers do not review these. The bundled `assess`
+  extension judges an idea before `specify`. We have not compared any of them with
+  `challenge-design`. If one of them already covers what you need, use it.

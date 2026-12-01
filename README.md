@@ -11,6 +11,11 @@ time or money is committed. The result is a report you can decide on:
 It is one composable step, not a development method: it reads your documents and reports. What
 you do with the report, and which tools you use before and after it, stays with you.
 
+**Where to go:** [Quick start](#quick-start) · [User guide](docs/guide.md) (every step, with
+prompts) · [Workflows](docs/workflows.md) (Matt Pocock's skills, Superpowers, Spec Kit) ·
+[Examples](examples/) · [Evaluation](#what-the-evaluation-shows) ·
+[Limitations](#known-limitations)
+
 | | |
 |---|---|
 | **Size** | `SKILL.md` (~570 words, coordinator) and `reviewer.md` (~1,100 words, reviewer), plus an optional register template |
@@ -89,13 +94,19 @@ Other ways to say it: "Go/no-go on the spec before it goes to the implementation
 against the findings from the last review" (a re-check). Requests and reports work in German as
 well.
 
+**Independence needs a subagent.** The review is done by a fresh subagent that never sees your
+conversation. In an agent that cannot start one, the agent you discussed the design with
+reviews it itself, with everything you said still in its context; the report then states that
+the review was not independent. Outside Claude Code, check this before you rely on a report
+([docs/installation.md](docs/installation.md)).
+
 **4. Choose the depth**, or let the coordinator choose by stakes and reversibility:
 
 | Depth | Roughly, when being wrong costs | You get | Status |
 |---|---|---|---|
 | `quick` | days, easy to undo | verdict, blocking findings, open questions | not evaluated |
 | `standard` | weeks of work or rework | the full report | evaluated |
-| `deep` | months or money, or it cannot be undone | two independent reports, not merged | not evaluated |
+| `deep` | months or money, or it cannot be undone | two independent reports, not merged ([example](examples/bike-light/)) | not evaluated |
 
 A `standard` review is one subagent run; for the leave-portal example it took about two and a
 half minutes in a check run before the release.
@@ -229,7 +240,7 @@ Some cases are German on purpose, to test German input.
 | `docs/review-evaluation-methodology.md` | independent critique of the evaluation methodology |
 | `docs/limitations.md` | known limitations |
 | `evals/` | cases, keys, rubric, harness, reports, gradings, results |
-| `examples/` | two everyday examples: the reviewed document, the review brief and the report as the skill returned it; one of them continued through responses, an experiment and a re-check |
+| `examples/` | three everyday examples: the reviewed document, the review brief and the report as the skill returned it; one continued through responses, an experiment and a re-check; one hardware product reviewed at depth `deep` |
 
 ## License
 
